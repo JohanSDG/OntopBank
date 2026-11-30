@@ -1022,6 +1022,25 @@
         'Giros electrónicos internacionales (SWIFT): WFBIUS6S'
       ],
       rawCopyBlock: `Banco Chase - Información de la cuenta\nNúmero de cuenta: 1362262345\nNúmeros de ruta:\n• Depósito directo y pagos electrónicos: 121042882\n• Giros electrónicos nacionales: 121000248\n• Giros electrónicos internacionales: WFBIUS6S`
+    },
+    {
+      id: 'ontop_lead_bank_johan',
+      channel: 'Ontop / Lead Bank',
+      badgeClass: 'zelle',
+      icon: '▲',
+      title: 'Cuenta Ontop USD (Lead Bank · ACH & Wire)',
+      recipientName: 'Johan Steven Sandoval Gomez',
+      primaryIdentifier: 'Account: 214621145400 · Routing: 101019644',
+      summaryLine: 'CHECKING · LEAD BANK · 1801 MAIN STREET, KANSAS CITY, MO 64108 US',
+      detailsLines: [
+        'Account holder: Johan Steven Sandoval Gomez',
+        'Account type: CHECKING',
+        'Account number: 214621145400',
+        'Routing number: 101019644',
+        'Bank name: LEAD BANK',
+        'Bank address: 1801 MAIN STREET, KANSAS CITY, MO 64108, US'
+      ],
+      rawCopyBlock: `Bank transfer details (ACH & Wire)\nAccount holder: Johan Steven Sandoval Gomez\nAccount type: CHECKING\nAccount number: 214621145400\nRouting number: 101019644\nBank name: LEAD BANK\nBank address:\n1801 MAIN STREET, KANSAS CITY, MO 64108\nUS`
     }
   ];
 
