@@ -37,6 +37,80 @@
    </Row>
    
       <Row>
+        <Cell><Data ss:Type="String">EXP-2026-168</Data></Cell>
+        <Cell><Data ss:Type="String">Rocio</Data></Cell>
+        <Cell><Data ss:Type="String">Cundafe Concepcion</Data></Cell>
+        <Cell><Data ss:Type="String">rcf.1234567@gmail.com</Data></Cell>
+        <Cell><Data ss:Type="String">(859) 509-8479</Data></Cell>
+        <Cell><Data ss:Type="String"></Data></Cell>
+        <Cell><Data ss:Type="String">Migrante en EE. UU. (Con ITIN)</Data></Cell>
+        <Cell><Data ss:Type="String">SSN: A00263485</Data></Cell>
+        <Cell><Data ss:Type="String">110 N BROADWAY LEXINGTON KY 40505 - 3418</Data></Cell>
+        <Cell><Data ss:Type="String">Independiente- mensual 2.500  500 semanales</Data></Cell>
+        <Cell><Data ss:Type="String">Limpiadora de casa</Data></Cell>
+        <Cell><Data ss:Type="Number">2400</Data></Cell>
+        <Cell><Data ss:Type="String">Kash</Data></Cell>
+        <Cell><Data ss:Type="Number">555</Data></Cell>
+        <Cell><Data ss:Type="Number">15000</Data></Cell>
+        <Cell><Data ss:Type="String">Capital de Trabajo / Negocio</Data></Cell>
+        <Cell><Data ss:Type="String">Ontop Global Credit Bridge</Data></Cell>
+        <Cell><Data ss:Type="String">4. Pre-Aprobado</Data></Cell>
+        <Cell><Data ss:Type="Number">1</Data></Cell>
+        <Cell><Data ss:Type="String">Gastos  mensuales: 1.500
+segundo trabajo: Vende comida * 1.000 adicionales.</Data></Cell>
+        <Cell><Data ss:Type="String">2026-11-28 17:45</Data></Cell>
+      </Row>
+      <Row>
+        <Cell><Data ss:Type="String">EXP-2026-477</Data></Cell>
+        <Cell><Data ss:Type="String">Leonor</Data></Cell>
+        <Cell><Data ss:Type="String">Mendez Hernandez</Data></Cell>
+        <Cell><Data ss:Type="String">mendezleonor1979@icloud.com</Data></Cell>
+        <Cell><Data ss:Type="String">(831) 794-6450</Data></Cell>
+        <Cell><Data ss:Type="String">1979-01-22</Data></Cell>
+        <Cell><Data ss:Type="String">Residente EE. UU. / Ciudadano</Data></Cell>
+        <Cell><Data ss:Type="String">ID Nacional: D8882412</Data></Cell>
+        <Cell><Data ss:Type="String">California</Data></Cell>
+        <Cell><Data ss:Type="String">Desempleada / Social segurity 2.580 mes - cada quincena.</Data></Cell>
+        <Cell><Data ss:Type="String">Pensionado</Data></Cell>
+        <Cell><Data ss:Type="Number">2500</Data></Cell>
+        <Cell><Data ss:Type="String">Cuenta bancaria EEUU</Data></Cell>
+        <Cell><Data ss:Type="Number">580</Data></Cell>
+        <Cell><Data ss:Type="Number">10000</Data></Cell>
+        <Cell><Data ss:Type="String">Compra de Vivienda / Hipotecario</Data></Cell>
+        <Cell><Data ss:Type="String">Ontop Global Credit Bridge</Data></Cell>
+        <Cell><Data ss:Type="String">4. Pre-Aprobado</Data></Cell>
+        <Cell><Data ss:Type="Number">0</Data></Cell>
+        <Cell><Data ss:Type="String">En enero trabajo:  Labor general.
+Hijo a cargo.
+Sin pareja - Soltera.</Data></Cell>
+        <Cell><Data ss:Type="String">2026-11-27 13:35</Data></Cell>
+      </Row>
+      <Row>
+        <Cell><Data ss:Type="String">EXP-2026-235</Data></Cell>
+        <Cell><Data ss:Type="String">Maria Cecilia</Data></Cell>
+        <Cell><Data ss:Type="String">Martinez Hernandez</Data></Cell>
+        <Cell><Data ss:Type="String">mcecy554@gmail.com</Data></Cell>
+        <Cell><Data ss:Type="String">5099616281</Data></Cell>
+        <Cell><Data ss:Type="String">1991-10-12</Data></Cell>
+        <Cell><Data ss:Type="String">Migrante en EE. UU. (En trámite)</Data></Cell>
+        <Cell><Data ss:Type="String">Licencia EE. UU.: WDLBBN43443B</Data></Cell>
+        <Cell><Data ss:Type="String">3807 1st St Apt#B Union Gap 98903 WD</Data></Cell>
+        <Cell><Data ss:Type="String">Independiente - Limpia Casas / 3.500 dolares</Data></Cell>
+        <Cell><Data ss:Type="String">Limpia Casas</Data></Cell>
+        <Cell><Data ss:Type="Number">2400</Data></Cell>
+        <Cell><Data ss:Type="String">Kash</Data></Cell>
+        <Cell><Data ss:Type="Number">577</Data></Cell>
+        <Cell><Data ss:Type="Number">10000</Data></Cell>
+        <Cell><Data ss:Type="String">Compra de Vivienda / Hipotecario</Data></Cell>
+        <Cell><Data ss:Type="String">Ontop Global Credit Bridge</Data></Cell>
+        <Cell><Data ss:Type="String">4. Pre-Aprobado</Data></Cell>
+        <Cell><Data ss:Type="Number">1</Data></Cell>
+        <Cell><Data ss:Type="String">1.200 le quedan libres, lo invierte o ahorra. 
+obligaciones :Hijos 3 
+Apoyo economico.</Data></Cell>
+        <Cell><Data ss:Type="String">2026-11-27 13:18</Data></Cell>
+      </Row>
+      <Row>
         <Cell><Data ss:Type="String">EXP-2026-313</Data></Cell>
         <Cell><Data ss:Type="String">Jose Mojica</Data></Cell>
         <Cell><Data ss:Type="String">Linos</Data></Cell>
@@ -198,10 +272,10 @@ Ningun social.</Data></Cell>
         <Cell><Data ss:Type="Number">5000</Data></Cell>
         <Cell><Data ss:Type="String">Compra de Vivienda / Hipotecario</Data></Cell>
         <Cell><Data ss:Type="String">Ontop Global Credit Bridge</Data></Cell>
-        <Cell><Data ss:Type="String">4. Pre-Aprobado</Data></Cell>
+        <Cell><Data ss:Type="String">5. Aprobado y Desembolsado</Data></Cell>
         <Cell><Data ss:Type="Number">1</Data></Cell>
         <Cell><Data ss:Type="String">Pensionado.</Data></Cell>
-        <Cell><Data ss:Type="String">2026-11-24 13:24</Data></Cell>
+        <Cell><Data ss:Type="String">2026-11-28 13:06</Data></Cell>
       </Row>
       <Row>
         <Cell><Data ss:Type="String">EXP-2026-217</Data></Cell>

@@ -1,0 +1,37 @@
+{
+  "id": "EXP-2026-168",
+  "nombres": "Rocio",
+  "apellidos": "Cundafe Concepcion",
+  "email": "rcf.1234567@gmail.com",
+  "telefono": "(859) 509-8479",
+  "fechaNacimiento": "",
+  "perfilMigratorio": "Migrante en EE. UU. (Con ITIN)",
+  "tipoId": "SSN",
+  "numeroId": "A00263485",
+  "residencia": "110 N BROADWAY LEXINGTON KY 40505 - 3418",
+  "lugarTrabajo": "Independiente- mensual 2.500  500 semanales",
+  "funcionesTrabajo": "Limpiadora de casa",
+  "ingresosMensuales": 2400,
+  "fuenteIngresos": "Kash",
+  "scoreCredito": 555,
+  "montoSolicitado": 15000,
+  "propositoPrestamo": "Capital de Trabajo / Negocio",
+  "entidadFinanciera": "Ontop Global Credit Bridge",
+  "estadoProceso": "4. Pre-Aprobado",
+  "timerStartedAt": null,
+  "timerEndsAt": null,
+  "adjuntos": [
+    {
+      "name": "WhatsApp Image 2026-11-28 at 4.38.22 PM.jpeg",
+      "size": 101250,
+      "type": "image/jpeg",
+      "category": "Soporte KYC / Financiero"
+    }
+  ],
+  "notasConsultor": "Gastos  mensuales: 1.500\nsegundo trabajo: Vende comida * 1.000 adicionales.",
+  "fechaCreacion": "2026-11-28 17:38",
+  "fechaActualizacion": "2026-11-28 17:45",
+  "contratoAprobado": true,
+  "cardLast4": "2961",
+  "cardExpiry": "08/29"
+}

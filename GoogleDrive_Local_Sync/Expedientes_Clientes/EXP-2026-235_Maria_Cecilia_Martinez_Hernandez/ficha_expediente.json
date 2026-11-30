@@ -1,0 +1,37 @@
+{
+  "id": "EXP-2026-235",
+  "nombres": "Maria Cecilia",
+  "apellidos": "Martinez Hernandez",
+  "email": "mcecy554@gmail.com",
+  "telefono": "5099616281",
+  "fechaNacimiento": "1991-10-12",
+  "perfilMigratorio": "Migrante en EE. UU. (En trámite)",
+  "tipoId": "Licencia EE. UU.",
+  "numeroId": "WDLBBN43443B",
+  "residencia": "3807 1st St Apt#B Union Gap 98903 WD",
+  "lugarTrabajo": "Independiente - Limpia Casas / 3.500 dolares",
+  "funcionesTrabajo": "Limpia Casas",
+  "ingresosMensuales": 2400,
+  "fuenteIngresos": "Kash",
+  "scoreCredito": 577,
+  "montoSolicitado": 10000,
+  "propositoPrestamo": "Compra de Vivienda / Hipotecario",
+  "entidadFinanciera": "Ontop Global Credit Bridge",
+  "estadoProceso": "4. Pre-Aprobado",
+  "timerStartedAt": null,
+  "timerEndsAt": null,
+  "adjuntos": [
+    {
+      "name": "WhatsApp Image 2026-11-27 at 1.08.17 PM.jpeg",
+      "size": 119522,
+      "type": "image/jpeg",
+      "category": "Soporte KYC / Financiero"
+    }
+  ],
+  "notasConsultor": "1.200 le quedan libres, lo invierte o ahorra. \nobligaciones :Hijos 3 \nApoyo economico.",
+  "fechaCreacion": "2026-11-27 13:12",
+  "fechaActualizacion": "2026-11-27 13:18",
+  "contratoAprobado": true,
+  "cardLast4": "8471",
+  "cardExpiry": "08/29"
+}
