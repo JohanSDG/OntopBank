@@ -127,6 +127,12 @@ function generateClientDocumentFiles(client, syncDir, docType = 'contract') {
         });
         baseFileName = `Certificado_Deposito_Directo_Impuestos_${sanitizeFolderName(client.id)}`;
         fallbackBinaryFn = () => contractGen.buildDirectDepositTaxClearancePdfBinary(client);
+      } else if (docType === 'ontopsec3') {
+        htmlContent = contractGen.buildOntopSection3ShipmentHtml(client, {
+          redLogoDataUrl: RED_LOGO_DATA_URL
+        });
+        baseFileName = `Documento_Envio_Ontop_Seccion3_${sanitizeFolderName(client.id)}`;
+        fallbackBinaryFn = () => contractGen.buildOntopSection3ShipmentPdfBinary(client);
       } else {
         htmlContent = contractGen.buildTwoPageContractHtml(client, {
           redLogoDataUrl: RED_LOGO_DATA_URL

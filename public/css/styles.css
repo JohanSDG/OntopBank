@@ -2663,9 +2663,98 @@ body::before {
 @media (max-width: 1150px) {
   .dd-form-split,
   .dd-tax-brackets-bar,
-  .dd-clients-grid {
+  .dd-clients-grid,
+  .sec3-split-grid {
     grid-template-columns: 1fr;
   }
+}
+
+/* ==========================================================================
+   ONTOP SECCIÓN 3 (TARJETA VIRTUAL, ENVÍO ANEXADO + DEVOLUCIÓN Y CUENTA)
+   ========================================================================== */
+.sec3-workspace-wrap {
+  padding: 20px 26px;
+  border-bottom: 1px solid rgba(167, 139, 250, 0.22);
+  background: rgba(11, 12, 19, 0.92);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.sec3-client-selector-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  flex-wrap: wrap;
+  background: rgba(18, 20, 30, 0.92);
+  border: 1px solid rgba(167, 139, 250, 0.28);
+  border-radius: 14px;
+  padding: 14px 18px;
+}
+
+.sec3-quick-client-info {
+  flex: 1.4;
+  min-width: 280px;
+  font-size: 0.86rem;
+  color: #E2E8F0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 18px;
+  align-items: center;
+}
+
+.sec3-split-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  align-items: start;
+}
+
+.sec3-col-card {
+  background: rgba(18, 20, 30, 0.92);
+  border: 1px solid rgba(167, 139, 250, 0.28);
+  border-radius: 16px;
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.sec3-mini-3d-card {
+  min-height: 195px !important;
+  padding: 18px 22px !important;
+  transform: none !important;
+}
+
+.sec3-client-meta-box {
+  background: rgba(10, 12, 20, 0.85);
+  border: 1px solid rgba(167, 139, 250, 0.22);
+  border-radius: 12px;
+  padding: 12px 14px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 14px;
+  font-size: 0.82rem;
+  color: #CBD5E1;
+}
+
+.sec3-total-banner {
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.16) 0%, rgba(139, 92, 246, 0.2) 100%);
+  border: 1px solid rgba(52, 211, 153, 0.5);
+  border-radius: 11px;
+  padding: 10px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 0.86rem;
+  color: #FFFFFF;
+}
+
+.sec3-total-banner strong {
+  font-size: 1.08rem;
+  color: #34D399;
 }
 
 /* Responsividad */

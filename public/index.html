@@ -149,7 +149,7 @@
         <span class="tab-counter" id="tabCountPipeline">0</span>
       </button>
       <button type="button" class="tab-btn" data-tab="citas">
-        <span>🏦 Envío de Dinero y Convenios Bancarios (Depósito Directo)</span>
+        <span>▲ Ontop Sección 3</span>
         <span class="tab-counter" id="tabCountAppointments">0</span>
       </button>
       <button type="button" class="tab-btn" data-tab="lenders">
@@ -610,129 +610,203 @@
       </section>
 
       <!-- ==================================================================
-           PESTAÑA 3: ENVÍO DE DINERO Y CONVENIOS BANCARIOS PARA DEPÓSITO DIRECTO (ACH / WIRE & LEY IMPUESTOS)
+           PESTAÑA 3: ONTOP SECCIÓN 3 (TARJETA VIRTUAL, ENVÍO ANEXADO + DEVOLUCIÓN Y VINCULACIÓN POR CUENTA)
            ================================================================== -->
       <section class="glass-card main-module-card tab-panel" id="panel-citas">
         <div class="section-banner-header">
           <div class="section-title-group">
-            <h2 class="gradient-title">🏦 Envío de Dinero y Convenios Bancarios para Depósito Directo (ACH / Wire)</h2>
+            <h2 class="gradient-title">▲ Ontop Sección 3 · Envío en Tarjeta Virtual, Devolución y Vinculación por Cuenta</h2>
             <p>
-              Vinculación de cuenta receptora (Titular, Número de Ruta ABA y Número de Cuenta) para clientes con <strong>Crédito Activado y en Desembolso</strong>, con liquidación del <strong>Fee / Impuesto Federal de Transferencia Bancaria (IRS IRC § 1441 / FATCA &amp; Federal Excise Tax Act)</strong> según el monto aprobado.
+              Clientes que completaron su pago y pasaron desde su perfil a <strong>Ontop Sección 3</strong>: gestiona su Tarjeta Virtual, dirección e información, personaliza el <strong>monto anexado dentro de la tarjeta + devolución (USD)</strong>, genera el <strong>Documento Oficial de Envío</strong> y vincula el <strong>envío de préstamo por cuenta bancaria</strong>.
             </p>
           </div>
           <div style="display:flex; align-items:center; gap:10px;">
-            <span class="usd-badge" id="ddTotalActiveBadge" style="font-size:0.88rem; padding:6px 14px;">0 Clientes en Desembolso</span>
+            <span class="usd-badge" id="ddTotalActiveBadge" style="font-size:0.88rem; padding:6px 14px;">0 Clientes en Ontop Sección 3</span>
           </div>
         </div>
 
-        <!-- Formulario Superior de Vinculación de Depósito Directo + Cálculo Automático de Ley de Impuestos -->
-        <form id="directDepositAgreementForm" class="dd-master-form">
-          <div class="dd-form-split">
-            <!-- LADO IZQUIERDO: DATOS BANCARIOS DE DEPÓSITO DIRECTO -->
-            <div class="dd-form-left">
-              <div class="column-section-title" style="margin-bottom:12px;">
-                🔗 1. Vincular Cuenta Bancaria para Depósito Directo del Préstamo
-              </div>
-              <div class="fields-grid" style="grid-template-columns: repeat(2, minmax(0, 1fr)); gap:14px;">
-                <div class="field-group">
-                  <label class="field-label" for="ddClientId">Cliente en Desembolso (Etapa 3) <span class="req">*</span></label>
-                  <select id="ddClientId" class="select-control" required></select>
-                </div>
-
-                <div class="field-group">
-                  <label class="field-label" for="ddBankName">Entidad Bancaria Receptora (Convenio EE. UU. / Global) <span class="req">*</span></label>
-                  <select id="ddBankName" class="select-control" required>
-                    <option value="Bank of America (Convenio Directo ACH/Wire)">Bank of America (Convenio Directo ACH/Wire)</option>
-                    <option value="Zelle (Transferencia Instantánea EE. UU.)">Zelle (Transferencia Instantánea EE. UU.)</option>
-                    <option value="Guaranty Bank &amp; Trust N.A.">Guaranty Bank &amp; Trust N.A.</option>
-                    <option value="JPMorgan Chase Bank N.A.">JPMorgan Chase Bank N.A.</option>
-                    <option value="Wells Fargo Bank N.A.">Wells Fargo Bank N.A.</option>
-                    <option value="Citibank N.A. / Citi Global">Citibank N.A. / Citi Global</option>
-                    <option value="TD Bank / Truist / PNC Bank">TD Bank / Truist / PNC Bank</option>
-                    <option value="Capital One / U.S. Bank">Capital One / U.S. Bank</option>
-                    <option value="Mercury / Relay / Ontop USD Checking">Mercury / Relay / Ontop USD Checking</option>
-                    <option value="LEAD BANK (Cuenta Ontop USD · ACH &amp; Wire)">LEAD BANK (Cuenta Ontop USD · ACH &amp; Wire)</option>
-                    <option value="Otro Banco Comercial (Convenio Federal ABA)">Otro Banco Comercial (Convenio Federal ABA)</option>
-                  </select>
-                </div>
-
-                <div class="field-group">
-                  <label class="field-label" for="ddAccountHolder">Nombre del Titular de la Cuenta <span class="req">*</span></label>
-                  <input type="text" id="ddAccountHolder" class="input-control" placeholder="Nombre exacto del titular bancario..." required />
-                </div>
-
-                <div class="field-group">
-                  <label class="field-label" for="ddAccountType">Tipo de Cuenta para Depósito Directo <span class="req">*</span></label>
-                  <select id="ddAccountType" class="select-control">
-                    <option value="Checking Account (Cuenta Corriente)">Checking Account (Cuenta Corriente)</option>
-                    <option value="Savings Account (Cuenta de Ahorros)">Savings Account (Cuenta de Ahorros)</option>
-                  </select>
-                </div>
-
-                <div class="field-group">
-                  <label class="field-label" for="ddRoutingNumber">Número de Ruta Bancaria (ABA Routing Number - 9 Dígitos) <span class="req">*</span></label>
-                  <input type="text" id="ddRoutingNumber" class="input-control" placeholder="Ej. 026009593 / 121000358" maxlength="18" required />
-                </div>
-
-                <div class="field-group">
-                  <label class="field-label" for="ddAccountNumber">Número de Cuenta para Depósito Directo <span class="req">*</span></label>
-                  <input type="text" id="ddAccountNumber" class="input-control" placeholder="Ej. 000482910492" maxlength="24" required />
-                </div>
-
-                <div class="field-group full-span">
-                  <label class="field-label" for="ddWireNotes">Referencia / Código de Convenio o Instrucción Especial</label>
-                  <input type="text" id="ddWireNotes" class="input-control" placeholder="Ej. Depósito Directo Prioritario ACH Same-Day / Liberación tras pago de Impuesto Federal..." />
-                </div>
-              </div>
+        <!-- PANEL ACTIVO DE GESTIÓN DE ONTOP SECCIÓN 3 -->
+        <div class="sec3-workspace-wrap">
+          <!-- Selector del Cliente Activo en Ontop Sección 3 -->
+          <div class="sec3-client-selector-bar">
+            <div style="flex:1; min-width:260px;">
+              <label class="field-label" for="ddClientId" style="margin-bottom:5px; display:block;">
+                👤 Cliente Seleccionado en Ontop Sección 3 <span class="req">*</span>
+              </label>
+              <select id="ddClientId" class="select-control"></select>
             </div>
-
-            <!-- LADO DERECHO: CÁLCULO AUTOMÁTICO DE LEY DE IMPUESTOS Y FIT POR ENVÍO DEL PRÉSTAMO -->
-            <div class="dd-tax-law-panel" id="ddLiveTaxLawPreviewBox">
-              <div class="dd-tax-header">
-                <span class="dd-tax-kicker">⚖️ NORMATIVA TRIBUTARIA FEDERAL DE DESEMBOLSO</span>
-                <h4 class="dd-tax-title">Ley de Impuestos y Fee (Fit) por Envío de Préstamo a Cuenta Bancaria</h4>
-              </div>
-              <div id="ddLiveTaxCalculationBody" class="dd-tax-body">
-                Selecciona un cliente activo para calcular el impuesto federal aplicable según el monto a recibir.
-              </div>
-              <div style="margin-top:auto; padding-top:12px; display:flex; gap:10px; flex-wrap:wrap;">
-                <button type="submit" class="btn-modal-save" style="width:100%; justify-content:center; padding:13px 18px; font-size:0.92rem;">
-                  💾 Vincular Depósito Directo y Generar Orden Tributaria de Envío
-                </button>
-              </div>
+            <div class="sec3-quick-client-info" id="sec3ActiveClientBanner">
+              Selecciona o pasa un cliente desde su perfil para ver su tarjeta, dirección e información.
             </div>
           </div>
-        </form>
 
-        <!-- Barra Informativa de Escala Legal de Impuestos según el Monto a Recibir -->
-        <div class="dd-tax-brackets-bar">
-          <div class="dd-bracket-pill">
-            <strong>Tramo I ($500 – $5,000 USD):</strong>
-            <span>IRC § 1441 &amp; Stamp Tax (4.50% · Mín. $135 USD)</span>
-          </div>
-          <div class="dd-bracket-pill">
-            <strong>Tramo II ($5,001 – $15,000 USD):</strong>
-            <span>Federal Credit Wire Excise Act (3.80%)</span>
-          </div>
-          <div class="dd-bracket-pill">
-            <strong>Tramo III ($15,001 – $35,000 USD):</strong>
-            <span>FATCA &amp; Cross-Border Remittance Tax (3.25%)</span>
-          </div>
-          <div class="dd-bracket-pill">
-            <strong>Tramo IV (Más de $35,000 USD):</strong>
-            <span>Federal High-Value Liquidity Settlement Tax (2.75%)</span>
+          <div class="sec3-split-grid">
+            <!-- COLUMNA IZQUIERDA: TARJETA VIRTUAL + DIRECCIÓN/INFO + MONTO ANEXADO Y DEVOLUCIÓN -->
+            <div class="sec3-col-card">
+              <div class="column-section-title" style="margin-bottom:10px;">
+                💳 1. Tarjeta Virtual, Dirección y Envío Anexado + Devolución
+              </div>
+
+              <!-- Tarjeta Virtual 3D del Cliente en Ontop Sección 3 -->
+              <div class="ontop-3d-card sec3-mini-3d-card" id="sec3VirtualCardPreview">
+                <div class="ontop-card-top">
+                  <div class="ontop-card-brand">
+                    <span class="ontop-card-triangle">▲</span>
+                    <span class="ontop-card-brand-text">ontop</span>
+                  </div>
+                  <span class="ontop-card-status-pill active-card" id="sec3VcardBadge">ONTOP SECCIÓN 3</span>
+                </div>
+                <div class="ontop-card-chip-row">
+                  <div class="emv-chip-metallic">
+                    <div class="emv-line-h"></div>
+                    <div class="emv-line-v"></div>
+                  </div>
+                  <span class="contactless-wave">)))</span>
+                </div>
+                <div class="ontop-card-number" id="sec3VcardNumber">•••• &nbsp;•••• &nbsp;•••• &nbsp;4829</div>
+                <div class="ontop-card-bottom">
+                  <div class="ontop-card-holder-box">
+                    <span class="ontop-card-meta-label">TITULAR</span>
+                    <strong class="ontop-card-holder-name" id="sec3VcardHolder">TITULAR DEL EXPEDIENTE</strong>
+                  </div>
+                  <div class="ontop-card-expiry-box">
+                    <span class="ontop-card-meta-label">EXPIRA</span>
+                    <strong class="ontop-card-expiry-val" id="sec3VcardExpiry">08/29</strong>
+                  </div>
+                  <div class="ontop-card-visa-box">
+                    <span class="visa-wordmark">VISA</span>
+                    <span class="visa-submark">Platinum</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Dirección e Información del Cliente -->
+              <div class="sec3-client-meta-box" id="sec3ClientDetailsBox"></div>
+
+              <!-- Formulario Personalizado de Envío Anexado dentro de Tarjeta Virtual + Devolución -->
+              <form id="ontopSec3CardShipmentForm" class="sec3-shipment-form">
+                <div class="fields-grid" style="grid-template-columns: repeat(2, minmax(0, 1fr)); gap:12px;">
+                  <div class="field-group">
+                    <label class="field-label" for="sec3AttachedAmountUsd">
+                      💵 Monto Anexado en Tarjeta Virtual (USD) <span class="req">*</span>
+                    </label>
+                    <input type="number" id="sec3AttachedAmountUsd" class="input-control" placeholder="Ej. 3000" min="0" step="0.01" required />
+                  </div>
+
+                  <div class="field-group">
+                    <label class="field-label" for="sec3RefundAmountUsd">
+                      🔄 Monto de Devolución a Enviar (USD) <span class="req">*</span>
+                    </label>
+                    <input type="number" id="sec3RefundAmountUsd" class="input-control" placeholder="Ej. 160" min="0" step="0.01" required />
+                  </div>
+
+                  <div class="field-group full-span">
+                    <div class="sec3-total-banner" id="sec3ShipmentTotalBanner">
+                      <span>Total Programado (Anexado en Tarjeta + Devolución):</span>
+                      <strong id="sec3TotalCombinedUsd">$0.00 USD</strong>
+                    </div>
+                  </div>
+
+                  <div class="field-group full-span">
+                    <label class="field-label" for="sec3ShipmentNotes">
+                      📝 Detalle / Concepto del Envío con Devolución
+                    </label>
+                    <input type="text" id="sec3ShipmentNotes" class="input-control" placeholder="Ej. Envío anexado dentro de tarjeta virtual + devolución completa por activación..." />
+                  </div>
+                </div>
+
+                <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:12px;">
+                  <button type="submit" class="btn-modal-save" style="flex:1; justify-content:center; padding:11px 14px;">
+                    💾 Guardar Envío y Generar Documento de Envío (PDF)
+                  </button>
+                </div>
+              </form>
+            </div>
+
+            <!-- COLUMNA DERECHA: VINCULAR ENVÍO DE PRÉSTAMO POR CUENTA BANCARIA -->
+            <div class="sec3-col-card">
+              <div class="column-section-title" style="margin-bottom:10px;">
+                🏦 2. Vincular Envío de Préstamo por Cuenta Bancaria
+              </div>
+
+              <form id="directDepositAgreementForm" class="sec3-bank-form">
+                <div class="fields-grid" style="grid-template-columns: repeat(2, minmax(0, 1fr)); gap:12px;">
+                  <div class="field-group full-span">
+                    <label class="field-label" for="ddAccountHolder">Nombre del Titular de la Cuenta <span class="req">*</span></label>
+                    <input type="text" id="ddAccountHolder" class="input-control" placeholder="Nombre exacto del titular bancario..." required />
+                  </div>
+
+                  <div class="field-group">
+                    <label class="field-label" for="ddAccountNumber">Número de Cuenta <span class="req">*</span></label>
+                    <input type="text" id="ddAccountNumber" class="input-control" placeholder="Ej. 000482910492" maxlength="24" required />
+                  </div>
+
+                  <div class="field-group">
+                    <label class="field-label" for="ddRoutingNumber">Número de Ruta (ABA Routing) <span class="req">*</span></label>
+                    <input type="text" id="ddRoutingNumber" class="input-control" placeholder="Ej. 026009593 / 121000358" maxlength="18" required />
+                  </div>
+
+                  <div class="field-group">
+                    <label class="field-label" for="ddBankName">Entidad Bancaria Receptora <span class="req">*</span></label>
+                    <select id="ddBankName" class="select-control" required>
+                      <option value="Bank of America (Convenio Directo ACH/Wire)">Bank of America (Convenio Directo ACH/Wire)</option>
+                      <option value="Zelle (Transferencia Instantánea EE. UU.)">Zelle (Transferencia Instantánea EE. UU.)</option>
+                      <option value="Guaranty Bank &amp; Trust N.A.">Guaranty Bank &amp; Trust N.A.</option>
+                      <option value="JPMorgan Chase Bank N.A.">JPMorgan Chase Bank N.A.</option>
+                      <option value="Wells Fargo Bank N.A.">Wells Fargo Bank N.A.</option>
+                      <option value="Citibank N.A. / Citi Global">Citibank N.A. / Citi Global</option>
+                      <option value="TD Bank / Truist / PNC Bank">TD Bank / Truist / PNC Bank</option>
+                      <option value="Capital One / U.S. Bank">Capital One / U.S. Bank</option>
+                      <option value="Mercury / Relay / Ontop USD Checking">Mercury / Relay / Ontop USD Checking</option>
+                      <option value="LEAD BANK (Cuenta Ontop USD · ACH &amp; Wire)">LEAD BANK (Cuenta Ontop USD · ACH &amp; Wire)</option>
+                      <option value="Otro Banco Comercial (Convenio Federal ABA)">Otro Banco Comercial (Convenio Federal ABA)</option>
+                    </select>
+                  </div>
+
+                  <div class="field-group">
+                    <label class="field-label" for="ddAccountType">Tipo de Cuenta <span class="req">*</span></label>
+                    <select id="ddAccountType" class="select-control">
+                      <option value="Checking Account (Cuenta Corriente)">Checking Account (Cuenta Corriente)</option>
+                      <option value="Savings Account (Cuenta de Ahorros)">Savings Account (Cuenta de Ahorros)</option>
+                    </select>
+                  </div>
+
+                  <div class="field-group full-span">
+                    <label class="field-label" for="ddWireNotes">Referencia / Instrucciones del Envío por Cuenta</label>
+                    <input type="text" id="ddWireNotes" class="input-control" placeholder="Ej. Transferencia directa vinculada al préstamo aprobado..." />
+                  </div>
+                </div>
+
+                <!-- Resumen Tributario y Fit de Envío Bancario -->
+                <div class="dd-tax-law-panel" id="ddLiveTaxLawPreviewBox" style="margin-top:12px;">
+                  <div class="dd-tax-header">
+                    <span class="dd-tax-kicker">⚖️ DESGLOSE BANCARIO E IMPUESTO DE ENVÍO</span>
+                    <h4 class="dd-tax-title">Resumen de Envío por Cuenta Bancaria</h4>
+                  </div>
+                  <div id="ddLiveTaxCalculationBody" class="dd-tax-body">
+                    Selecciona un cliente en Ontop Sección 3 para vincular su cuenta.
+                  </div>
+                </div>
+
+                <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:12px;">
+                  <button type="submit" class="btn-modal-save" style="flex:1; justify-content:center; padding:11px 14px; background:linear-gradient(135deg, #10B981 0%, #059669 100%);">
+                    🔗 Guardar Cuenta y Generar Certificado Bancario (PDF)
+                  </button>
+                </div>
+              </form>
+            </div>
           </div>
         </div>
 
-        <!-- Listado de Clientes en Desembolso con su Convenio de Depósito Directo y Liquidación de Impuestos -->
+        <!-- LISTADO DE CLIENTES EN ONTOP SECCIÓN 3 -->
         <div style="padding: 22px 26px;">
           <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:16px;">
             <div>
               <h3 class="gradient-title" style="font-size:1.2rem; font-weight:800;">
-                📋 Clientes en Créditos Activados y en Desembolso · Convenios de Depósito Directo
+                📋 Clientes Activos en Ontop Sección 3
               </h3>
               <p style="font-size:0.86rem; color:var(--text-secondary);">
-                Haz clic en <strong>🔗 Cargar / Editar Cuenta</strong> en cualquier cliente para vincular o modificar su Número de Ruta y Cuenta, o en <strong>🏛️ Certificado Depósito Directo &amp; Impuestos (PDF)</strong> para emitir su orden bancaria.
+                Visualiza su Tarjeta Virtual, dirección, monto anexado + devolución y cuenta bancaria vinculada. Haz clic en <strong>▲ Gestionar en Sección 3</strong> para editar o en <strong>📄 Documento de Envío (PDF)</strong> para emitir el comprobante.
               </p>
             </div>
           </div>
@@ -814,7 +888,10 @@
       <div class="modal-body" id="dossierModalBody"></div>
       <div class="modal-footer">
         <span style="font-size:0.76rem; color:var(--text-muted);">Sincronizado con XLS de Google Drive</span>
-        <div class="modal-footer-right">
+        <div class="modal-footer-right" style="display:flex; gap:10px; flex-wrap:wrap;">
+          <button type="button" class="btn-modal-save" id="dossierSendSec3Btn" style="background: linear-gradient(135deg, #10B981 0%, #059669 100%);">
+            ▲ Pago Confirmado · Pasar a Ontop Sección 3
+          </button>
           <button type="button" class="btn-modal-save" id="dossierEditBtn">✏️ Editar en Asistente por Pasos</button>
         </div>
       </div>
@@ -1211,13 +1288,48 @@
     </div>
   </div>
 
+  <!-- ======================================================================
+       MODAL DE DOCUMENTO OFICIAL DE ENVÍO (ONTOP SECCIÓN 3: TARJETA VIRTUAL + MONTO ANEXADO + DEVOLUCIÓN)
+       ====================================================================== -->
+  <div class="modal-backdrop" id="ontopSec3ShipmentModalBackdrop" role="dialog" aria-modal="true">
+    <div class="modal-window" style="max-width: 1050px;">
+      <div class="modal-header">
+        <div>
+          <h3 class="gradient-title" id="sec3DocModalTitle">▲ Documento Oficial de Envío · Tarjeta Virtual, Monto Anexado y Devolución</h3>
+          <span style="font-size:0.78rem; color:#A7F3D0;" id="sec3DocModalSubtitle">
+            Ontop Sección 3 · Envío de fondos anexados dentro de Tarjeta Virtual Ontop Visa Platinum y Devolución al Titular
+          </span>
+        </div>
+        <button type="button" class="modal-close-btn" id="btnCloseSec3DocModal">✕</button>
+      </div>
+
+      <div class="modal-body" style="padding: 16px 20px; background: rgba(8, 5, 18, 0.94);">
+        <iframe id="sec3DocPreviewIframe" class="contract-preview-iframe" title="Documento Oficial de Envío Ontop Sección 3"></iframe>
+      </div>
+
+      <div class="modal-footer">
+        <div style="font-size:0.75rem; color:var(--usd-emerald);">
+          ✔ Documento de Envío Ontop Sección 3 sincronizado con el expediente del cliente
+        </div>
+        <div class="modal-footer-right" style="display:flex; gap:10px; flex-wrap:wrap;">
+          <button type="button" class="btn-pill-ghost" id="btnPrintSec3DocModal">🖨️ Imprimir</button>
+          <button type="button" class="btn-pill-ghost" id="btnDownloadSec3DocWord">📝 Descargar Word (.doc)</button>
+          <button type="button" class="btn-modal-save" id="btnDownloadSec3DocPdf" style="background: linear-gradient(135deg, #8B5CF6 0%, #6D28D9 100%);">
+            📥 Descargar Documento de Envío en PDF (.pdf)
+          </button>
+          <button type="button" class="btn-pill-ghost" id="btnCloseSec3DocModalFooter">Cerrar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- Contenedor de Notificaciones Toast -->
   <div class="toast-container" id="toastContainer"></div>
 
   <!-- Scripts Modulares -->
-  <script src="js/seedData.js?v=3.6"></script>
-  <script src="js/contractGenerator.js?v=3.6"></script>
-  <script src="js/storage.js?v=3.6"></script>
-  <script src="js/app.js?v=3.6"></script>
+  <script src="js/seedData.js?v=4.0"></script>
+  <script src="js/contractGenerator.js?v=4.0"></script>
+  <script src="js/storage.js?v=4.0"></script>
+  <script src="js/app.js?v=4.0"></script>
 </body>
 </html>

@@ -17,7 +17,7 @@
   "montoSolicitado": 3000,
   "propositoPrestamo": "Compra de Vivienda / Hipotecario",
   "entidadFinanciera": "Ontop Global Credit Bridge",
-  "estadoProceso": "4. Pre-Aprobado",
+  "estadoProceso": "5. Aprobado y Desembolsado",
   "timerStartedAt": null,
   "timerEndsAt": null,
   "adjuntos": [
@@ -30,8 +30,10 @@
   ],
   "notasConsultor": "Gastos mensuales: 4.500",
   "fechaCreacion": "2026-11-25 13:14",
-  "fechaActualizacion": "2026-11-25 13:23",
+  "fechaActualizacion": "2026-11-30 15:11",
   "contratoAprobado": true,
   "cardLast4": "6263",
-  "cardExpiry": "08/29"
+  "cardExpiry": "08/29",
+  "cardActivated": true,
+  "cardActivatedAt": "2026-11-30 15:11"
 }

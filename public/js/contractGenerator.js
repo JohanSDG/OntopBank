@@ -1805,6 +1805,256 @@
     return pdf;
   }
 
+  // ==========================================================================
+  // DOCUMENTO OFICIAL DE ENVÍO ONTOP SECCIÓN 3 (TARJETA VIRTUAL + MONTO ANEXADO + DEVOLUCIÓN + CUENTA)
+  // ==========================================================================
+  function buildOntopSection3ShipmentHtml(client, options = {}) {
+    const c = client || {};
+    const schedule = calculateLoanSchedule8Percent(c.montoSolicitado || 10000);
+    const effectiveDate = c.sec3ShipmentSavedAt || c.ontopSection3MovedAt || c.fechaActualizacion || c.fechaCreacion || new Date().toISOString().slice(0, 16).replace('T', ' ');
+    const fullName = `${c.nombres || 'TITULAR'} ${c.apellidos || ''}`.trim().toUpperCase();
+    const idLabel = `${c.tipoId || 'ID'}: ${c.numeroId || 'N/A'}`;
+    const residence = c.residencia || 'Estados Unidos';
+    const cardLast4 = c.cardLast4 || '4829';
+    const cardExpiry = c.cardExpiry || '08/29';
+
+    const attachedUsd = Number(c.sec3AttachedAmountUsd ?? c.montoSolicitado ?? 0) || 0;
+    const refundUsd = Number(c.sec3RefundAmountUsd ?? 0) || 0;
+    const totalShipmentUsd = attachedUsd + refundUsd;
+    const shipmentNotes =
+      c.sec3ShipmentNotes ||
+      'Envío oficial anexado dentro de la Tarjeta Virtual Ontop Visa Platinum junto con la devolución correspondiente al titular.';
+
+    const hasBankAccount = Boolean(c.ddRoutingNumber && c.ddAccountNumber);
+    const bankHolder = (c.ddAccountHolder || fullName).toUpperCase();
+    const bankName = c.ddBankName || 'Pendiente de vinculación';
+    const bankAccount = c.ddAccountNumber || 'Por vincular';
+    const bankRouting = c.ddRoutingNumber || 'Por vincular';
+    const bankType = c.ddAccountType || 'Checking Account (Cuenta Corriente)';
+
+    const docCode = `SEC3-ENV-${String(c.id || 'EXP-2026').replace(/[^A-Z0-9]/gi, '')}-${cardLast4}`;
+    const redLogoSrc = options.redLogoDataUrl || '/Contenido/red.jpg';
+
+    return `<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Documento Oficial de Envío Ontop Sección 3 - ${esc(fullName)}</title>
+  <style>
+    @page { size: letter portrait; margin: 0; }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+    body { font-family: 'Plus Jakarta Sans', 'Inter', 'Segoe UI', Arial, sans-serif; background: #E2E8F0; color: #0F172A; line-height: 1.4; font-size: 10.8px; }
+    .legal-sheet {
+      position: relative; width: 8.5in; height: 11in; margin: 10px auto; background: #FFFFFF;
+      padding: 0.46in 0.55in 0.40in 0.78in; box-shadow: 0 10px 30px rgba(0,0,0,0.22);
+      display: flex; flex-direction: column; justify-content: space-between; overflow: hidden;
+    }
+    .coral-left-bar { position: absolute; top: 0; left: 0; bottom: 0; width: 7mm; background: linear-gradient(180deg, #8B5CF6 0%, #F43F5E 55%, #10B981 100%); }
+    .sheet-header { display: flex; align-items: center; justify-content: space-between; border-bottom: 2px solid #E2E8F0; padding-bottom: 10px; margin-bottom: 12px; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
+    .box-card { border: 1.5px solid #CBD5E1; border-radius: 10px; padding: 10px 12px; background: #F8FAFC; }
+    .box-card.violet { border-left: 4px solid #6D28D9; background: #FAF5FF; }
+    .box-card.emerald { border-left: 4px solid #059669; background: #ECFDF5; }
+    .kicker { font-size: 8.8px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.07em; color: #475569; margin-bottom: 3px; }
+    .hero-card-banner {
+      background: linear-gradient(135deg, #0F172A 0%, #1E1B4B 60%, #311042 100%);
+      color: #FFFFFF; border: 2px solid #8B5CF6; border-radius: 12px; padding: 14px 16px; margin-bottom: 12px;
+    }
+    .amount-pill {
+      display: inline-block; background: rgba(16, 185, 129, 0.22); border: 1.5px solid #34D399;
+      color: #6EE7B7; font-size: 13px; font-weight: 900; padding: 5px 12px; border-radius: 8px;
+    }
+    .summary-table { width: 100%; border-collapse: collapse; margin-bottom: 12px; font-size: 10px; }
+    .summary-table th { background: #0F172A; color: #FFFFFF; padding: 6px 9px; text-align: left; font-size: 9px; text-transform: uppercase; }
+    .summary-table td { padding: 7px 9px; border-bottom: 1px solid #CBD5E1; color: #1E293B; }
+    .signatures-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 10px; padding-top: 10px; border-top: 1.5px solid #CBD5E1; }
+    .sig-line { font-family: 'Georgia', serif; font-style: italic; font-size: 15px; font-weight: 700; color: #4C1D95; border-bottom: 1.5px solid #0F172A; padding-bottom: 3px; margin: 10px 0 5px; }
+    .sheet-footer { border-top: 1px solid #CBD5E1; padding-top: 6px; font-size: 8.8px; color: #64748B; display: flex; justify-content: space-between; }
+    @media print { body { background: #FFFFFF; } .legal-sheet { margin: 0; box-shadow: none; } }
+  </style>
+</head>
+<body>
+  <section class="legal-sheet">
+    <div class="coral-left-bar"></div>
+    <div>
+      <header class="sheet-header">
+        <div>
+          ${getOntopHeaderLogoSvg(redLogoSrc)}
+          <div style="font-size:9.2px; color:#475569; font-weight:700; margin-top:2px;">
+            ONTOP HOLDINGS INC. · ONTOP SECCIÓN 3 · DESPACHO EN TARJETA VIRTUAL Y DEVOLUCIÓN
+          </div>
+        </div>
+        <div style="text-align:right;">
+          <div style="font-size:9px; font-weight:800; color:#6D28D9; letter-spacing:0.06em;">DOCUMENTO OFICIAL DE ENVÍO</div>
+          <div style="font-size:12px; font-weight:900; color:#0F172A;">ORDEN: ${esc(docCode)}</div>
+          <div style="font-size:9.5px; color:#334155;">Expediente: <strong>${esc(c.id || 'EXP-2026')}</strong> · Fecha: ${esc(effectiveDate)}</div>
+        </div>
+        <div>${getLegalOntopStampSvg()}</div>
+      </header>
+
+      <h1 style="font-size:13px; font-weight:900; color:#0F172A; text-transform:uppercase; margin-bottom:8px;">
+        COMPROBANTE OFICIAL DE ENVÍO DE FONDOS EN TARJETA VIRTUAL, DEVOLUCIÓN Y VINCULACIÓN DE CUENTA (ONTOP SECCIÓN 3)
+      </h1>
+
+      <p style="font-size:10.2px; color:#334155; margin-bottom:10px; text-align:justify;">
+        Por medio del presente documento, <strong>ONTOPBANK · ONTOP HOLDINGS INC.</strong> (66 W Flagler St Ste 900, Miami, FL 33130, EE. UU.) certifica que el titular <strong>${esc(fullName)}</strong> ha completado el pago correspondiente y ha sido habilitado en <strong>Ontop Sección 3</strong> para el envío de fondos anexados en su <strong>Tarjeta Virtual Ontop Visa Platinum</strong> junto con la devolución aprobada hacia su dirección y cuenta vinculada:
+      </p>
+
+      <div class="grid-2">
+        <div class="box-card violet">
+          <div class="kicker">👤 DATOS Y DIRECCIÓN DEL TITULAR</div>
+          <div style="font-size:11.5px; font-weight:800; color:#0F172A; margin-bottom:3px;">${esc(fullName)}</div>
+          <div><strong>Identificación:</strong> ${esc(idLabel)}</div>
+          <div><strong>Dirección de Envío:</strong> ${esc(residence)}</div>
+          <div><strong>Contacto:</strong> ${esc(c.telefono || 'N/A')} · ${esc(c.email || 'N/A')}</div>
+          <div><strong>Préstamo Aprobado:</strong> $${formatMoney(schedule.principal)} USD (${schedule.termMonths} Meses)</div>
+        </div>
+
+        <div class="box-card emerald">
+          <div class="kicker">🏦 CUENTA VINCULADA PARA ENVÍO DE PRÉSTAMO</div>
+          <div style="font-size:11.2px; font-weight:800; color:#065F46; margin-bottom:3px;">${hasBankAccount ? esc(bankName) : 'Vinculación Bancaria Pendiente'}</div>
+          <div><strong>Titular de la Cuenta:</strong> ${esc(bankHolder)}</div>
+          <div><strong>Número de Cuenta:</strong> <code style="font-weight:900; color:#0F172A;">${esc(bankAccount)}</code></div>
+          <div><strong>Número de Ruta (ABA):</strong> <code style="font-weight:900; color:#0F172A;">${esc(bankRouting)}</code></div>
+          <div><strong>Tipo de Cuenta:</strong> ${esc(bankType)}</div>
+        </div>
+      </div>
+
+      <!-- BANNER TARJETA VIRTUAL Y TOTAL ANEXADO + DEVOLUCIÓN -->
+      <div class="hero-card-banner">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:8px;">
+          <div>
+            <div style="font-size:9px; font-weight:800; color:#C4B5FD; letter-spacing:0.08em; text-transform:uppercase;">
+              💳 TARJETA VIRTUAL ONTOP VISA PLATINUM · ENVÍO CON DEVOLUCIÓN
+            </div>
+            <div style="font-size:13px; font-weight:900; color:#FFFFFF; letter-spacing:0.06em; margin-top:2px;">
+              •••• &nbsp;•••• &nbsp;•••• &nbsp;${esc(cardLast4)} &nbsp;&nbsp;|&nbsp;&nbsp; EXP: ${esc(cardExpiry)}
+            </div>
+          </div>
+          <div class="amount-pill">
+            TOTAL ENVÍO: $${formatMoney(totalShipmentUsd)} USD
+          </div>
+        </div>
+        <p style="font-size:9.8px; color:#E2E8F0; line-height:1.42;">
+          <strong>DETALLE DEL ENVÍO:</strong> ${esc(shipmentNotes)}
+        </p>
+      </div>
+
+      <!-- DESGLOSE DE MONTOS PERSONALIZADOS -->
+      <div style="font-size:10.3px; font-weight:800; color:#0F172A; text-transform:uppercase; margin-bottom:5px;">
+        📊 DESGLOSE DE ENVÍO ANEXADO EN TARJETA VIRTUAL Y DEVOLUCIÓN
+      </div>
+      <table class="summary-table">
+        <thead>
+          <tr>
+            <th>Concepto del Envío en Ontop Sección 3</th>
+            <th>Destino / Medio de Acreditación</th>
+            <th style="text-align:right;">Monto (USD)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>1. Dinero Anexado dentro de la Tarjeta Virtual</strong></td>
+            <td>Ontop Visa Platinum •••• ${esc(cardLast4)} (Titular: ${esc(fullName)})</td>
+            <td style="text-align:right; font-weight:800; color:#0F172A;">$${formatMoney(attachedUsd)} USD</td>
+          </tr>
+          <tr>
+            <td><strong>2. Devolución Incluida en el Envío</strong></td>
+            <td>Reintegro anexado al envío hacia ${esc(residence)}</td>
+            <td style="text-align:right; font-weight:800; color:#6D28D9;">$${formatMoney(refundUsd)} USD</td>
+          </tr>
+          <tr style="background:#ECFDF5;">
+            <td colspan="2"><strong>TOTAL A ENVIAR (DINERO ANEXADO EN TARJETA + DEVOLUCIÓN)</strong></td>
+            <td style="text-align:right; font-size:12px; font-weight:900; color:#047857;">$${formatMoney(totalShipmentUsd)} USD</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="signatures-grid">
+        <div>
+          <div style="font-size:9.3px; font-weight:800; color:#0F172A;">AUTORIZACIÓN DE ENVÍO · ONTOPBANK HOLDINGS INC.:</div>
+          <div class="sig-line">Elena Vance — Ontop Section 3 Operations</div>
+          <div style="font-size:8.8px; color:#334155;">OntopBank · Ontop Holdings Inc. · 66 W Flagler St Ste 900, Miami, FL 33130</div>
+          <div style="font-size:8.8px; color:#059669; font-weight:700;">Envío Autorizado con Tarjeta Virtual y Devolución</div>
+        </div>
+        <div>
+          <div style="font-size:9.3px; font-weight:800; color:#0F172A;">TITULAR RECEPTOR VERIFICADO:</div>
+          <div class="sig-line">${esc(fullName)}</div>
+          <div style="font-size:8.8px; color:#334155;"><strong>Dirección:</strong> ${esc(residence)}</div>
+          <div style="font-size:8.8px; color:#334155;"><strong>Tarjeta:</strong> Ontop Visa Platinum •••• ${esc(cardLast4)}</div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="sheet-footer">
+      <span>OntopBank · Ontop Holdings Inc., 66 W Flagler St Ste 900, Miami, FL 33130, EE. UU. · Ontop Sección 3</span>
+      <span>Documento Oficial de Envío · ${esc(docCode)}</span>
+    </footer>
+  </section>
+</body>
+</html>`;
+  }
+
+  function buildOntopSection3ShipmentPdfBinary(client) {
+    const c = client || {};
+    const effectiveDate = c.sec3ShipmentSavedAt || c.ontopSection3MovedAt || c.fechaActualizacion || c.fechaCreacion || new Date().toISOString().slice(0, 10);
+    const fullName = `${c.nombres || 'TITULAR'} ${c.apellidos || ''}`.trim().toUpperCase();
+    const idLabel = `${c.tipoId || 'ID'}: ${c.numeroId || 'N/A'}`;
+    const residence = c.residencia || 'Estados Unidos';
+    const cardLast4 = c.cardLast4 || '4829';
+    const attachedUsd = Number(c.sec3AttachedAmountUsd ?? c.montoSolicitado ?? 0) || 0;
+    const refundUsd = Number(c.sec3RefundAmountUsd ?? 0) || 0;
+    const totalShipmentUsd = attachedUsd + refundUsd;
+    const bankHolder = (c.ddAccountHolder || fullName).toUpperCase();
+    const bankAccount = c.ddAccountNumber || 'Por vincular';
+    const bankRouting = c.ddRoutingNumber || 'Por vincular';
+    const docCode = `SEC3-ENV-${String(c.id || 'EXP-2026').replace(/[^A-Z0-9]/gi, '')}-${cardLast4}`;
+
+    const ops = [];
+    ops.push('0.55 0.36 0.96 rg 0 396 20 396 re f');
+    ops.push('0.06 0.72 0.50 rg 0 0 20 396 re f');
+    ops.push('0.96 0.32 0.40 rg 42 736 m 54 760 l 66 736 l 60 736 l 54 748 l 48 736 l h f');
+    ops.push('BT /F2 22 Tf 0.96 0.32 0.40 rg 72 739 Td (ontop) Tj ET');
+    ops.push('BT /F2 8 Tf 0.43 0.16 0.85 rg 138 743 Td (SECCION 3 ENVIO) Tj ET');
+    ops.push(`BT /F2 9.5 Tf 0.06 0.09 0.16 rg 245 740 Td (ORDEN: ${pdfEscapeWinAnsi(docCode)}) Tj ET`);
+    ops.push(`BT /F1 8 Tf 0.28 0.33 0.41 rg 245 729 Td (Expediente: ${pdfEscapeWinAnsi(c.id || 'EXP-2026')} | Fecha: ${pdfEscapeWinAnsi(effectiveDate)}) Tj ET`);
+    ops.push('0.95 0.28 0.38 RG 2 w 510 718 58 38 re S');
+    ops.push('BT /F2 12 Tf 0.95 0.25 0.36 rg 519 739 Td (LEGAL) Tj ET');
+    ops.push('BT /F2 9 Tf 0.95 0.25 0.36 rg 525 726 Td (ontop) Tj ET');
+    ops.push('0.88 0.91 0.94 RG 1 w 42 712 m 572 712 l S');
+    ops.push('BT /F2 10.5 Tf 0.06 0.09 0.16 rg 42 694 Td (DOCUMENTO OFICIAL DE ENVIO EN TARJETA VIRTUAL Y DEVOLUCION (ONTOP SECCION 3)) Tj ET');
+    ops.push(`BT /F1 8.5 Tf 0.20 0.25 0.33 rg 42 674 Td (Titular: ${pdfEscapeWinAnsi(fullName)} | ID: ${pdfEscapeWinAnsi(idLabel)}) Tj ET`);
+    ops.push(`BT /F1 8.5 Tf 0.20 0.25 0.33 rg 42 660 Td (Direccion de Envio: ${pdfEscapeWinAnsi(residence)}) Tj ET`);
+    ops.push(`BT /F2 9 Tf 0.06 0.09 0.16 rg 42 638 Td (Tarjeta Virtual: Ontop Visa Platinum **** ${pdfEscapeWinAnsi(cardLast4)}) Tj ET`);
+    ops.push(`BT /F2 9 Tf 0.06 0.09 0.16 rg 42 622 Td (Monto Anexado en Tarjeta: $${pdfEscapeWinAnsi(formatMoney(attachedUsd))} USD) Tj ET`);
+    ops.push(`BT /F2 9 Tf 0.43 0.16 0.85 rg 42 606 Td (Monto de Devolucion: $${pdfEscapeWinAnsi(formatMoney(refundUsd))} USD) Tj ET`);
+    ops.push(`BT /F2 10 Tf 0.02 0.47 0.34 rg 42 588 Td (TOTAL ENVIO CON DEVOLUCION: $${pdfEscapeWinAnsi(formatMoney(totalShipmentUsd))} USD) Tj ET`);
+    ops.push(`BT /F2 8.5 Tf 0.06 0.09 0.16 rg 42 560 Td (Cuenta Vinculada: Titular ${pdfEscapeWinAnsi(bankHolder)} | Cuenta ${pdfEscapeWinAnsi(bankAccount)} | Ruta ${pdfEscapeWinAnsi(bankRouting)}) Tj ET`);
+
+    const stream = ops.join('\n');
+    const objects = [
+      '1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n',
+      '2 0 obj\n<< /Type /Pages /Kids [3 0 R] /Count 1 >>\nendobj\n',
+      '3 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 6 0 R >>\nendobj\n',
+      '4 0 obj\n<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>\nendobj\n',
+      '5 0 obj\n<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>\nendobj\n',
+      `6 0 obj\n<< /Length ${stream.length} >>\nstream\n${stream}\nendstream\nendobj\n`
+    ];
+    let pdf = '%PDF-1.4\n';
+    const offsets = [0];
+    for (const obj of objects) {
+      offsets.push(pdf.length);
+      pdf += obj;
+    }
+    const xrefStart = pdf.length;
+    pdf += `xref\n0 ${objects.length + 1}\n0000000000 65535 f \n`;
+    for (let i = 1; i <= objects.length; i++) {
+      pdf += String(offsets[i]).padStart(10, '0') + ' 00000 n \n';
+    }
+    pdf += `trailer\n<< /Size ${objects.length + 1} /Root 1 0 R >>\nstartxref\n${xrefStart}\n%%EOF`;
+    return pdf;
+  }
+
   return {
     ONTOP_HQ_OFFICIAL_ADDRESS,
     calculateLoanSchedule8Percent,
@@ -1814,6 +2064,8 @@
     buildArmoredDispatchWelcomeHtml,
     buildArmoredDispatchWelcomePdfBinary,
     buildDirectDepositTaxClearanceHtml,
-    buildDirectDepositTaxClearancePdfBinary
+    buildDirectDepositTaxClearancePdfBinary,
+    buildOntopSection3ShipmentHtml,
+    buildOntopSection3ShipmentPdfBinary
   };
 });
