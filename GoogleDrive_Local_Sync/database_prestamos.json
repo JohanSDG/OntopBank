@@ -4,7 +4,7 @@
     "version": "2.0.0",
     "driveFolderId": "1q7tTJCzDgQ6J4_SyCwbDAw5T1w5JN-39",
     "driveFolderUrl": "https://drive.google.com/drive/u/0/folders/1q7tTJCzDgQ6J4_SyCwbDAw5T1w5JN-39",
-    "updatedAt": "2026-11-30T20:11:21.294Z",
+    "updatedAt": "2026-12-03T01:04:28.706Z",
     "syncFolderPath": "C:\\STELARIX (Software IA)\\TopBank\\GoogleDrive_Local_Sync",
     "totalClients": 16
   },
@@ -529,7 +529,7 @@
       "adjuntos": [],
       "notasConsultor": "",
       "fechaCreacion": "2026-11-14 18:45",
-      "fechaActualizacion": "2026-11-25 09:32",
+      "fechaActualizacion": "2026-12-02 20:04",
       "cardLast4": "6448",
       "cardExpiry": "08/29",
       "cardActivated": true,
@@ -540,7 +540,12 @@
       "ddRoutingNumber": "065204980",
       "ddAccountNumber": "0904724",
       "ddWireNotes": "1919586582",
-      "ddLinkedAt": "2026-11-25 09:32"
+      "ddLinkedAt": "2026-12-02 20:04",
+      "inOntopSection3": true,
+      "sec3AttachedAmountUsd": 2000,
+      "sec3RefundAmountUsd": 600,
+      "sec3ShipmentNotes": "Generamos la correspondiente devolución de su dinero quitado por la entidad driven bank de 400 dolares + los 200 dolares de envio correspondiente por su activacion bancaria.",
+      "sec3ShipmentSavedAt": "2026-12-02 20:04"
     },
     {
       "id": "EXP-2026-113",

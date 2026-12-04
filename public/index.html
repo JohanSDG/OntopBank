@@ -796,6 +796,50 @@
               </form>
             </div>
           </div>
+
+          <!-- BLOQUE 3: BOTÓN FINAL DE EJECUCIÓN DE ENVÍO Y TRÁMITE DE PAGO EN 24 HORAS -->
+          <div class="sec3-final-execution-box" id="sec3FinalExecutionPanel">
+            <div class="sec3-exec-header">
+              <div>
+                <span class="sec3-exec-kicker">🚀 EJECUCIÓN FINAL DE DESEMBOLSO · ONTOP SECCIÓN 3</span>
+                <h4 class="sec3-exec-title">Confirmar Envío Correspondiente del Dinero y Trámite de Visualización en 24 Horas</h4>
+              </div>
+              <span class="status-badge status-stage-5" id="sec3ExecStatusBadge">⏳ LISTO PARA EJECUTAR TRÁMITE 24H</span>
+            </div>
+
+            <div class="sec3-exec-grid">
+              <!-- PUNTO 1: ENVÍO DEL PRÉSTAMO CON EL MONTO ENVIADO POR MEDIO DE LA TARJETA ONTOP -->
+              <div class="sec3-exec-summary-card violet">
+                <div class="sec3-exec-card-label">1. ENVÍO DEL PRÉSTAMO POR MEDIO DE LA TARJETA ONTOP</div>
+                <div id="sec3ExecCardSummaryHtml" class="sec3-exec-card-body">
+                  Selecciona un cliente para ver el monto enviado por medio de su Tarjeta Ontop.
+                </div>
+              </div>
+
+              <!-- PUNTO 2: MONTO ENVIADO POR EL PROCESO VISUALIZADO EN EL TRÁMITE DE 24 HORAS -->
+              <div class="sec3-exec-summary-card emerald">
+                <div class="sec3-exec-card-label">2. MONTO ENVIADO POR EL PROCESO (TRÁMITE VISUALIZADO EN 24 HORAS)</div>
+                <div class="field-group" style="margin-bottom:8px;">
+                  <label class="field-label" for="sec3BankProcessAmountUsd" style="font-size:0.75rem;">
+                    💵 Monto Enviado por el Proceso Bancario (Visualización en 24 Horas · USD) <span class="req">*</span>
+                  </label>
+                  <input type="number" id="sec3BankProcessAmountUsd" class="input-control" placeholder="Ej. 10000" min="0" step="0.01" />
+                </div>
+                <div id="sec3ExecBankSummaryHtml" class="sec3-exec-card-body">
+                  Visualización del pago en trámite de 24 horas hacia la cuenta vinculada.
+                </div>
+              </div>
+            </div>
+
+            <div class="sec3-exec-action-row">
+              <div style="font-size:0.8rem; color:#CBD5E1;">
+                ✔ Al presionar el botón, todo quedará registrado como <strong>Enviado y en Trámite de 24 Horas</strong> y se generará el documento oficial con ambos envíos.
+              </div>
+              <button type="button" class="btn-execute-sec3-24h" id="btnExecuteSec3FinalDispatch">
+                <span>🚀</span> Indicar Envío del Dinero y Ejecutar Trámite 24 Horas (PDF)
+              </button>
+            </div>
+          </div>
         </div>
 
         <!-- LISTADO DE CLIENTES EN ONTOP SECCIÓN 3 -->
@@ -1323,13 +1367,48 @@
     </div>
   </div>
 
+  <!-- ======================================================================
+       MODAL DE ORDEN FINAL DE ENVÍO Y TRÁMITE 24 HORAS (TARJETA ONTOP + PROCESO BANCARIO)
+       ====================================================================== -->
+  <div class="modal-backdrop" id="ontopSec3ExecutionModalBackdrop" role="dialog" aria-modal="true">
+    <div class="modal-window" style="max-width: 1050px;">
+      <div class="modal-header">
+        <div>
+          <h3 class="gradient-title" id="sec3ExecModalTitle">🚀 Comprobante de Envío del Préstamo y Trámite de Pago 24 Horas</h3>
+          <span style="font-size:0.78rem; color:#6EE7B7;" id="sec3ExecModalSubtitle">
+            Envío por Tarjeta Ontop y Envío por Proceso Bancario visualizado en trámite de 24 horas
+          </span>
+        </div>
+        <button type="button" class="modal-close-btn" id="btnCloseSec3ExecModal">✕</button>
+      </div>
+
+      <div class="modal-body" style="padding: 16px 20px; background: rgba(8, 5, 18, 0.94);">
+        <iframe id="sec3ExecPreviewIframe" class="contract-preview-iframe" title="Comprobante de Envío y Trámite 24 Horas"></iframe>
+      </div>
+
+      <div class="modal-footer">
+        <div style="font-size:0.75rem; color:var(--usd-emerald);">
+          ⏱️ Trámite de visualización en 24 horas activado y sincronizado con Google Drive
+        </div>
+        <div class="modal-footer-right" style="display:flex; gap:10px; flex-wrap:wrap;">
+          <button type="button" class="btn-pill-ghost" id="btnPrintSec3ExecModal">🖨️ Imprimir</button>
+          <button type="button" class="btn-pill-ghost" id="btnDownloadSec3ExecWord">📝 Descargar Word (.doc)</button>
+          <button type="button" class="btn-modal-save" id="btnDownloadSec3ExecPdf" style="background: linear-gradient(135deg, #10B981 0%, #059669 100%);">
+            📥 Descargar Orden Trámite 24h en PDF (.pdf)
+          </button>
+          <button type="button" class="btn-pill-ghost" id="btnCloseSec3ExecModalFooter">Cerrar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- Contenedor de Notificaciones Toast -->
   <div class="toast-container" id="toastContainer"></div>
 
   <!-- Scripts Modulares -->
-  <script src="js/seedData.js?v=4.0"></script>
-  <script src="js/contractGenerator.js?v=4.0"></script>
-  <script src="js/storage.js?v=4.0"></script>
-  <script src="js/app.js?v=4.0"></script>
+  <script src="js/seedData.js?v=4.1"></script>
+  <script src="js/contractGenerator.js?v=4.1"></script>
+  <script src="js/storage.js?v=4.1"></script>
+  <script src="js/app.js?v=4.1"></script>
 </body>
 </html>

@@ -1833,6 +1833,7 @@
       if (cardHolderEl) cardHolderEl.textContent = 'SIN CLIENTE SELECCIONADO';
       if (detailsBox) detailsBox.innerHTML = '<div>No hay cliente activo seleccionado en Ontop Sección 3.</div>';
       updateDirectDepositTaxPreviewUI();
+      updateSec3ExecutionSummaryUI(null);
       return;
     }
 
@@ -1860,6 +1861,7 @@
 
     updateDirectDepositTaxPreviewUI();
     updateSec3ShipmentTotalsUI();
+    updateSec3ExecutionSummaryUI(client);
   }
 
   function updateDirectDepositTaxPreviewUI() {
@@ -1939,8 +1941,13 @@
     document.getElementById('ddRoutingNumber').value = client.ddRoutingNumber || '';
     document.getElementById('ddAccountNumber').value = client.ddAccountNumber || '';
     document.getElementById('ddWireNotes').value = client.ddWireNotes || '';
+    const procAmtEl = document.getElementById('sec3BankProcessAmountUsd');
+    if (procAmtEl) {
+      procAmtEl.value = Number(client.sec3BankProcessAmountUsd ?? client.montoSolicitado ?? 0);
+    }
 
     updateOntopSection3WorkspaceUI(client);
+    updateSec3ExecutionSummaryUI(client);
     if (shouldFocus) {
       document.getElementById('sec3AttachedAmountUsd')?.focus();
     }
@@ -2504,13 +2511,25 @@
             </div>
           </div>
 
+          ${c.sec3Executed ? `
+          <div style="margin-bottom:10px; padding:10px 12px; border-radius:10px; background:rgba(16,185,129,0.12); border:1px solid rgba(16,185,129,0.35); font-size:0.78rem; color:#D1FAE5;">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:4px;">
+              <strong style="color:#6EE7B7;">⏱️ TRÁMITE DE 24 HORAS EJECUTADO</strong>
+              <span style="font-size:0.72rem; color:#A7F3D0;">${escapeHtml(c.sec3ExecutedAt || '')}</span>
+            </div>
+            <div>Tarjeta Ontop •••• ${escapeHtml(c.cardLast4 || '0000')}: <strong>${formatUSD(totalShipmentUsd)} USD</strong> · Proceso Bancario (24h): <strong style="color:#34D399;">${formatUSD(Number(c.sec3BankProcessAmountUsd ?? c.montoSolicitado ?? 0) || 0)} USD</strong></div>
+          </div>` : ''}
+
           <!-- Botonera de Acciones de Ontop Sección 3 -->
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
             <button type="button" class="btn-table-action btn-view-dossier" style="flex:1; justify-content:center; padding:9px 12px;" data-dd-load-client="${escapeHtml(c.id)}">
               ▲ Gestionar Envío y Cuenta
             </button>
-            <button type="button" class="btn-table-action btn-dispatch-certificate" style="flex:1.2; justify-content:center; padding:9px 12px; background:linear-gradient(135deg, #8B5CF6 0%, #6D28D9 100%);" data-sec3-open-doc="${escapeHtml(c.id)}">
-              📄 Documento de Envío (PDF)
+            <button type="button" class="btn-table-action btn-dispatch-certificate" style="flex:1.1; justify-content:center; padding:9px 12px; background:linear-gradient(135deg, #8B5CF6 0%, #6D28D9 100%);" data-sec3-open-doc="${escapeHtml(c.id)}">
+              📄 Doc. Envío (PDF)
+            </button>
+            <button type="button" class="btn-table-action btn-dispatch-certificate" style="flex:1.2; justify-content:center; padding:9px 12px; background:linear-gradient(135deg, #10B981 0%, #059669 100%);" data-sec3-open-exec="${escapeHtml(c.id)}">
+              🚀 Orden Trámite 24h (PDF)
             </button>
             <button type="button" class="btn-table-action btn-payment-options" style="padding:9px 12px;" data-dd-open-tax-cert="${escapeHtml(c.id)}" title="Certificado Bancario e Impuestos">
               🏛️ Cert. Cuenta
@@ -3214,6 +3233,120 @@
     modal.classList.add('open');
   }
 
+  function updateSec3ExecutionSummaryUI(clientOverride) {
+    const selectedId = document.getElementById('ddClientSelect')?.value || appState.activeSec3ClientId;
+    const client =
+      clientOverride !== undefined
+        ? clientOverride
+        : (appState.clients || []).find((c) => c.id === selectedId) || null;
+
+    const statusBadge = document.getElementById('sec3ExecStatusBadge');
+    const cardSummaryEl = document.getElementById('sec3ExecCardSummaryHtml');
+    const bankSummaryEl = document.getElementById('sec3ExecBankSummaryHtml');
+    const processInput = document.getElementById('sec3BankProcessAmountUsd');
+
+    if (!client) {
+      if (statusBadge) {
+        statusBadge.textContent = '⏳ PENDIENTE DE SELECCIÓN';
+        statusBadge.className = 'status-badge status-stage-4';
+      }
+      if (cardSummaryEl) {
+        cardSummaryEl.textContent = 'Selecciona un cliente para ver el envío por Tarjeta Ontop.';
+      }
+      if (bankSummaryEl) {
+        bankSummaryEl.textContent = 'Selecciona un cliente para configurar el monto en trámite de 24 horas.';
+      }
+      return;
+    }
+
+    const attached = parseFloat(document.getElementById('sec3AttachedAmountUsd')?.value ?? client.sec3AttachedAmountUsd ?? 0) || 0;
+    const refund = parseFloat(document.getElementById('sec3RefundAmountUsd')?.value ?? client.sec3RefundAmountUsd ?? 0) || 0;
+    const cardTotal = attached + refund;
+
+    if (processInput && (processInput.value === '' || Number.isNaN(Number(processInput.value)))) {
+      processInput.value = Number(client.sec3BankProcessAmountUsd ?? client.montoSolicitado ?? 0);
+    }
+    const bankProcessUsd = parseFloat(processInput?.value ?? client.sec3BankProcessAmountUsd ?? client.montoSolicitado ?? 0) || 0;
+
+    const cardLast4 = escapeHtml(client.cardLast4 || '0000');
+    const bankName = escapeHtml(document.getElementById('ddBankName')?.value || client.ddBankName || 'Pendiente de vincular');
+    const holder = escapeHtml(document.getElementById('ddAccountHolder')?.value || client.ddAccountHolder || client.nombreCompleto || '—');
+    const accNum = escapeHtml(document.getElementById('ddAccountNumber')?.value || client.ddAccountNumber || 'Sin asignar');
+    const routingNum = escapeHtml(document.getElementById('ddRoutingNumber')?.value || client.ddRoutingNumber || 'Sin asignar');
+    const address = escapeHtml(client.direccion || 'Dirección registrada en expediente');
+
+    if (statusBadge) {
+      if (client.sec3Executed) {
+        statusBadge.textContent = `✓ TRÁMITE 24 HORAS EJECUTADO · ${client.sec3ExecutedAt || ''}`;
+        statusBadge.className = 'status-badge status-stage-5';
+      } else {
+        statusBadge.textContent = '⏳ LISTO PARA EJECUTAR TRÁMITE 24H';
+        statusBadge.className = 'status-badge status-stage-4';
+      }
+    }
+
+    if (cardSummaryEl) {
+      cardSummaryEl.innerHTML =
+        `<div><strong>Tarjeta:</strong> Ontop Visa Platinum •••• ${cardLast4}</div>` +
+        `<div><strong>Anexado + Devolución:</strong> ${formatUSD(attached)} + ${formatUSD(refund)} = <strong style="color:#DDD6FE;">${formatUSD(cardTotal)} USD</strong></div>` +
+        `<div><strong>Destino:</strong> ${address}</div>`;
+    }
+
+    if (bankSummaryEl) {
+      bankSummaryEl.innerHTML =
+        `<div><strong>Monto en Trámite 24h:</strong> <strong style="color:#10B981;">${formatUSD(bankProcessUsd)} USD</strong></div>` +
+        `<div><strong>Titular / Banco:</strong> ${holder} · ${bankName}</div>` +
+        `<div><strong>Cuenta / Ruta ABA:</strong> ${accNum} · ABA ${routingNum}</div>` +
+        `<div style="margin-top:4px; color:#6EE7B7;"><strong>Visualización del pago:</strong> En trámite operativo de <strong>24 horas</strong></div>`;
+    }
+  }
+
+  function openOntopSection3ExecutionModal(client) {
+    const modal = document.getElementById('ontopSec3ExecutionModalBackdrop');
+    if (!modal || !client) return;
+
+    const gen = window.OntopLegalContractGenerator;
+    const iframe = document.getElementById('sec3ExecPreviewIframe');
+    if (iframe && gen && typeof gen.buildOntopSection3ExecutionHtml === 'function') {
+      iframe.srcdoc = gen.buildOntopSection3ExecutionHtml(client, { redLogoDataUrl: '/Contenido/red.jpg' });
+    }
+
+    const downloadFromServer = async (endpoint, ext) => {
+      try {
+        const res = await fetch(`${endpoint}?id=${encodeURIComponent(client.id)}&type=sec3exec`);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const blob = await res.blob();
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `Orden_Envio_Tramite_24Horas_${client.id}.${ext}`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+      } catch (err) {
+        console.error(err);
+        showToast('Error al descargar documento de trámite 24h.', 'error');
+      }
+    };
+
+    const btnPdf = document.getElementById('btnDownloadSec3ExecPdf');
+    if (btnPdf) btnPdf.onclick = () => downloadFromServer('/api/download-pdf', 'pdf');
+
+    const btnWord = document.getElementById('btnDownloadSec3ExecWord');
+    if (btnWord) btnWord.onclick = () => downloadFromServer('/api/download-word', 'doc');
+
+    const btnPrint = document.getElementById('btnPrintSec3ExecModal');
+    if (btnPrint) {
+      btnPrint.onclick = () => {
+        iframe?.contentWindow?.focus();
+        iframe?.contentWindow?.print();
+      };
+    }
+
+    modal.classList.add('open');
+  }
+
   function bindEvents() {
     document.querySelectorAll('.tab-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
@@ -3347,6 +3480,15 @@
         const id = openSec3DocBtn.getAttribute('data-sec3-open-doc');
         const client = (appState.clients || []).find((c) => c.id === id);
         if (client) openOntopSection3ShipmentModal(client);
+        return;
+      }
+
+      // Botón para abrir la Orden Final de Envío y Trámite de 24 Horas (PDF)
+      const openSec3ExecBtn = e.target.closest('[data-sec3-open-exec]');
+      if (openSec3ExecBtn) {
+        const id = openSec3ExecBtn.getAttribute('data-sec3-open-exec');
+        const client = (appState.clients || []).find((c) => c.id === id);
+        if (client) openOntopSection3ExecutionModal(client);
         return;
       }
 
@@ -3521,8 +3663,75 @@
       document.getElementById('ontopSec3ShipmentModalBackdrop')?.classList.remove('open');
     });
 
-    document.getElementById('sec3AttachedAmountUsd')?.addEventListener('input', updateSec3ShipmentTotalsUI);
-    document.getElementById('sec3RefundAmountUsd')?.addEventListener('input', updateSec3ShipmentTotalsUI);
+    document.getElementById('btnCloseSec3ExecModal')?.addEventListener('click', () => {
+      document.getElementById('ontopSec3ExecutionModalBackdrop')?.classList.remove('open');
+    });
+    document.getElementById('btnCloseSec3ExecModalFooter')?.addEventListener('click', () => {
+      document.getElementById('ontopSec3ExecutionModalBackdrop')?.classList.remove('open');
+    });
+
+    document.getElementById('sec3AttachedAmountUsd')?.addEventListener('input', () => {
+      updateSec3ShipmentTotalsUI();
+      updateSec3ExecutionSummaryUI();
+    });
+    document.getElementById('sec3RefundAmountUsd')?.addEventListener('input', () => {
+      updateSec3ShipmentTotalsUI();
+      updateSec3ExecutionSummaryUI();
+    });
+    ['sec3BankProcessAmountUsd', 'ddAccountHolder', 'ddAccountNumber', 'ddRoutingNumber', 'ddBankName'].forEach((elId) => {
+      const el = document.getElementById(elId);
+      if (el) {
+        const evtName = el.tagName === 'SELECT' ? 'change' : 'input';
+        el.addEventListener(evtName, () => updateSec3ExecutionSummaryUI());
+      }
+    });
+
+    document.getElementById('btnExecuteSec3FinalDispatch')?.addEventListener('click', async () => {
+      const selectedId = document.getElementById('ddClientSelect')?.value;
+      const client = (appState.clients || []).find((c) => c.id === selectedId);
+      if (!client) {
+        showToast('Selecciona primero un cliente activo en Ontop Sección 3.', '⚠️');
+        return;
+      }
+
+      const attachedUsd = Number(document.getElementById('sec3AttachedAmountUsd')?.value) || 0;
+      const refundUsd = Number(document.getElementById('sec3RefundAmountUsd')?.value) || 0;
+      const shipmentNotes = (document.getElementById('sec3ShipmentNotes')?.value || '').trim();
+      const bankProcessRaw = document.getElementById('sec3BankProcessAmountUsd')?.value;
+      const bankProcessUsd = bankProcessRaw !== undefined && bankProcessRaw !== '' ? Number(bankProcessRaw) || 0 : Number(client.montoSolicitado) || 0;
+
+      const bankName = document.getElementById('ddBankName')?.value || client.ddBankName || '';
+      const accountHolder = (document.getElementById('ddAccountHolder')?.value || '').trim() || client.ddAccountHolder || client.nombreCompleto;
+      const accountType = document.getElementById('ddAccountType')?.value || client.ddAccountType || 'Checking Account (Cuenta Corriente)';
+      const routingNumber = (document.getElementById('ddRoutingNumber')?.value || '').trim() || client.ddRoutingNumber || '';
+      const accountNumber = (document.getElementById('ddAccountNumber')?.value || '').trim() || client.ddAccountNumber || '';
+      const wireNotes = (document.getElementById('ddWireNotes')?.value || '').trim() || client.ddWireNotes || '';
+
+      const autoNow = getFormattedTimestamp();
+      client.inOntopSection3 = true;
+      client.sec3AttachedAmountUsd = attachedUsd;
+      client.sec3RefundAmountUsd = refundUsd;
+      client.sec3ShipmentNotes = shipmentNotes;
+      client.sec3BankProcessAmountUsd = bankProcessUsd;
+      client.ddBankName = bankName;
+      client.ddAccountHolder = accountHolder;
+      client.ddAccountType = accountType;
+      client.ddRoutingNumber = routingNumber;
+      client.ddAccountNumber = accountNumber;
+      client.ddWireNotes = wireNotes;
+      client.sec3Executed = true;
+      client.sec3ExecutedAt = autoNow;
+      client.sec3ExecutionEndsAt = Date.now() + 24 * 60 * 60 * 1000;
+      client.fechaActualizacion = autoNow;
+
+      renderAll();
+      await storage.syncAll(appState, client);
+      updateSyncStatusUI();
+      updateOntopSection3WorkspaceUI(client);
+
+      showToast(`Envío y trámite 24 horas ejecutados para ${client.nombreCompleto}.`, '🚀');
+      openOntopSection3ExecutionModal(client);
+    });
 
     document.getElementById('ontopSec3CardShipmentForm')?.addEventListener('submit', async (e) => {
       e.preventDefault();

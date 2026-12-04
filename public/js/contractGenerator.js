@@ -2055,6 +2055,252 @@
     return pdf;
   }
 
+  // ==========================================================================
+  // DOCUMENTO FINAL DE EJECUCIÓN DE ENVÍO Y TRÁMITE 24 HORAS (TARJETA ONTOP + PROCESO BANCARIO)
+  // ==========================================================================
+  function buildOntopSection3ExecutionHtml(client, options = {}) {
+    const c = client || {};
+    const schedule = calculateLoanSchedule8Percent(c.montoSolicitado || 10000);
+    const effectiveDate = c.sec3ExecutedAt || c.fechaActualizacion || c.fechaCreacion || new Date().toISOString().slice(0, 16).replace('T', ' ');
+    const fullName = `${c.nombres || 'TITULAR'} ${c.apellidos || ''}`.trim().toUpperCase();
+    const idLabel = `${c.tipoId || 'ID'}: ${c.numeroId || 'N/A'}`;
+    const residence = c.residencia || 'Estados Unidos';
+    const cardLast4 = c.cardLast4 || '4829';
+    const cardExpiry = c.cardExpiry || '08/29';
+
+    const attachedUsd = Number(c.sec3AttachedAmountUsd ?? c.montoSolicitado ?? 0) || 0;
+    const refundUsd = Number(c.sec3RefundAmountUsd ?? 0) || 0;
+    const totalCardUsd = attachedUsd + refundUsd;
+    const bankProcessUsd = Number(c.sec3BankProcessAmountUsd ?? c.montoSolicitado ?? 0) || 0;
+    const grandTotalDispatchedUsd = totalCardUsd + bankProcessUsd;
+
+    const shipmentNotes =
+      c.sec3ShipmentNotes ||
+      'Envío oficial del préstamo y devolución anexada en Tarjeta Virtual Ontop.';
+    const bankHolder = (c.ddAccountHolder || fullName).toUpperCase();
+    const bankName = c.ddBankName || 'Entidad Bancaria Vinculada';
+    const bankAccount = c.ddAccountNumber || 'Por vincular';
+    const bankRouting = c.ddRoutingNumber || 'Por vincular';
+    const bankType = c.ddAccountType || 'Checking Account (Cuenta Corriente)';
+    const orderCode = `TRAMITE24H-${String(c.id || 'EXP-2026').replace(/[^A-Z0-9]/gi, '')}-${cardLast4}`;
+    const redLogoSrc = options.redLogoDataUrl || '/Contenido/red.jpg';
+
+    return `<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Orden Oficial de Envío y Trámite 24 Horas - ${esc(fullName)}</title>
+  <style>
+    @page { size: letter portrait; margin: 0; }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+    body { font-family: 'Plus Jakarta Sans', 'Inter', 'Segoe UI', Arial, sans-serif; background: #E2E8F0; color: #0F172A; line-height: 1.4; font-size: 10.6px; }
+    .legal-sheet {
+      position: relative; width: 8.5in; height: 11in; margin: 10px auto; background: #FFFFFF;
+      padding: 0.44in 0.55in 0.38in 0.78in; box-shadow: 0 10px 30px rgba(0,0,0,0.22);
+      display: flex; flex-direction: column; justify-content: space-between; overflow: hidden;
+    }
+    .coral-left-bar { position: absolute; top: 0; left: 0; bottom: 0; width: 7mm; background: linear-gradient(180deg, #10B981 0%, #6D28D9 55%, #F43F5E 100%); }
+    .sheet-header { display: flex; align-items: center; justify-content: space-between; border-bottom: 2px solid #E2E8F0; padding-bottom: 10px; margin-bottom: 10px; }
+    .status-banner-24h {
+      background: linear-gradient(135deg, #064E3B 0%, #0F172A 100%);
+      color: #FFFFFF; border: 2px solid #10B981; border-radius: 12px; padding: 12px 15px; margin-bottom: 11px;
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+    }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 11px; }
+    .box-card { border: 1.5px solid #CBD5E1; border-radius: 10px; padding: 10px 12px; background: #F8FAFC; }
+    .box-card.violet { border-left: 4px solid #6D28D9; background: #FAF5FF; }
+    .box-card.emerald { border-left: 4px solid #059669; background: #ECFDF5; }
+    .kicker { font-size: 8.7px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: #475569; margin-bottom: 3px; }
+    .exec-table { width: 100%; border-collapse: collapse; margin-bottom: 11px; font-size: 9.8px; }
+    .exec-table th { background: #0F172A; color: #FFFFFF; padding: 6px 9px; text-align: left; font-size: 8.8px; text-transform: uppercase; }
+    .exec-table td { padding: 7px 9px; border-bottom: 1px solid #CBD5E1; color: #1E293B; }
+    .signatures-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 8px; padding-top: 10px; border-top: 1.5px solid #CBD5E1; }
+    .sig-line { font-family: 'Georgia', serif; font-style: italic; font-size: 15px; font-weight: 700; color: #4C1D95; border-bottom: 1.5px solid #0F172A; padding-bottom: 3px; margin: 10px 0 5px; }
+    .sheet-footer { border-top: 1px solid #CBD5E1; padding-top: 6px; font-size: 8.8px; color: #64748B; display: flex; justify-content: space-between; }
+    @media print { body { background: #FFFFFF; } .legal-sheet { margin: 0; box-shadow: none; } }
+  </style>
+</head>
+<body>
+  <section class="legal-sheet">
+    <div class="coral-left-bar"></div>
+    <div>
+      <header class="sheet-header">
+        <div>
+          ${getOntopHeaderLogoSvg(redLogoSrc)}
+          <div style="font-size:9px; color:#475569; font-weight:700; margin-top:2px;">
+            ONTOP HOLDINGS INC. · ONTOP SECCIÓN 3 · EJECUCIÓN DE ENVÍO Y TRÁMITE 24 HORAS
+          </div>
+        </div>
+        <div style="text-align:right;">
+          <div style="font-size:9px; font-weight:800; color:#059669; letter-spacing:0.06em;">TRÁMITE DE DESEMBOLSO 24 HORAS</div>
+          <div style="font-size:11.5px; font-weight:900; color:#0F172A;">ORDEN: ${esc(orderCode)}</div>
+          <div style="font-size:9.3px; color:#334155;">Expediente: <strong>${esc(c.id || 'EXP-2026')}</strong> · Ejecutado: ${esc(effectiveDate)}</div>
+        </div>
+        <div>${getLegalOntopStampSvg()}</div>
+      </header>
+
+      <h1 style="font-size:12.8px; font-weight:900; color:#0F172A; text-transform:uppercase; margin-bottom:8px;">
+        ORDEN OFICIAL DE ENVÍO DEL PRÉSTAMO POR TARJETA ONTOP Y TRÁMITE DE PAGO EN 24 HORAS POR PROCESO BANCARIO
+      </h1>
+
+      <div class="status-banner-24h">
+        <div>
+          <div style="font-size:9px; font-weight:800; color:#6EE7B7; letter-spacing:0.08em; text-transform:uppercase;">
+            ⏱️ ESTADO DEL TRÁMITE: EN EJECUCIÓN · VISUALIZACIÓN DE PAGO EN 24 HORAS
+          </div>
+          <div style="font-size:12.2px; font-weight:900; color:#FFFFFF; margin-top:2px;">
+            Titular: ${esc(fullName)} (${esc(idLabel)}) · Préstamo Aprobado: $${formatMoney(schedule.principal)} USD
+          </div>
+          <div style="font-size:9.5px; color:#D1FAE5; margin-top:2px;">
+            Dirección: ${esc(residence)} · Tel: ${esc(c.telefono || 'N/A')}
+          </div>
+        </div>
+        <div style="background:rgba(16,185,129,0.22); border:1.5px solid #34D399; border-radius:9px; padding:7px 12px; text-align:right; flex-shrink:0;">
+          <div style="font-size:8.5px; font-weight:800; color:#A7F3D0; text-transform:uppercase;">VENTANA DE PAGO</div>
+          <div style="font-size:15px; font-weight:900; color:#FFFFFF;">24 HORAS</div>
+        </div>
+      </div>
+
+      <!-- DOS BLOQUES CLAROS: 1. TARJETA ONTOP y 2. PROCESO 24 HORAS -->
+      <div class="grid-2">
+        <div class="box-card violet">
+          <div class="kicker">💳 1. ENVÍO DEL PRÉSTAMO POR MEDIO DE LA TARJETA ONTOP</div>
+          <div style="font-size:11px; font-weight:800; color:#4C1D95; margin-bottom:4px;">Ontop Visa Platinum · •••• •••• •••• ${esc(cardLast4)} (EXP ${esc(cardExpiry)})</div>
+          <div><strong>Monto Anexado en Tarjeta Ontop:</strong> <strong style="color:#0F172A;">$${formatMoney(attachedUsd)} USD</strong></div>
+          <div><strong>Devolución Incluida en Tarjeta:</strong> <strong style="color:#6D28D9;">$${formatMoney(refundUsd)} USD</strong></div>
+          <div><strong>Total Enviado en Tarjeta Ontop:</strong> <strong style="color:#047857;">$${formatMoney(totalCardUsd)} USD</strong></div>
+          <div style="font-size:9.3px; color:#475569; margin-top:4px;"><strong>Detalle:</strong> ${esc(shipmentNotes)}</div>
+        </div>
+
+        <div class="box-card emerald">
+          <div class="kicker">🏦 2. MONTO ENVIADO POR EL PROCESO (TRÁMITE VISUALIZADO EN 24 HORAS)</div>
+          <div style="font-size:11px; font-weight:800; color:#065F46; margin-bottom:4px;">${esc(bankName)}</div>
+          <div><strong>Monto Enviado por Proceso (24h):</strong> <strong style="color:#047857; font-size:11.5px;">$${formatMoney(bankProcessUsd)} USD</strong></div>
+          <div><strong>Titular de la Cuenta:</strong> ${esc(bankHolder)}</div>
+          <div><strong>Número de Cuenta:</strong> <code style="font-weight:900; color:#0F172A;">${esc(bankAccount)}</code></div>
+          <div><strong>Número de Ruta (ABA):</strong> <code style="font-weight:900; color:#0F172A;">${esc(bankRouting)}</code> (${esc(bankType)})</div>
+        </div>
+      </div>
+
+      <div style="font-size:10.2px; font-weight:800; color:#0F172A; text-transform:uppercase; margin-bottom:5px;">
+        📊 RESUMEN INTEGRAL DEL ENVÍO EJECUTADO Y VISUALIZACIÓN DEL PAGO EN 24 HORAS
+      </div>
+      <table class="exec-table">
+        <thead>
+          <tr>
+            <th>Concepto / Canal de Envío</th>
+            <th>Destino / Información Verificada</th>
+            <th>Plazo de Visualización</th>
+            <th style="text-align:right;">Monto Enviado (USD)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>1A. Envío del Préstamo en Tarjeta Ontop</strong></td>
+            <td>Tarjeta Ontop Visa Platinum •••• ${esc(cardLast4)} (Dirección: ${esc(residence)})</td>
+            <td><strong>Inmediato / En Tarjeta</strong></td>
+            <td style="text-align:right; font-weight:800;">$${formatMoney(attachedUsd)} USD</td>
+          </tr>
+          <tr>
+            <td><strong>1B. Devolución Anexada en Tarjeta Ontop</strong></td>
+            <td>Reintegro incorporado en la Tarjeta Ontop del Titular</td>
+            <td><strong>Inmediato / Con Tarjeta</strong></td>
+            <td style="text-align:right; font-weight:800; color:#6D28D9;">$${formatMoney(refundUsd)} USD</td>
+          </tr>
+          <tr>
+            <td><strong>2. Envío por Proceso Bancario (Depósito Directo)</strong></td>
+            <td>${esc(bankName)} · Titular: ${esc(bankHolder)} · Cta: ${esc(bankAccount)} · Ruta: ${esc(bankRouting)}</td>
+            <td><strong style="color:#047857;">Trámite 24 Horas</strong></td>
+            <td style="text-align:right; font-weight:900; color:#047857;">$${formatMoney(bankProcessUsd)} USD</td>
+          </tr>
+          <tr style="background:#ECFDF5;">
+            <td colspan="3"><strong>TOTAL GENERAL ENVIADO EN LA OPERACIÓN (TARJETA ONTOP + PROCESO BANCARIO 24H)</strong></td>
+            <td style="text-align:right; font-size:11.5px; font-weight:900; color:#047857;">$${formatMoney(grandTotalDispatchedUsd)} USD</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div style="background:#F8FAFC; border:1px solid #CBD5E1; border-left:4px solid #10B981; border-radius:8px; padding:9px 12px; font-size:9.6px; color:#1E293B; margin-bottom:8px;">
+        <strong>CONFIRMACIÓN DE TRÁMITE 24 HORAS:</strong> Se deja constancia de que toda la documentación y pagos previos se encuentran al día. El monto enviado por medio de la <strong>Tarjeta Ontop ($${formatMoney(totalCardUsd)} USD)</strong> y el monto enviado por el <strong>proceso bancario ($${formatMoney(bankProcessUsd)} USD)</strong> han sido despachados, quedando este último habilitado para ser <strong>visualizado en el trámite de 24 horas</strong> en la cuenta bancaria del titular (${esc(bankHolder)}).
+      </div>
+
+      <div class="signatures-grid">
+        <div>
+          <div style="font-size:9.2px; font-weight:800; color:#0F172A;">EJECUCIÓN AUTORIZADA · ONTOPBANK HOLDINGS INC.:</div>
+          <div class="sig-line">Elena Vance — Disbursement &amp; 24h Clearing Officer</div>
+          <div style="font-size:8.7px; color:#334155;">66 W Flagler St Ste 900, Miami, FL 33130, Estados Unidos</div>
+        </div>
+        <div>
+          <div style="font-size:9.2px; font-weight:800; color:#0F172A;">TITULAR BENEFICIARIO DEL ENVÍO:</div>
+          <div class="sig-line">${esc(fullName)}</div>
+          <div style="font-size:8.7px; color:#334155;">Tarjeta Ontop •••• ${esc(cardLast4)} · Cta: ${esc(bankAccount)} · Ruta: ${esc(bankRouting)}</div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="sheet-footer">
+      <span>OntopBank · Ontop Holdings Inc., 66 W Flagler St Ste 900, Miami, FL 33130, EE. UU. · Ontop Sección 3</span>
+      <span>Orden de Envío &amp; Trámite 24 Horas · ${esc(orderCode)}</span>
+    </footer>
+  </section>
+</body>
+</html>`;
+  }
+
+  function buildOntopSection3ExecutionPdfBinary(client) {
+    const c = client || {};
+    const schedule = calculateLoanSchedule8Percent(c.montoSolicitado || 10000);
+    const effectiveDate = c.sec3ExecutedAt || c.fechaActualizacion || c.fechaCreacion || new Date().toISOString().slice(0, 10);
+    const fullName = `${c.nombres || 'TITULAR'} ${c.apellidos || ''}`.trim().toUpperCase();
+    const cardLast4 = c.cardLast4 || '4829';
+    const attachedUsd = Number(c.sec3AttachedAmountUsd ?? c.montoSolicitado ?? 0) || 0;
+    const refundUsd = Number(c.sec3RefundAmountUsd ?? 0) || 0;
+    const totalCardUsd = attachedUsd + refundUsd;
+    const bankProcessUsd = Number(c.sec3BankProcessAmountUsd ?? c.montoSolicitado ?? 0) || 0;
+    const bankHolder = (c.ddAccountHolder || fullName).toUpperCase();
+    const bankAccount = c.ddAccountNumber || 'Por vincular';
+    const bankRouting = c.ddRoutingNumber || 'Por vincular';
+    const orderCode = `TRAMITE24H-${String(c.id || 'EXP-2026').replace(/[^A-Z0-9]/gi, '')}-${cardLast4}`;
+
+    const ops = [];
+    ops.push('0.06 0.72 0.50 rg 0 396 20 396 re f');
+    ops.push('0.43 0.16 0.85 rg 0 0 20 396 re f');
+    ops.push('0.96 0.32 0.40 rg 42 736 m 54 760 l 66 736 l 60 736 l 54 748 l 48 736 l h f');
+    ops.push('BT /F2 22 Tf 0.96 0.32 0.40 rg 72 739 Td (ontop) Tj ET');
+    ops.push('BT /F2 8 Tf 0.02 0.47 0.34 rg 138 743 Td (TRAMITE 24 HORAS) Tj ET');
+    ops.push(`BT /F2 9.5 Tf 0.06 0.09 0.16 rg 245 740 Td (ORDEN: ${pdfEscapeWinAnsi(orderCode)}) Tj ET`);
+    ops.push(`BT /F1 8 Tf 0.28 0.33 0.41 rg 245 729 Td (Expediente: ${pdfEscapeWinAnsi(c.id || 'EXP-2026')} | Fecha: ${pdfEscapeWinAnsi(effectiveDate)}) Tj ET`);
+    ops.push('0.88 0.91 0.94 RG 1 w 42 712 m 572 712 l S');
+    ops.push('BT /F2 10.5 Tf 0.06 0.09 0.16 rg 42 694 Td (ORDEN DE ENVIO POR TARJETA ONTOP Y TRAMITE DE PAGO EN 24 HORAS) Tj ET');
+    ops.push(`BT /F1 8.5 Tf 0.20 0.25 0.33 rg 42 674 Td (Titular: ${pdfEscapeWinAnsi(fullName)} | Prestamo Aprobado: $${pdfEscapeWinAnsi(formatMoney(schedule.principal))} USD) Tj ET`);
+    ops.push(`BT /F2 9 Tf 0.43 0.16 0.85 rg 42 650 Td (1. ENVIO POR TARJETA ONTOP **** ${pdfEscapeWinAnsi(cardLast4)}: Anexado $${pdfEscapeWinAnsi(formatMoney(attachedUsd))} + Devolucion $${pdfEscapeWinAnsi(formatMoney(refundUsd))} = $${pdfEscapeWinAnsi(formatMoney(totalCardUsd))} USD) Tj ET`);
+    ops.push(`BT /F2 9 Tf 0.02 0.47 0.34 rg 42 628 Td (2. MONTO ENVIADO POR PROCESO (VISUALIZADO EN TRAMITE 24 HORAS): $${pdfEscapeWinAnsi(formatMoney(bankProcessUsd))} USD) Tj ET`);
+    ops.push(`BT /F1 8.5 Tf 0.12 0.16 0.23 rg 42 610 Td (Cuenta: ${pdfEscapeWinAnsi(bankAccount)} | Ruta ABA: ${pdfEscapeWinAnsi(bankRouting)} | Titular: ${pdfEscapeWinAnsi(bankHolder)}) Tj ET`);
+
+    const stream = ops.join('\n');
+    const objects = [
+      '1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n',
+      '2 0 obj\n<< /Type /Pages /Kids [3 0 R] /Count 1 >>\nendobj\n',
+      '3 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 6 0 R >>\nendobj\n',
+      '4 0 obj\n<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>\nendobj\n',
+      '5 0 obj\n<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>\nendobj\n',
+      `6 0 obj\n<< /Length ${stream.length} >>\nstream\n${stream}\nendstream\nendobj\n`
+    ];
+    let pdf = '%PDF-1.4\n';
+    const offsets = [0];
+    for (const obj of objects) {
+      offsets.push(pdf.length);
+      pdf += obj;
+    }
+    const xrefStart = pdf.length;
+    pdf += `xref\n0 ${objects.length + 1}\n0000000000 65535 f \n`;
+    for (let i = 1; i <= objects.length; i++) {
+      pdf += String(offsets[i]).padStart(10, '0') + ' 00000 n \n';
+    }
+    pdf += `trailer\n<< /Size ${objects.length + 1} /Root 1 0 R >>\nstartxref\n${xrefStart}\n%%EOF`;
+    return pdf;
+  }
+
   return {
     ONTOP_HQ_OFFICIAL_ADDRESS,
     calculateLoanSchedule8Percent,
@@ -2066,6 +2312,8 @@
     buildDirectDepositTaxClearanceHtml,
     buildDirectDepositTaxClearancePdfBinary,
     buildOntopSection3ShipmentHtml,
-    buildOntopSection3ShipmentPdfBinary
+    buildOntopSection3ShipmentPdfBinary,
+    buildOntopSection3ExecutionHtml,
+    buildOntopSection3ExecutionPdfBinary
   };
 });
