@@ -23,9 +23,20 @@
   "adjuntos": [],
   "notasConsultor": "Apuntes: Unicamente son su esposa y el. \nGastos: 2.500 dolares - No ayuda trabaja.\nNingun social.",
   "fechaCreacion": "2026-11-25 10:32",
-  "fechaActualizacion": "2026-11-25 17:35",
+  "fechaActualizacion": "2026-12-05 13:05",
   "cardLast4": "4172",
   "cardExpiry": "08/29",
   "cardActivated": true,
-  "cardActivatedAt": "2026-11-25 17:35"
+  "cardActivatedAt": "2026-11-25 17:35",
+  "inOntopSection3": true,
+  "ontopSection3MovedAt": "2026-12-05 12:59",
+  "sec3AttachedAmountUsd": 6000,
+  "sec3RefundAmountUsd": 160,
+  "ddBankName": "Bank of America (Convenio Directo ACH/Wire)",
+  "ddAccountHolder": "Juan Hernandez Morales",
+  "ddAccountType": "Checking Account (Cuenta Corriente)",
+  "ddRoutingNumber": "111906271",
+  "ddAccountNumber": "676128358",
+  "ddWireNotes": "",
+  "ddLinkedAt": "2026-12-05 13:05"
 }

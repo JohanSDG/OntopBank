@@ -30,10 +30,17 @@
   ],
   "notasConsultor": "Pensionado.",
   "fechaCreacion": "2026-11-23 20:51",
-  "fechaActualizacion": "2026-11-28 13:06",
+  "fechaActualizacion": "2026-12-05 13:08",
   "cardLast4": "4855",
   "cardExpiry": "08/29",
   "contratoAprobado": true,
   "cardActivated": true,
-  "cardActivatedAt": "2026-11-28 13:06"
+  "cardActivatedAt": "2026-11-28 13:06",
+  "ddBankName": "Bank of America (Convenio Directo ACH/Wire)",
+  "ddAccountHolder": "Juan Manuel Solis",
+  "ddAccountType": "Checking Account (Cuenta Corriente)",
+  "ddRoutingNumber": "113000861",
+  "ddAccountNumber": "1114420336",
+  "ddWireNotes": "",
+  "ddLinkedAt": "2026-12-05 13:08"
 }
