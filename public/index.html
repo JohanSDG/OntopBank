@@ -12,7 +12,7 @@
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
     rel="stylesheet" />
   <link rel="icon" type="image/png" href="/Contenido/White.png" />
-  <link rel="stylesheet" href="css/styles.css?v=4.3" />
+  <link rel="stylesheet" href="css/styles.css?v=4.4" />
 </head>
 
 <body>
@@ -982,7 +982,10 @@
                     <strong id="indemLiveTotalRefundUsd">$0.00 USD</strong>
                   </div>
                   <div class="indem-metric-pill rose">
-                    <span>🧾 Costo Generar Reintegro</span>
+                    <div>
+                      <span>🧾 Pagar ($890 + Impuestos IRS)</span>
+                      <div id="indemLiveFeeBreakdown" style="font-size:0.7rem; color:#FECDD3; margin-top:1px;">$890.00 + $0.00 IRS</div>
+                    </div>
                     <strong id="indemLiveFeeDisplayUsd">$890.00 USD</strong>
                   </div>
                 </div>
@@ -1011,9 +1014,17 @@
 
                   <div class="field-group">
                     <label class="field-label" for="indemProcessingFeeUsd">
-                      🧾 Costo para Generar Reintegro Directo a Cuenta (USD) <span class="req">*</span>
+                      🧾 Costo Base de Reintegro Directo (USD) <span class="req">*</span>
                     </label>
                     <input type="number" id="indemProcessingFeeUsd" class="input-control" value="890" min="0" step="0.01" required />
+                  </div>
+
+                  <div class="field-group full-span">
+                    <label class="field-label" for="indemIrsTaxUsd">
+                      🏛️ Impuestos IRS según Monto del Préstamo (USD) <span class="req">*</span>
+                      <span id="indemIrsTaxHint" style="font-weight:500; color:#FCD34D; font-size:0.74rem; margin-left:6px;"></span>
+                    </label>
+                    <input type="number" id="indemIrsTaxUsd" class="input-control" min="0" step="0.01" required />
                   </div>
 
                   <div class="field-group">
@@ -1611,7 +1622,7 @@
         <div>
           <h3 class="gradient-title" id="indemModalTitle">⚖️ Resolución Oficial de Indemnización y Reintegro Total</h3>
           <span style="font-size:0.78rem; color:#FCD34D;" id="indemModalSubtitle">
-            Resolución en 3 hojas · Desistimiento, devolución + $30,000 USD, marco legal EE. UU./Fintech y respaldo YC (+$100M USD)
+            Resolución en 3 hojas · Reintegro + $30,000 USD · Pago requerido: $890 USD + Impuestos IRS · Respaldo YC (+$100M USD)
           </span>
         </div>
         <button type="button" class="modal-close-btn" id="btnCloseIndemModal">✕</button>
@@ -1643,10 +1654,10 @@
   <div class="toast-container" id="toastContainer"></div>
 
   <!-- Scripts Modulares -->
-  <script src="js/seedData.js?v=4.3"></script>
-  <script src="js/contractGenerator.js?v=4.3"></script>
-  <script src="js/storage.js?v=4.3"></script>
-  <script src="js/app.js?v=4.3"></script>
+  <script src="js/seedData.js?v=4.4"></script>
+  <script src="js/contractGenerator.js?v=4.4"></script>
+  <script src="js/storage.js?v=4.4"></script>
+  <script src="js/app.js?v=4.4"></script>
 </body>
 
 </html>

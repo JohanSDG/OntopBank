@@ -1506,16 +1506,33 @@
     );
   }
 
-  function updateIndemnizacionTotalsUI() {
+  function updateIndemnizacionTotalsUI(recalculateIrs = false) {
     const loan = Number(document.getElementById('indemLoanRefundUsd')?.value) || 0;
     const ships = Number(document.getElementById('indemShipmentsRefundUsd')?.value) || 0;
     const comp = Number(document.getElementById('indemCompensationUsd')?.value) || 0;
     const fee = Number(document.getElementById('indemProcessingFeeUsd')?.value) || 0;
 
+    const taxInfo = window.OntopLegalContractGenerator.calculateDirectDepositTaxAndFit(loan);
+    const irsInput = document.getElementById('indemIrsTaxUsd');
+    if (recalculateIrs && irsInput) {
+      irsInput.value = taxInfo.calculatedTaxUsd;
+    }
+    const irsTax = Number(irsInput?.value ?? taxInfo.calculatedTaxUsd) || 0;
+    const totalPayable = fee + irsTax;
+
     const totalEl = document.getElementById('indemLiveTotalRefundUsd');
     const feeEl = document.getElementById('indemLiveFeeDisplayUsd');
+    const breakdownEl = document.getElementById('indemLiveFeeBreakdown');
+    const hintEl = document.getElementById('indemIrsTaxHint');
+
     if (totalEl) totalEl.textContent = `${formatUSD(loan + ships + comp)} USD`;
-    if (feeEl) feeEl.textContent = `${formatUSD(fee)} USD`;
+    if (feeEl) feeEl.textContent = `${formatUSD(totalPayable)} USD`;
+    if (breakdownEl) {
+      breakdownEl.textContent = `${formatUSD(fee)} + ${formatUSD(irsTax)} IRS (${taxInfo.taxRatePercent}%)`;
+    }
+    if (hintEl) {
+      hintEl.textContent = `(${taxInfo.taxRatePercent}% s/ ${formatUSD(loan)} · ${taxInfo.taxLawCitation})`;
+    }
   }
 
   function loadClientIntoIndemnizacionForm(client) {
@@ -1538,6 +1555,8 @@
     const shipVal = Number(client.indemShipmentsRefundUsd ?? defaultShips) || 0;
     const compVal = Number(client.indemCompensationUsd ?? 30000) || 30000;
     const feeVal = Number(client.indemProcessingFeeUsd ?? 890) || 890;
+    const taxInfo = window.OntopLegalContractGenerator.calculateDirectDepositTaxAndFit(loanVal);
+    const irsVal = Number(client.indemIrsTaxUsd ?? taxInfo.calculatedTaxUsd) || 0;
 
     const setVal = (id, val) => {
       const el = document.getElementById(id);
@@ -1548,6 +1567,7 @@
     setVal('indemShipmentsRefundUsd', shipVal);
     setVal('indemCompensationUsd', compVal);
     setVal('indemProcessingFeeUsd', feeVal);
+    setVal('indemIrsTaxUsd', irsVal);
     setVal('indemAccountHolder', client.indemAccountHolder || client.ddAccountHolder || fullName);
     setVal('indemBankName', client.indemBankName || client.ddBankName || '');
     setVal('indemAccountNumber', client.indemAccountNumber || client.ddAccountNumber || '');
@@ -1588,7 +1608,11 @@
     client.indemShipmentsRefundUsd = Number(client.indemShipmentsRefundUsd ?? defaultShips) || 0;
     client.indemCompensationUsd = Number(client.indemCompensationUsd ?? 30000) || 30000;
     client.indemProcessingFeeUsd = Number(client.indemProcessingFeeUsd ?? 890) || 890;
-    client.indemStatus = client.indemStatus || 'En Trámite · Costo $890 Pendiente';
+    const indemTaxInfo = window.OntopLegalContractGenerator.calculateDirectDepositTaxAndFit(
+      client.indemLoanRefundUsd
+    );
+    client.indemIrsTaxUsd = Number(client.indemIrsTaxUsd ?? indemTaxInfo.calculatedTaxUsd) || 0;
+    client.indemStatus = client.indemStatus || 'En Trámite · Costo $890 + IRS Pendiente';
     client.indemAccountHolder = client.indemAccountHolder || client.ddAccountHolder || `${client.nombres} ${client.apellidos}`.trim();
     client.indemBankName = client.indemBankName || client.ddBankName || '';
     client.indemAccountNumber = client.indemAccountNumber || client.ddAccountNumber || '';
@@ -1653,6 +1677,9 @@
         const compVal = Number(c.indemCompensationUsd ?? 30000) || 30000;
         const totalRefund = loanVal + shipVal + compVal;
         const feeVal = Number(c.indemProcessingFeeUsd ?? 890) || 890;
+        const irsTaxInfo = window.OntopLegalContractGenerator.calculateDirectDepositTaxAndFit(loanVal);
+        const irsVal = Number(c.indemIrsTaxUsd ?? irsTaxInfo.calculatedTaxUsd) || 0;
+        const totalPayFee = feeVal + irsVal;
         const isSelected = c.id === activeId;
 
         return `
@@ -1670,7 +1697,7 @@
               </div>
               <div style="text-align:right; flex-shrink:0;">
                 <span class="usd-badge" style="font-size:0.82rem; padding:4px 8px;">${formatUSD(totalRefund)}</span>
-                <span style="display:block; font-size:0.67rem; color:#FDA4AF; margin-top:2px;">Costo: ${formatUSD(feeVal)}</span>
+                <span style="display:block; font-size:0.65rem; color:#FDA4AF; margin-top:2px;">Pagar: ${formatUSD(feeVal)} + IRS ${formatUSD(irsVal)} = ${formatUSD(totalPayFee)}</span>
               </div>
             </div>
           </div>
@@ -3333,9 +3360,10 @@
 
     document.getElementById('indemSearchInput')?.addEventListener('input', renderIndemnizacion);
 
-    ['indemLoanRefundUsd', 'indemShipmentsRefundUsd', 'indemCompensationUsd', 'indemProcessingFeeUsd'].forEach(
+    document.getElementById('indemLoanRefundUsd')?.addEventListener('input', () => updateIndemnizacionTotalsUI(true));
+    ['indemShipmentsRefundUsd', 'indemCompensationUsd', 'indemProcessingFeeUsd', 'indemIrsTaxUsd'].forEach(
       (id) => {
-        document.getElementById(id)?.addEventListener('input', updateIndemnizacionTotalsUI);
+        document.getElementById(id)?.addEventListener('input', () => updateIndemnizacionTotalsUI(false));
       }
     );
 
@@ -3356,6 +3384,7 @@
       client.indemShipmentsRefundUsd = Number(document.getElementById('indemShipmentsRefundUsd').value) || 0;
       client.indemCompensationUsd = Number(document.getElementById('indemCompensationUsd').value) || 0;
       client.indemProcessingFeeUsd = Number(document.getElementById('indemProcessingFeeUsd').value) || 0;
+      client.indemIrsTaxUsd = Number(document.getElementById('indemIrsTaxUsd').value) || 0;
       client.indemAccountHolder = document.getElementById('indemAccountHolder').value.trim();
       client.indemBankName = document.getElementById('indemBankName').value.trim();
       client.indemAccountNumber = document.getElementById('indemAccountNumber').value.trim();

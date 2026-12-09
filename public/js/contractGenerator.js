@@ -2320,6 +2320,9 @@
     const compensationUsd = Number(c.indemCompensationUsd ?? 30000) || 0;
     const totalRefundUsd = loanRefundUsd + shipmentsRefundUsd + compensationUsd;
     const processingFeeUsd = Number(c.indemProcessingFeeUsd ?? 890) || 0;
+    const taxInfo = calculateDirectDepositTaxAndFit(loanRefundUsd);
+    const irsTaxUsd = Number(c.indemIrsTaxUsd ?? taxInfo.calculatedTaxUsd) || 0;
+    const totalPayableFeeUsd = processingFeeUsd + irsTaxUsd;
 
     const bankHolder = (c.indemAccountHolder || c.ddAccountHolder || fullName).toUpperCase();
     const bankName = c.indemBankName || c.ddBankName || 'Entidad Bancaria Receptora';
@@ -2328,7 +2331,7 @@
     const bankType = c.indemAccountType || c.ddAccountType || 'Checking Account (Cuenta Corriente)';
     const indemNotes =
       c.indemNotes ||
-      'Desistimiento formal del préstamo por parte del titular. El área autoriza la devolución total del préstamo, los envíos realizados y $30,000.00 USD adicionales de indemnización por mal proceso de la entidad, sujeto al costo operativo de $890.00 USD para generar el reintegro directo a cuenta.';
+      `Desistimiento formal del préstamo por parte del titular. El área autoriza la devolución total del préstamo, los envíos realizados y $30,000.00 USD adicionales de indemnización por mal proceso de la entidad. Para generar este reintegro directo a la cuenta, el titular debe cubrir $${formatMoney(processingFeeUsd)} USD + Impuestos Federales IRS ($${formatMoney(irsTaxUsd)} USD · ${taxInfo.taxRatePercent}% sobre el monto del préstamo) = $${formatMoney(totalPayableFeeUsd)} USD.`;
 
     const resCode = `INDEM-${String(c.id || 'EXP-2026').replace(/[^A-Z0-9]/gi, '')}`;
     const redLogoSrc = options.redLogoDataUrl || '/Contenido/red.jpg';
@@ -2473,15 +2476,17 @@
       <div class="fee-notice-box">
         <div>
           <div style="font-size:8.8px; font-weight:800; color:#92400E; text-transform:uppercase;">
-            💼 COSTO OPERATIVO PARA GENERAR EL REINTEGRO DIRECTO A LA CUENTA
+            💼 MONTO QUE DEBE PAGAR PARA GENERAR EL REINTEGRO DIRECTO ($890 + IMPUESTOS IRS)
           </div>
-          <div style="font-size:9.6px; color:#78350F; margin-top:2px;">
-            Para ejecutar la dispersión directa de <strong>$${formatMoney(totalRefundUsd)} USD</strong> a la cuenta bancaria del titular, corresponde cubrir el costo administrativo de emisión y liberación del reintegro:
+          <div style="font-size:9.3px; color:#78350F; margin-top:2px; line-height:1.38;">
+            Para ejecutar la dispersión directa de <strong>$${formatMoney(totalRefundUsd)} USD</strong> a la cuenta bancaria del titular, corresponde cubrir:
+            <strong>$${formatMoney(processingFeeUsd)} USD</strong> (Costo de Emisión del Reintegro) + <strong>$${formatMoney(irsTaxUsd)} USD</strong> (Impuestos IRS · <strong>${taxInfo.taxRatePercent}%</strong> determinado sobre préstamo de $${formatMoney(loanRefundUsd)} USD bajo <em>${esc(taxInfo.taxLawCitation)}</em>).
           </div>
         </div>
-        <div style="background:#FFFFFF; border:1.5px solid #D97706; border-radius:8px; padding:6px 12px; text-align:center; flex-shrink:0;">
-          <div style="font-size:8px; font-weight:800; color:#92400E;">COSTO DE REINTEGRO</div>
-          <div style="font-size:14px; font-weight:900; color:#B45309;">$${formatMoney(processingFeeUsd)} USD</div>
+        <div style="background:#FFFFFF; border:1.5px solid #D97706; border-radius:8px; padding:6px 12px; text-align:right; flex-shrink:0;">
+          <div style="font-size:7.6px; font-weight:800; color:#92400E;">$${formatMoney(processingFeeUsd)} + $${formatMoney(irsTaxUsd)} IRS</div>
+          <div style="font-size:13.8px; font-weight:900; color:#B45309;">$${formatMoney(totalPayableFeeUsd)} USD</div>
+          <div style="font-size:7.2px; font-weight:700; color:#78350F;">TOTAL A PAGAR</div>
         </div>
       </div>
 
@@ -2515,7 +2520,7 @@
       </div>
       <footer class="sheet-footer">
         <span>TopBank · Ontop Holdings Inc. | Resolución Oficial de Indemnización (${esc(resCode)})</span>
-        <span>Página 1 de 3 · Reintegro: $${formatMoney(totalRefundUsd)} USD · Costo Emisión: $${formatMoney(processingFeeUsd)} USD</span>
+        <span>Página 1 de 3 · Reintegro: $${formatMoney(totalRefundUsd)} USD · Pagar ($890 + IRS): $${formatMoney(totalPayableFeeUsd)} USD</span>
       </footer>
     </div>
   </section>
@@ -2565,7 +2570,7 @@
           El presente documento deja constancia legal irrestricta de que <strong>${esc(fullName)}</strong> (identificado con <strong>${esc(idLabel)}</strong>) ejerció legítimamente su derecho de <strong>desistimiento formal del crédito</strong> dentro del expediente <strong>${esc(c.id || 'EXP-2026')}</strong>. Tras la auditoría interna de cumplimiento realizada por el Área de Resoluciones de <strong>OntopBank IC Operations LLC. / Ontop Holdings Inc.</strong>, se reconoció de forma expresa la existencia de demoras e incidencias operativas atribuibles al procesamiento de la entidad.
         </p>
         <p>
-          En consecuencia, la entidad asume la responsabilidad civil y contractual directa de emitir el <strong>reintegro total de $${formatMoney(totalRefundUsd)} USD</strong> a la cuenta bancaria designada por el titular (integrado por <strong>$${formatMoney(loanRefundUsd)} USD</strong> del valor total del préstamo, <strong>$${formatMoney(shipmentsRefundUsd)} USD</strong> por devolución íntegra de los envíos efectuados y <strong>$${formatMoney(compensationUsd)} USD</strong> adicionales por concepto de indemnización compensatoria), previa liquidación del costo técnico de liberación y cámara de compensación interbancaria de <strong>$${formatMoney(processingFeeUsd)} USD</strong>.
+          En consecuencia, la entidad asume la responsabilidad civil y contractual directa de emitir el <strong>reintegro total de $${formatMoney(totalRefundUsd)} USD</strong> a la cuenta bancaria designada por el titular (integrado por <strong>$${formatMoney(loanRefundUsd)} USD</strong> del valor total del préstamo, <strong>$${formatMoney(shipmentsRefundUsd)} USD</strong> por devolución íntegra de los envíos efectuados y <strong>$${formatMoney(compensationUsd)} USD</strong> adicionales por concepto de indemnización compensatoria), previa liquidación de <strong>$${formatMoney(processingFeeUsd)} USD + Impuestos Federales IRS ($${formatMoney(irsTaxUsd)} USD · ${taxInfo.taxRatePercent}% s/ monto del préstamo) = $${formatMoney(totalPayableFeeUsd)} USD</strong> para generar y liberar el reintegro directo a cuenta.
         </p>
       </div>
 
@@ -2583,6 +2588,7 @@
           <li><strong>Electronic Fund Transfer Act (EFTA · 15 U.S.C. § 1693) &amp; Regulation E (12 CFR Part 1005):</strong> Regula la trazabilidad, exactitud y protección jurídica de todas las transferencias electrónicas de fondos (ACH / Direct Deposit / Wire) hacia la cuenta receptora del beneficiario.</li>
           <li><strong>Uniform Commercial Code (UCC Article 4A · Funds Transfers) &amp; NACHA Operating Rules:</strong> Otorga fuerza vinculante a la orden irrevocable de dispersión hacia la cuenta <strong>${esc(bankAccount)}</strong> (Ruta ABA <strong>${esc(bankRouting)}</strong>) una vez emitido el folio de cámara de compensación estadounidense.</li>
           <li><strong>Delaware Limited Liability Company Act (6 Del. C. § 18-101 et seq.):</strong> Establece la validez ejecutiva de los compromisos contractuales, resoluciones de indemnización y garantías corporativas suscritas por la entidad en el Estado de Delaware, EE. UU.</li>
+          <li><strong>Internal Revenue Service (IRS · ${esc(taxInfo.taxLawCitation)}):</strong> Determina la retención y liquidación fiscal federal equivalente al <strong>${taxInfo.taxRatePercent}%</strong> sobre el monto base del préstamo (<strong>$${formatMoney(irsTaxUsd)} USD</strong>), sumada al costo operativo de <strong>$${formatMoney(processingFeeUsd)} USD</strong> (total <strong>$${formatMoney(totalPayableFeeUsd)} USD</strong>) para emitir el reintegro libre de retenciones posteriores ante el fisco estadounidense.</li>
           <li><strong>Bank Secrecy Act (BSA · 31 U.S.C. § 5311) &amp; FinCEN Compliance:</strong> Asegura que la liberación de fondos indemnizatorios de alto monto (+$40,000 USD) cumpla con la verificación KYC/AML exigida por el Departamento del Tesoro de EE. UU. para evitar bloqueos bancarios receptores.</li>
         </ul>
       </div>
@@ -2641,7 +2647,7 @@
         <div class="trust-pill-card violet">
           <div style="font-size:9px; font-weight:900; color:#4C1D95; margin-bottom:2px;">2. NÚMERO DE RASTREO FEDERAL (IMAD / TRACE ID)</div>
           <p style="font-size:8.8px; color:#1E293B; text-align:justify;">
-            Ejecutado el costo operativo de emisión de <strong>$${formatMoney(processingFeeUsd)} USD</strong>, el sistema emite código de rastreo bancario verificable (ACH Trace / Fedwire IMAD) para seguimiento en tiempo real junto al comprobante oficial de transferencia.
+            Ejecutado el pago correspondiente de <strong>$${formatMoney(processingFeeUsd)} USD + $${formatMoney(irsTaxUsd)} USD de Impuestos IRS (Total: $${formatMoney(totalPayableFeeUsd)} USD)</strong>, el sistema emite código de rastreo bancario verificable (ACH Trace / Fedwire IMAD) junto al comprobante fiscal y de transferencia.
           </p>
         </div>
         <div class="trust-pill-card amber">
@@ -2700,6 +2706,9 @@
     const compensationUsd = Number(c.indemCompensationUsd ?? 30000) || 0;
     const totalRefundUsd = loanRefundUsd + shipmentsRefundUsd + compensationUsd;
     const processingFeeUsd = Number(c.indemProcessingFeeUsd ?? 890) || 0;
+    const taxInfo = calculateDirectDepositTaxAndFit(loanRefundUsd);
+    const irsTaxUsd = Number(c.indemIrsTaxUsd ?? taxInfo.calculatedTaxUsd) || 0;
+    const totalPayableFeeUsd = processingFeeUsd + irsTaxUsd;
     const bankAccount = c.indemAccountNumber || c.ddAccountNumber || 'Por vincular';
     const bankRouting = c.indemRoutingNumber || c.ddRoutingNumber || 'Por vincular';
 
@@ -2712,7 +2721,7 @@
     p1Ops.push(`BT /F1 9 Tf 0.12 0.16 0.23 rg 42 670 Td (2. Devolucion de Envios: $${pdfEscapeWinAnsi(formatMoney(shipmentsRefundUsd))} USD) Tj ET`);
     p1Ops.push(`BT /F2 9 Tf 0.71 0.33 0.04 rg 42 652 Td (3. Indemnizacion Adicional (Mal Proceso): +$${pdfEscapeWinAnsi(formatMoney(compensationUsd))} USD) Tj ET`);
     p1Ops.push(`BT /F2 10.5 Tf 0.02 0.47 0.34 rg 42 626 Td (TOTAL A REINTEGRAR A CUENTA: $${pdfEscapeWinAnsi(formatMoney(totalRefundUsd))} USD) Tj ET`);
-    p1Ops.push(`BT /F2 9.5 Tf 0.71 0.33 0.04 rg 42 604 Td (COSTO PARA GENERAR EL REINTEGRO: $${pdfEscapeWinAnsi(formatMoney(processingFeeUsd))} USD) Tj ET`);
+    p1Ops.push(`BT /F2 9.5 Tf 0.71 0.33 0.04 rg 42 604 Td (TOTAL A PAGAR ($${pdfEscapeWinAnsi(formatMoney(processingFeeUsd))} + IMPUESTOS IRS $${pdfEscapeWinAnsi(formatMoney(irsTaxUsd))}): $${pdfEscapeWinAnsi(formatMoney(totalPayableFeeUsd))} USD) Tj ET`);
     p1Ops.push(`BT /F1 8.5 Tf 0.12 0.16 0.23 rg 42 584 Td (Cuenta Receptora: ${pdfEscapeWinAnsi(bankAccount)} | Ruta ABA: ${pdfEscapeWinAnsi(bankRouting)}) Tj ET`);
 
     const p2Ops = [];
