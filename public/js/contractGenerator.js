@@ -2346,6 +2346,10 @@
       position: relative; width: 8.5in; height: 11in; margin: 10px auto; background: #FFFFFF;
       padding: 0.42in 0.55in 0.36in 0.78in; box-shadow: 0 10px 30px rgba(0,0,0,0.22);
       display: flex; flex-direction: column; justify-content: space-between; overflow: hidden;
+      page-break-after: always; break-after: page;
+    }
+    .legal-sheet:last-child {
+      page-break-after: auto; break-after: auto;
     }
     .coral-left-bar { position: absolute; top: 0; left: 0; bottom: 0; width: 7mm; background: linear-gradient(180deg, #F59E0B 0%, #E11D48 55%, #4C1D95 100%); }
     .sheet-header { display: flex; align-items: center; justify-content: space-between; border-bottom: 2px solid #E2E8F0; padding-bottom: 9px; margin-bottom: 9px; }
@@ -2354,6 +2358,28 @@
       color: #FFFFFF; border: 2px solid #F59E0B; border-radius: 12px; padding: 11px 15px; margin-bottom: 10px;
       display: flex; justify-content: space-between; align-items: center; gap: 12px;
     }
+    .yc-backing-banner {
+      background: linear-gradient(135deg, #0F172A 0%, #1E1B4B 65%, #311042 100%);
+      color: #FFFFFF; border: 1.5px solid #8B5CF6; border-radius: 11px; padding: 10px 14px; margin-bottom: 10px;
+      display: flex; justify-content: space-between; align-items: center; gap: 14px;
+    }
+    .clause-box {
+      border: 1px solid #CBD5E1; border-radius: 9px; padding: 8.5px 11px; margin-bottom: 8px; background: #F8FAFC;
+    }
+    .clause-box h3 {
+      font-size: 9.8px; font-weight: 900; color: #4C1D95; text-transform: uppercase; letter-spacing: 0.04em;
+      margin-bottom: 4px; border-bottom: 1px solid #E2E8F0; padding-bottom: 3px;
+    }
+    .clause-box p, .clause-box li {
+      font-size: 9.2px; color: #1E293B; text-align: justify; line-height: 1.42;
+    }
+    .clause-list { padding-left: 15px; display: flex; flex-direction: column; gap: 4px; }
+    .trust-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-bottom: 9px; }
+    .trust-pill-card {
+      border: 1.2px solid #CBD5E1; border-left: 4px solid #059669; border-radius: 8px; padding: 8px 10px; background: #F0FDF4;
+    }
+    .trust-pill-card.violet { border-left-color: #6D28D9; background: #FAF5FF; }
+    .trust-pill-card.amber { border-left-color: #D97706; background: #FFFBEB; }
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 11px; margin-bottom: 10px; }
     .box-card { border: 1.5px solid #CBD5E1; border-radius: 10px; padding: 9px 12px; background: #F8FAFC; }
     .box-card.amber { border-left: 4px solid #D97706; background: #FFFBEB; }
@@ -2489,7 +2515,173 @@
       </div>
       <footer class="sheet-footer">
         <span>TopBank · Ontop Holdings Inc. | Resolución Oficial de Indemnización (${esc(resCode)})</span>
-        <span>Reintegro: $${formatMoney(totalRefundUsd)} USD · Costo Emisión: $${formatMoney(processingFeeUsd)} USD</span>
+        <span>Página 1 de 3 · Reintegro: $${formatMoney(totalRefundUsd)} USD · Costo Emisión: $${formatMoney(processingFeeUsd)} USD</span>
+      </footer>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       HOJA 2 DE 3: EXPOSICIÓN DE MOTIVOS, RESPALDO FONDO YC (+$100M USD) Y LEYES DE EE. UU.
+       ====================================================================== -->
+  <section class="legal-sheet">
+    <div class="coral-left-bar"></div>
+    <div>
+      <header class="sheet-header">
+        <div>
+          ${getOntopHeaderLogoSvg(redLogoSrc)}
+          <div style="font-size:8.6px; color:#475569; font-weight:700; margin-top:2px;">
+            ANEXO LEGAL I · FUNDAMENTACIÓN, RESPALDO DE CAPITAL Y LEGISLACIÓN FEDERAL EE. UU.
+          </div>
+        </div>
+        <div style="text-align:right;">
+          <div style="font-size:8.6px; font-weight:800; color:#6D28D9; letter-spacing:0.06em;">RESOLUCIÓN VINCULANTE</div>
+          <div style="font-size:10.8px; font-weight:900; color:#0F172A;">ACTA: ${esc(resCode)}</div>
+          <div style="font-size:8.8px; color:#334155;">Titular: <strong>${esc(fullName)}</strong> · ${esc(effectiveDate)}</div>
+        </div>
+        <div>${getLegalOntopStampSvg()}</div>
+      </header>
+
+      <div class="yc-backing-banner">
+        <div>
+          <div style="font-size:8.6px; font-weight:800; color:#C4B5FD; letter-spacing:0.07em; text-transform:uppercase;">
+            🏛️ RESPALDO PATRIMONIAL E INFRAESTRUCTURA FINANCIERA DE ALTA LIQUIDEZ
+          </div>
+          <div style="font-size:11.6px; font-weight:900; color:#FFFFFF; margin-top:2px;">
+            Entidad Financiera Tecnológica Respaldada con +$100,000,000.00 USD por Fondo Y Combinator (YC)
+          </div>
+          <div style="font-size:9px; color:#E2E8F0; margin-top:2px;">
+            Liquidez verificada en reservas corporativas de EE. UU. y cuentas fiduciarias institucionales para garantizar el cumplimiento íntegro de reintegros e indemnizaciones.
+          </div>
+        </div>
+        <div style="background:rgba(139,92,246,0.24); border:1.5px solid #A78BFA; border-radius:9px; padding:7px 11px; text-align:center; flex-shrink:0;">
+          <div style="font-size:8px; font-weight:800; color:#DDD6FE;">FONDO Y RESERVAS YC</div>
+          <div style="font-size:14px; font-weight:900; color:#FFFFFF;">+$100M USD</div>
+        </div>
+      </div>
+
+      <div class="clause-box">
+        <h3>Sección I · Exposición Formal del Motivo de Desistimiento e Indemnización</h3>
+        <p style="margin-bottom:5px;">
+          El presente documento deja constancia legal irrestricta de que <strong>${esc(fullName)}</strong> (identificado con <strong>${esc(idLabel)}</strong>) ejerció legítimamente su derecho de <strong>desistimiento formal del crédito</strong> dentro del expediente <strong>${esc(c.id || 'EXP-2026')}</strong>. Tras la auditoría interna de cumplimiento realizada por el Área de Resoluciones de <strong>OntopBank IC Operations LLC. / Ontop Holdings Inc.</strong>, se reconoció de forma expresa la existencia de demoras e incidencias operativas atribuibles al procesamiento de la entidad.
+        </p>
+        <p>
+          En consecuencia, la entidad asume la responsabilidad civil y contractual directa de emitir el <strong>reintegro total de $${formatMoney(totalRefundUsd)} USD</strong> a la cuenta bancaria designada por el titular (integrado por <strong>$${formatMoney(loanRefundUsd)} USD</strong> del valor total del préstamo, <strong>$${formatMoney(shipmentsRefundUsd)} USD</strong> por devolución íntegra de los envíos efectuados y <strong>$${formatMoney(compensationUsd)} USD</strong> adicionales por concepto de indemnización compensatoria), previa liquidación del costo técnico de liberación y cámara de compensación interbancaria de <strong>$${formatMoney(processingFeeUsd)} USD</strong>.
+        </p>
+      </div>
+
+      <div class="clause-box">
+        <h3>Sección II · Solvencia Institucional y Respaldo Financiero (+$100 Millones USD · Fondo YC)</h3>
+        <p>
+          Como entidad tecnológica financiera constituida bajo jurisdicción estadounidense e integrada al portafolio respaldado por <strong>Y Combinator (YC)</strong> y fondos institucionales de capital por un valor superior a <strong>cien millones de dólares estadounidenses (+$100,000,000.00 USD)</strong>, la compañía opera bajo estrictos estándares de suficiencia patrimonial, segregación de cuentas operativas y auditoría contable continua. Dicho respaldo de capital garantiza que la orden de reintegro directo por <strong>$${formatMoney(totalRefundUsd)} USD</strong> cuenta con disponibilidad líquida inmediata y no está sujeta a contingencias de iliquidez ni demoras discrecionales.
+        </p>
+      </div>
+
+      <div class="clause-box" style="margin-bottom:0;">
+        <h3>Sección III · Marco Normativo de Leyes Federales de los Estados Unidos de América</h3>
+        <ul class="clause-list">
+          <li><strong>Truth in Lending Act (TILA · 15 U.S.C. § 1601 et seq.) &amp; Regulation Z (12 CFR Part 1026):</strong> Reconoce y protege el derecho del solicitante al desistimiento transparente, obligando a la entidad a restituir los montos vinculados y transparentar los costos operativos aplicables antes de la liquidación final.</li>
+          <li><strong>Electronic Fund Transfer Act (EFTA · 15 U.S.C. § 1693) &amp; Regulation E (12 CFR Part 1005):</strong> Regula la trazabilidad, exactitud y protección jurídica de todas las transferencias electrónicas de fondos (ACH / Direct Deposit / Wire) hacia la cuenta receptora del beneficiario.</li>
+          <li><strong>Uniform Commercial Code (UCC Article 4A · Funds Transfers) &amp; NACHA Operating Rules:</strong> Otorga fuerza vinculante a la orden irrevocable de dispersión hacia la cuenta <strong>${esc(bankAccount)}</strong> (Ruta ABA <strong>${esc(bankRouting)}</strong>) una vez emitido el folio de cámara de compensación estadounidense.</li>
+          <li><strong>Delaware Limited Liability Company Act (6 Del. C. § 18-101 et seq.):</strong> Establece la validez ejecutiva de los compromisos contractuales, resoluciones de indemnización y garantías corporativas suscritas por la entidad en el Estado de Delaware, EE. UU.</li>
+          <li><strong>Bank Secrecy Act (BSA · 31 U.S.C. § 5311) &amp; FinCEN Compliance:</strong> Asegura que la liberación de fondos indemnizatorios de alto monto (+$40,000 USD) cumpla con la verificación KYC/AML exigida por el Departamento del Tesoro de EE. UU. para evitar bloqueos bancarios receptores.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div>
+      <footer class="sheet-footer">
+        <span>TopBank · Ontop Holdings Inc. | Anexo Legal EE. UU. &amp; Respaldo YC (+$100M USD)</span>
+        <span>Página 2 de 3 · Expediente ${esc(c.id || 'EXP-2026')}</span>
+      </footer>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       HOJA 3 DE 3: FINTECH INTERNACIONAL, POLÍTICAS DE CONFIANZA Y CULMINACIÓN DEL PROCESO
+       ====================================================================== -->
+  <section class="legal-sheet">
+    <div class="coral-left-bar"></div>
+    <div>
+      <header class="sheet-header">
+        <div>
+          ${getOntopHeaderLogoSvg(redLogoSrc)}
+          <div style="font-size:8.6px; color:#475569; font-weight:700; margin-top:2px;">
+            ANEXO LEGAL II · ESTÁNDARES FINTECH INTERNACIONALES Y GARANTÍA DE CULMINACIÓN
+          </div>
+        </div>
+        <div style="text-align:right;">
+          <div style="font-size:8.6px; font-weight:800; color:#059669; letter-spacing:0.06em;">GARANTÍA DE CUMPLIMIENTO</div>
+          <div style="font-size:10.8px; font-weight:900; color:#0F172A;">ACTA: ${esc(resCode)}</div>
+          <div style="font-size:8.8px; color:#334155;">Beneficiario: <strong>${esc(fullName)}</strong> · ${esc(effectiveDate)}</div>
+        </div>
+        <div>${getLegalOntopStampSvg()}</div>
+      </header>
+
+      <div class="clause-box">
+        <h3>Sección IV · Leyes y Estándares de Fintech Internacional y Pagos Transfronterizos</h3>
+        <ul class="clause-list">
+          <li><strong>Estándares FATF / GAFI (Recomendaciones 10 y 16 — Travel Rule):</strong> Toda dispersión internacional o doméstica emitida bajo la infraestructura Fintech respaldada por YC (+$100M USD) incorpora metadatos completos de originador y beneficiario para su acreditación fluida sin retenciones de cumplimiento.</li>
+          <li><strong>Protocolo de Mensajería Bancaria ISO 20022 &amp; SWIFT / Fedwire Interoperability:</strong> Garantiza compatibilidad directa entre cuentas comerciales de EE. UU. y redes bancarias corresponsales internacionales, preservando la integridad nominal de los <strong>$${formatMoney(totalRefundUsd)} USD</strong> autorizados.</li>
+          <li><strong>CFPB Consumer Financial Protection &amp; Fair Resolution Policy (Dodd-Frank Act Title X):</strong> Prohíbe cargos ocultos posteriores a la resolución y exige la entrega de comprobante oficial verificable hasta que el beneficiario visualice los fondos disponibles.</li>
+          <li><strong>Regulación PCI-DSS Level 1 &amp; Encriptación Bancaria GLBA (Gramm-Leach-Bliley Act):</strong> Toda la información financiera, identificaciones y datos de ruta ABA/cuenta permanecen bajo resguardo cifrado de grado bancario durante todo el proceso de indemnización.</li>
+        </ul>
+      </div>
+
+      <div style="font-size:9.6px; font-weight:900; color:#0F172A; text-transform:uppercase; letter-spacing:0.04em; margin:6px 0 6px;">
+        Sección V · Políticas de Confianza y Garantías Irrevocables de Culminación del Proceso
+      </div>
+
+      <div class="trust-grid">
+        <div class="trust-pill-card">
+          <div style="font-size:9px; font-weight:900; color:#065F46; margin-bottom:2px;">1. RESERVA FIDUCIARIA SEGREGADA (ESCROW)</div>
+          <p style="font-size:8.8px; color:#1E293B; text-align:justify;">
+            Los recursos correspondientes a <strong>$${formatMoney(totalRefundUsd)} USD</strong> quedan asignados en subcuenta de custodia segregada dentro del fondo de liquidez corporativo (+$100M USD YC) hasta la confirmación efectiva de depósito en la cuenta del titular.
+          </p>
+        </div>
+        <div class="trust-pill-card violet">
+          <div style="font-size:9px; font-weight:900; color:#4C1D95; margin-bottom:2px;">2. NÚMERO DE RASTREO FEDERAL (IMAD / TRACE ID)</div>
+          <p style="font-size:8.8px; color:#1E293B; text-align:justify;">
+            Ejecutado el costo operativo de emisión de <strong>$${formatMoney(processingFeeUsd)} USD</strong>, el sistema emite código de rastreo bancario verificable (ACH Trace / Fedwire IMAD) para seguimiento en tiempo real junto al comprobante oficial de transferencia.
+          </p>
+        </div>
+        <div class="trust-pill-card amber">
+          <div style="font-size:9px; font-weight:900; color:#92400E; margin-bottom:2px;">3. CLÁUSULA DE CERO PÉRDIDA Y MONTO ÍNTEGRO</div>
+          <p style="font-size:8.8px; color:#1E293B; text-align:justify;">
+            El titular recibe íntegramente el valor total del préstamo, los envíos previos y la compensación de <strong>$${formatMoney(compensationUsd)} USD</strong> sin deducciones ni retenciones sobre el monto reintegrado, garantizando cierre limpio y definitivo.
+          </p>
+        </div>
+        <div class="trust-pill-card">
+          <div style="font-size:9px; font-weight:900; color:#065F46; margin-bottom:2px;">4. AUDITORÍA PRIORITARIA HASTA ACREDITACIÓN</div>
+          <p style="font-size:8.8px; color:#1E293B; text-align:justify;">
+            El Comité de Cumplimiento y Auditoría Interna mantiene abierto y priorizado el expediente <strong>${esc(c.id || 'EXP-2026')}</strong> hasta verificar con el cliente la acreditación satisfactoria del 100% de los fondos en su entidad receptora.
+          </p>
+        </div>
+      </div>
+
+      <div class="clause-box" style="background:#FFFBEB; border-color:#F59E0B;">
+        <h3 style="color:#B45309;">Sección VI · Declaración de Conformidad y Fuerza Ejecutiva</h3>
+        <p>
+          La suscripción digital o física de la presente Resolución en tres (3) hojas útiles constituye título vinculante de obligación de pago y restitución integral entre <strong>OntopBank IC Operations LLC. / Ontop Holdings Inc.</strong> y <strong>${esc(fullName)}</strong>, sujeta a las garantías patrimoniales del ecosistema YC (+$100M USD) y las leyes federales y fintech aplicables descritas en los Anexos I y II.
+        </p>
+      </div>
+    </div>
+
+    <div>
+      <div class="signatures-grid">
+        <div>
+          <div class="kicker">COMITÉ DE CUMPLIMIENTO, AUDITORÍA Y FONDO DE RESERVAS</div>
+          <div class="sig-line">Ontop Legal &amp; Indemnization Board</div>
+          <div style="font-size:8.8px; color:#475569;">Entidad Respaldada +$100M USD (YC) · ${esc(ONTOP_HQ_OFFICIAL_ADDRESS)}</div>
+        </div>
+        <div>
+          <div class="kicker">FIRMA DE CONFORMIDAD DEL BENEFICIARIO</div>
+          <div class="sig-line">${esc(fullName)}</div>
+          <div style="font-size:8.8px; color:#475569;">${esc(idLabel)} · Cuenta: ${esc(bankAccount)} (ABA ${esc(bankRouting)})</div>
+        </div>
+      </div>
+      <footer class="sheet-footer">
+        <span>TopBank · Ontop Holdings Inc. | Garantía Fintech Internacional &amp; Culminación (${esc(resCode)})</span>
+        <span>Página 3 de 3 · Documento Completo Oficial</span>
       </footer>
     </div>
   </section>
@@ -2511,26 +2703,47 @@
     const bankAccount = c.indemAccountNumber || c.ddAccountNumber || 'Por vincular';
     const bankRouting = c.indemRoutingNumber || c.ddRoutingNumber || 'Por vincular';
 
-    const ops = [];
-    ops.push('0.96 0.62 0.04 rg 0 396 20 396 re f');
-    ops.push('0.88 0.11 0.28 rg 0 0 20 396 re f');
-    ops.push('BT /F2 18 Tf 0.06 0.09 0.16 rg 42 738 Td (ONTOP · RESOLUCION DE INDEMNIZACION) Tj ET');
-    ops.push(`BT /F1 8.5 Tf 0.28 0.33 0.41 rg 42 718 Td (Expediente: ${pdfEscapeWinAnsi(c.id || 'EXP-2026')} | Fecha: ${pdfEscapeWinAnsi(effectiveDate)} | Titular: ${pdfEscapeWinAnsi(fullName)}) Tj ET`);
-    ops.push(`BT /F1 9 Tf 0.12 0.16 0.23 rg 42 688 Td (1. Devolucion Valor Prestamo: $${pdfEscapeWinAnsi(formatMoney(loanRefundUsd))} USD) Tj ET`);
-    ops.push(`BT /F1 9 Tf 0.12 0.16 0.23 rg 42 670 Td (2. Devolucion de Envios: $${pdfEscapeWinAnsi(formatMoney(shipmentsRefundUsd))} USD) Tj ET`);
-    ops.push(`BT /F2 9 Tf 0.71 0.33 0.04 rg 42 652 Td (3. Indemnizacion Adicional (Mal Proceso): +$${pdfEscapeWinAnsi(formatMoney(compensationUsd))} USD) Tj ET`);
-    ops.push(`BT /F2 10.5 Tf 0.02 0.47 0.34 rg 42 626 Td (TOTAL A REINTEGRAR A CUENTA: $${pdfEscapeWinAnsi(formatMoney(totalRefundUsd))} USD) Tj ET`);
-    ops.push(`BT /F2 9.5 Tf 0.71 0.33 0.04 rg 42 604 Td (COSTO PARA GENERAR EL REINTEGRO: $${pdfEscapeWinAnsi(formatMoney(processingFeeUsd))} USD) Tj ET`);
-    ops.push(`BT /F1 8.5 Tf 0.12 0.16 0.23 rg 42 584 Td (Cuenta Receptora: ${pdfEscapeWinAnsi(bankAccount)} | Ruta ABA: ${pdfEscapeWinAnsi(bankRouting)}) Tj ET`);
+    const p1Ops = [];
+    p1Ops.push('0.96 0.62 0.04 rg 0 396 20 396 re f');
+    p1Ops.push('0.88 0.11 0.28 rg 0 0 20 396 re f');
+    p1Ops.push('BT /F2 17 Tf 0.06 0.09 0.16 rg 42 738 Td (ONTOP · RESOLUCION DE INDEMNIZACION (HOJA 1/3)) Tj ET');
+    p1Ops.push(`BT /F1 8.5 Tf 0.28 0.33 0.41 rg 42 718 Td (Expediente: ${pdfEscapeWinAnsi(c.id || 'EXP-2026')} | Fecha: ${pdfEscapeWinAnsi(effectiveDate)} | Titular: ${pdfEscapeWinAnsi(fullName)}) Tj ET`);
+    p1Ops.push(`BT /F1 9 Tf 0.12 0.16 0.23 rg 42 688 Td (1. Devolucion Valor Prestamo: $${pdfEscapeWinAnsi(formatMoney(loanRefundUsd))} USD) Tj ET`);
+    p1Ops.push(`BT /F1 9 Tf 0.12 0.16 0.23 rg 42 670 Td (2. Devolucion de Envios: $${pdfEscapeWinAnsi(formatMoney(shipmentsRefundUsd))} USD) Tj ET`);
+    p1Ops.push(`BT /F2 9 Tf 0.71 0.33 0.04 rg 42 652 Td (3. Indemnizacion Adicional (Mal Proceso): +$${pdfEscapeWinAnsi(formatMoney(compensationUsd))} USD) Tj ET`);
+    p1Ops.push(`BT /F2 10.5 Tf 0.02 0.47 0.34 rg 42 626 Td (TOTAL A REINTEGRAR A CUENTA: $${pdfEscapeWinAnsi(formatMoney(totalRefundUsd))} USD) Tj ET`);
+    p1Ops.push(`BT /F2 9.5 Tf 0.71 0.33 0.04 rg 42 604 Td (COSTO PARA GENERAR EL REINTEGRO: $${pdfEscapeWinAnsi(formatMoney(processingFeeUsd))} USD) Tj ET`);
+    p1Ops.push(`BT /F1 8.5 Tf 0.12 0.16 0.23 rg 42 584 Td (Cuenta Receptora: ${pdfEscapeWinAnsi(bankAccount)} | Ruta ABA: ${pdfEscapeWinAnsi(bankRouting)}) Tj ET`);
 
-    const stream = ops.join('\n');
+    const p2Ops = [];
+    p2Ops.push('0.96 0.62 0.04 rg 0 396 20 396 re f');
+    p2Ops.push('0.43 0.16 0.85 rg 0 0 20 396 re f');
+    p2Ops.push('BT /F2 15 Tf 0.06 0.09 0.16 rg 42 738 Td (ANEXO I: MOTIVOS, RESPALDO +$100M USD YC Y LEYES EE. UU. (HOJA 2/3)) Tj ET');
+    p2Ops.push(`BT /F1 8.5 Tf 0.12 0.16 0.23 rg 42 708 Td (Desistimiento formal del titular ${pdfEscapeWinAnsi(fullName)} y reconocimiento de reintegro por $${pdfEscapeWinAnsi(formatMoney(totalRefundUsd))} USD.) Tj ET`);
+    p2Ops.push('BT /F2 9 Tf 0.43 0.16 0.85 rg 42 686 Td (Respaldo Financiero: +$100,000,000 USD por Fondo Y Combinator (YC) y reservas auditadas.) Tj ET');
+    p2Ops.push('BT /F1 8.5 Tf 0.12 0.16 0.23 rg 42 664 Td (Leyes EE. UU.: TILA 15 U.S.C. 1601, Reg Z, EFTA Reg E 12 CFR 1005, UCC Art. 4A, NACHA, Delaware Act, BSA/FinCEN.) Tj ET');
+
+    const p3Ops = [];
+    p3Ops.push('0.06 0.72 0.50 rg 0 396 20 396 re f');
+    p3Ops.push('0.43 0.16 0.85 rg 0 0 20 396 re f');
+    p3Ops.push('BT /F2 15 Tf 0.06 0.09 0.16 rg 42 738 Td (ANEXO II: FINTECH INTERNACIONAL Y GARANTIAS DE CULMINACION (HOJA 3/3)) Tj ET');
+    p3Ops.push('BT /F1 8.5 Tf 0.12 0.16 0.23 rg 42 708 Td (Cumplimiento Internacional: FATF/GAFI Travel Rule, ISO 20022, CFPB Dodd-Frank Title X, PCI-DSS Level 1, GLBA.) Tj ET');
+    p3Ops.push('BT /F2 9 Tf 0.02 0.47 0.34 rg 42 684 Td (Politicas de Confianza: Reserva Segregada Escrow, Folio Federal IMAD/Trace, Clausula Cero Perdida.) Tj ET');
+
+    const s1 = p1Ops.join('\n');
+    const s2 = p2Ops.join('\n');
+    const s3 = p3Ops.join('\n');
     const objects = [
       '1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n',
-      '2 0 obj\n<< /Type /Pages /Kids [3 0 R] /Count 1 >>\nendobj\n',
-      '3 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 6 0 R >>\nendobj\n',
-      '4 0 obj\n<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>\nendobj\n',
-      '5 0 obj\n<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>\nendobj\n',
-      `6 0 obj\n<< /Length ${stream.length} >>\nstream\n${stream}\nendstream\nendobj\n`
+      '2 0 obj\n<< /Type /Pages /Kids [3 0 R 4 0 R 5 0 R] /Count 3 >>\nendobj\n',
+      '3 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 6 0 R /F2 7 0 R >> >> /Contents 8 0 R >>\nendobj\n',
+      '4 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 6 0 R /F2 7 0 R >> >> /Contents 9 0 R >>\nendobj\n',
+      '5 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 6 0 R /F2 7 0 R >> >> /Contents 10 0 R >>\nendobj\n',
+      '6 0 obj\n<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>\nendobj\n',
+      '7 0 obj\n<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>\nendobj\n',
+      `8 0 obj\n<< /Length ${s1.length} >>\nstream\n${s1}\nendstream\nendobj\n`,
+      `9 0 obj\n<< /Length ${s2.length} >>\nstream\n${s2}\nendstream\nendobj\n`,
+      `10 0 obj\n<< /Length ${s3.length} >>\nstream\n${s3}\nendstream\nendobj\n`
     ];
     let pdf = '%PDF-1.4\n';
     const offsets = [0];
