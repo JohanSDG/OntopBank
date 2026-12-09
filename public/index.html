@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -7,10 +8,13 @@
   <!-- Google Fonts: Plus Jakarta Sans & Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+    rel="stylesheet" />
   <link rel="icon" type="image/png" href="/Contenido/White.png" />
-  <link rel="stylesheet" href="css/styles.css?v=4.2" />
+  <link rel="stylesheet" href="css/styles.css?v=4.3" />
 </head>
+
 <body>
   <div class="app-shell workspace-layout">
 
@@ -21,7 +25,8 @@
       <div class="sidebar-top">
         <a href="#" class="brand-cluster">
           <div class="brand-logo-wrap">
-            <img src="/Contenido/White.png" alt="TopBank Ontop Logo" onerror="this.onerror=null; this.src='../Contenido/White.png';" />
+            <img src="/Contenido/White.png" alt="TopBank Ontop Logo"
+              onerror="this.onerror=null; this.src='../Contenido/White.png';" />
           </div>
           <div class="brand-title-group">
             <div class="brand-name">
@@ -54,6 +59,10 @@
             <span class="tab-btn-label">🏦 Entidades Aliadas</span>
             <span class="tab-counter" id="tabCountLenders">0</span>
           </button>
+          <button type="button" class="tab-btn" data-tab="indemnizacion">
+            <span class="tab-btn-label">⚖️ Indemnización</span>
+            <span class="tab-counter" id="tabCountIndemnizacion">0</span>
+          </button>
         </nav>
       </div>
 
@@ -68,15 +77,9 @@
         </div>
 
         <div class="sidebar-footer-actions">
-          <a
-            href="https://drive.google.com/drive/u/0/folders/1q7tTJCzDgQ6J4_SyCwbDAw5T1w5JN-39"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="btn-pill-ghost compact-ghost"
-            id="btnQuickDriveXls"
-            title="Abrir Carpeta Drive + XLS"
-            style="text-decoration:none;"
-          >
+          <a href="https://drive.google.com/drive/u/0/folders/1q7tTJCzDgQ6J4_SyCwbDAw5T1w5JN-39" target="_blank"
+            rel="noopener noreferrer" class="btn-pill-ghost compact-ghost" id="btnQuickDriveXls"
+            title="Abrir Carpeta Drive + XLS" style="text-decoration:none;">
             <span>📂</span> Drive
           </a>
 
@@ -153,740 +156,919 @@
            3. CONTENEDOR DE MÓDULOS
            ==================================================================== -->
       <main>
-      <section class="tab-panel active" id="panel-solicitantes">
+        <section class="tab-panel active" id="panel-solicitantes">
 
-        <!-- ================================================================
+          <!-- ================================================================
              ASISTENTE GUIADO POR PASOS (ESTILO IMAGEN 1 CON PROGRESO LATERAL)
              Se activa al crear o editar una solicitud para no sobrecargar la vista
              ================================================================ -->
-        <div class="wizard-view-container" id="wizardViewContainer">
-          <!-- Barra superior de progreso -->
-          <div class="wizard-top-progress-track">
-            <div class="wizard-top-progress-fill" id="wizardTopProgressBar"></div>
-          </div>
+          <div class="wizard-view-container" id="wizardViewContainer">
+            <!-- Barra superior de progreso -->
+            <div class="wizard-top-progress-track">
+              <div class="wizard-top-progress-fill" id="wizardTopProgressBar"></div>
+            </div>
 
-          <form id="clientBrainForm" novalidate>
-            <div class="wizard-layout-split">
+            <form id="clientBrainForm" novalidate>
+              <div class="wizard-layout-split">
 
-              <!-- ESCENARIO PRINCIPAL DE PASOS (IZQUIERDA) -->
-              <div class="wizard-main-stage">
+                <!-- ESCENARIO PRINCIPAL DE PASOS (IZQUIERDA) -->
+                <div class="wizard-main-stage">
 
-                <!-- ========================================================
+                  <!-- ========================================================
                      PASO 1 DE 2: DATOS PERSONALES, MIGRATORIOS Y LABORALES
                      ======================================================== -->
-                <div class="wizard-step-pane active" id="wizardStep1Pane">
-                  <div>
-                    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
-                      <span class="wizard-step-kicker">🛂 PASO 1 DE 2 · IDENTIDAD Y ACTIVIDAD LABORAL</span>
-                      <button type="button" class="btn-pill-ghost" id="btnBackToTableFromStep1">
-                        ← Volver al Listado de Solicitantes
+                  <div class="wizard-step-pane active" id="wizardStep1Pane">
+                    <div>
+                      <div
+                        style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+                        <span class="wizard-step-kicker">🛂 PASO 1 DE 2 · IDENTIDAD Y ACTIVIDAD LABORAL</span>
+                        <button type="button" class="btn-pill-ghost" id="btnBackToTableFromStep1">
+                          ← Volver al Listado de Solicitantes
+                        </button>
+                      </div>
+
+                      <h2 class="wizard-step-heading gradient-title" id="wizardMainTitleStep1">
+                        Paso 1 de 2: Datos Personales y Migratorios
+                      </h2>
+                      <p class="wizard-step-subtitle">
+                        Completa primero la información personal, estatus migratorio, lugar de trabajo y funciones del
+                        solicitante para habilitar el Paso 2 financiero.
+                      </p>
+
+                      <!-- Selector Visual de Estatus / Perfil Migratorio (Estilo Imagen 1) -->
+                      <div style="margin-bottom: 18px;">
+                        <label class="field-label" style="display:block; margin-bottom:8px; font-size:0.84rem;">
+                          ¿Cuál es el Estatus / Perfil del Cliente? <span class="req">*</span>
+                        </label>
+                        <div class="option-cards-grid-4" id="profileCardsGroup">
+                          <div class="visual-option-card selected" data-profile-card="Residente EE. UU. / Ciudadano">
+                            <span class="visual-option-icon">🗽</span>
+                            <span class="visual-option-title">Residente EE. UU. / Ciudadano</span>
+                            <span class="visual-option-desc">SSN / Green Card</span>
+                          </div>
+                          <div class="visual-option-card" data-profile-card="Migrante en EE. UU. (Con ITIN)">
+                            <span class="visual-option-icon">🪪</span>
+                            <span class="visual-option-title">Migrante en EE. UU. (Con ITIN)</span>
+                            <span class="visual-option-desc">Declarante IRS ITIN</span>
+                          </div>
+                          <div class="visual-option-card" data-profile-card="Migrante en EE. UU. (En trámite)">
+                            <span class="visual-option-icon">📋</span>
+                            <span class="visual-option-title">Migrante en EE. UU. (En trámite)</span>
+                            <span class="visual-option-desc">Permiso / En proceso</span>
+                          </div>
+                          <div class="visual-option-card" data-profile-card="Contratista Internacional / No Residente">
+                            <span class="visual-option-icon">🌎</span>
+                            <span class="visual-option-title">Contratista Internacional</span>
+                            <span class="visual-option-desc">No Residente / Global</span>
+                          </div>
+                        </div>
+                        <!-- Select sincronizado -->
+                        <select id="fieldPerfilMigratorio" class="select-control" style="display:none;">
+                          <option value="Residente EE. UU. / Ciudadano">Residente EE. UU. / Ciudadano</option>
+                          <option value="Migrante en EE. UU. (Con ITIN)">Migrante en EE. UU. (Con ITIN)</option>
+                          <option value="Migrante en EE. UU. (En trámite)">Migrante en EE. UU. (En trámite)</option>
+                          <option value="Contratista Internacional / No Residente">Contratista Internacional / No
+                            Residente</option>
+                        </select>
+                      </div>
+
+                      <!-- Cuadrícula limpia de campos del Paso 1 -->
+                      <div class="fields-grid">
+                        <div class="field-group">
+                          <label class="field-label" for="fieldNombres">1. Nombres <span class="req">*</span></label>
+                          <input type="text" id="fieldNombres" class="input-control" placeholder="Ej. Mateo Alejandro"
+                            required />
+                        </div>
+
+                        <div class="field-group">
+                          <label class="field-label" for="fieldApellidos">2. Apellidos <span
+                              class="req">*</span></label>
+                          <input type="text" id="fieldApellidos" class="input-control" placeholder="Ej. Vargas Restrepo"
+                            required />
+                        </div>
+
+                        <div class="field-group">
+                          <label class="field-label" for="fieldEmail">3. Correo Electrónico (Email) <span
+                              class="req">*</span></label>
+                          <input type="email" id="fieldEmail" class="input-control" placeholder="cliente@correo.com"
+                            required />
+                        </div>
+
+                        <div class="field-group">
+                          <label class="field-label" for="fieldTelefono">4. Teléfono / WhatsApp <span
+                              class="req">*</span></label>
+                          <input type="text" id="fieldTelefono" class="input-control" placeholder="+1 (305) 000-0000"
+                            required />
+                        </div>
+
+                        <div class="field-group">
+                          <label class="field-label" for="fieldFechaNacimiento">5. Fecha de Nacimiento</label>
+                          <input type="date" id="fieldFechaNacimiento" class="input-control" />
+                        </div>
+
+                        <div class="field-group">
+                          <label class="field-label" for="fieldResidencia">6. País / Estado de Residencia Actual <span
+                              class="req">*</span></label>
+                          <input type="text" id="fieldResidencia" class="input-control"
+                            placeholder="Ej. Miami, Florida, EE. UU." required />
+                        </div>
+
+                        <div class="field-group full-span">
+                          <label class="field-label">7. Tipo y Número de Identificación <span
+                              class="req">*</span></label>
+                          <div class="combo-id-row">
+                            <select id="fieldTipoId" class="select-control">
+                              <option value="SSN">SSN</option>
+                              <option value="ITIN">ITIN</option>
+                              <option value="Pasaporte">Pasaporte</option>
+                              <option value="Licencia EE. UU.">Licencia EE. UU.</option>
+                              <option value="ID Nacional">ID Nacional</option>
+                            </select>
+                            <input type="text" id="fieldNumeroId" class="input-control"
+                              placeholder="Número de SSN, ITIN o Pasaporte..." required />
+                          </div>
+                        </div>
+
+                        <!-- NUEVOS CAMPOS SOLICITADOS EN PASO 1: LUGAR DE TRABAJO Y FUNCIONES -->
+                        <div class="field-group">
+                          <label class="field-label" for="fieldLugarTrabajo">8. Lugar de Trabajo / Empresa Actual <span
+                              class="req">*</span></label>
+                          <input type="text" id="fieldLugarTrabajo" class="input-control"
+                            placeholder="Ej. Sunbelt Logistics Corp / Independiente LLC" required />
+                        </div>
+
+                        <div class="field-group">
+                          <label class="field-label" for="fieldFuncionesTrabajo">9. Funciones / Cargo que Desempeña
+                            <span class="req">*</span></label>
+                          <input type="text" id="fieldFuncionesTrabajo" class="input-control"
+                            placeholder="Ej. Coordinador de Operaciones y Despacho" required />
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- Botonera del Paso 1 -->
+                    <div
+                      style="display:flex; justify-content:space-between; align-items:center; margin-top:28px; padding-top:18px; border-top:1px solid rgba(167,139,250,0.2);">
+                      <button type="button" class="btn-modal-cancel" id="btnCancelWizardStep1">
+                        Cancelar Solicitud
+                      </button>
+                      <button type="button" class="btn-modal-save" id="btnGoToStep2">
+                        Guardar Paso 1 y Continuar al Paso 2 →
                       </button>
                     </div>
-
-                    <h2 class="wizard-step-heading gradient-title" id="wizardMainTitleStep1">
-                      Paso 1 de 2: Datos Personales y Migratorios
-                    </h2>
-                    <p class="wizard-step-subtitle">
-                      Completa primero la información personal, estatus migratorio, lugar de trabajo y funciones del solicitante para habilitar el Paso 2 financiero.
-                    </p>
-
-                    <!-- Selector Visual de Estatus / Perfil Migratorio (Estilo Imagen 1) -->
-                    <div style="margin-bottom: 18px;">
-                      <label class="field-label" style="display:block; margin-bottom:8px; font-size:0.84rem;">
-                        ¿Cuál es el Estatus / Perfil del Cliente? <span class="req">*</span>
-                      </label>
-                      <div class="option-cards-grid-4" id="profileCardsGroup">
-                        <div class="visual-option-card selected" data-profile-card="Residente EE. UU. / Ciudadano">
-                          <span class="visual-option-icon">🗽</span>
-                          <span class="visual-option-title">Residente EE. UU. / Ciudadano</span>
-                          <span class="visual-option-desc">SSN / Green Card</span>
-                        </div>
-                        <div class="visual-option-card" data-profile-card="Migrante en EE. UU. (Con ITIN)">
-                          <span class="visual-option-icon">🪪</span>
-                          <span class="visual-option-title">Migrante en EE. UU. (Con ITIN)</span>
-                          <span class="visual-option-desc">Declarante IRS ITIN</span>
-                        </div>
-                        <div class="visual-option-card" data-profile-card="Migrante en EE. UU. (En trámite)">
-                          <span class="visual-option-icon">📋</span>
-                          <span class="visual-option-title">Migrante en EE. UU. (En trámite)</span>
-                          <span class="visual-option-desc">Permiso / En proceso</span>
-                        </div>
-                        <div class="visual-option-card" data-profile-card="Contratista Internacional / No Residente">
-                          <span class="visual-option-icon">🌎</span>
-                          <span class="visual-option-title">Contratista Internacional</span>
-                          <span class="visual-option-desc">No Residente / Global</span>
-                        </div>
-                      </div>
-                      <!-- Select sincronizado -->
-                      <select id="fieldPerfilMigratorio" class="select-control" style="display:none;">
-                        <option value="Residente EE. UU. / Ciudadano">Residente EE. UU. / Ciudadano</option>
-                        <option value="Migrante en EE. UU. (Con ITIN)">Migrante en EE. UU. (Con ITIN)</option>
-                        <option value="Migrante en EE. UU. (En trámite)">Migrante en EE. UU. (En trámite)</option>
-                        <option value="Contratista Internacional / No Residente">Contratista Internacional / No Residente</option>
-                      </select>
-                    </div>
-
-                    <!-- Cuadrícula limpia de campos del Paso 1 -->
-                    <div class="fields-grid">
-                      <div class="field-group">
-                        <label class="field-label" for="fieldNombres">1. Nombres <span class="req">*</span></label>
-                        <input type="text" id="fieldNombres" class="input-control" placeholder="Ej. Mateo Alejandro" required />
-                      </div>
-
-                      <div class="field-group">
-                        <label class="field-label" for="fieldApellidos">2. Apellidos <span class="req">*</span></label>
-                        <input type="text" id="fieldApellidos" class="input-control" placeholder="Ej. Vargas Restrepo" required />
-                      </div>
-
-                      <div class="field-group">
-                        <label class="field-label" for="fieldEmail">3. Correo Electrónico (Email) <span class="req">*</span></label>
-                        <input type="email" id="fieldEmail" class="input-control" placeholder="cliente@correo.com" required />
-                      </div>
-
-                      <div class="field-group">
-                        <label class="field-label" for="fieldTelefono">4. Teléfono / WhatsApp <span class="req">*</span></label>
-                        <input type="text" id="fieldTelefono" class="input-control" placeholder="+1 (305) 000-0000" required />
-                      </div>
-
-                      <div class="field-group">
-                        <label class="field-label" for="fieldFechaNacimiento">5. Fecha de Nacimiento</label>
-                        <input type="date" id="fieldFechaNacimiento" class="input-control" />
-                      </div>
-
-                      <div class="field-group">
-                        <label class="field-label" for="fieldResidencia">6. País / Estado de Residencia Actual <span class="req">*</span></label>
-                        <input type="text" id="fieldResidencia" class="input-control" placeholder="Ej. Miami, Florida, EE. UU." required />
-                      </div>
-
-                      <div class="field-group full-span">
-                        <label class="field-label">7. Tipo y Número de Identificación <span class="req">*</span></label>
-                        <div class="combo-id-row">
-                          <select id="fieldTipoId" class="select-control">
-                            <option value="SSN">SSN</option>
-                            <option value="ITIN">ITIN</option>
-                            <option value="Pasaporte">Pasaporte</option>
-                            <option value="Licencia EE. UU.">Licencia EE. UU.</option>
-                            <option value="ID Nacional">ID Nacional</option>
-                          </select>
-                          <input type="text" id="fieldNumeroId" class="input-control" placeholder="Número de SSN, ITIN o Pasaporte..." required />
-                        </div>
-                      </div>
-
-                      <!-- NUEVOS CAMPOS SOLICITADOS EN PASO 1: LUGAR DE TRABAJO Y FUNCIONES -->
-                      <div class="field-group">
-                        <label class="field-label" for="fieldLugarTrabajo">8. Lugar de Trabajo / Empresa Actual <span class="req">*</span></label>
-                        <input type="text" id="fieldLugarTrabajo" class="input-control" placeholder="Ej. Sunbelt Logistics Corp / Independiente LLC" required />
-                      </div>
-
-                      <div class="field-group">
-                        <label class="field-label" for="fieldFuncionesTrabajo">9. Funciones / Cargo que Desempeña <span class="req">*</span></label>
-                        <input type="text" id="fieldFuncionesTrabajo" class="input-control" placeholder="Ej. Coordinador de Operaciones y Despacho" required />
-                      </div>
-                    </div>
                   </div>
 
-                  <!-- Botonera del Paso 1 -->
-                  <div style="display:flex; justify-content:space-between; align-items:center; margin-top:28px; padding-top:18px; border-top:1px solid rgba(167,139,250,0.2);">
-                    <button type="button" class="btn-modal-cancel" id="btnCancelWizardStep1">
-                      Cancelar Solicitud
-                    </button>
-                    <button type="button" class="btn-modal-save" id="btnGoToStep2">
-                      Guardar Paso 1 y Continuar al Paso 2 →
-                    </button>
-                  </div>
-                </div>
-
-                <!-- ========================================================
+                  <!-- ========================================================
                      PASO 2 DE 2: PERFIL FINANCIERO Y ESTRUCTURA DEL PRÉSTAMO
                      Aparece únicamente una vez gestionado el Paso 1
                      ======================================================== -->
-                <div class="wizard-step-pane" id="wizardStep2Pane">
-                  <div>
-                    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
-                      <span class="wizard-step-kicker">💎 PASO 2 DE 2 · ESTRUCTURA FINANCIERA Y SCORE MATEMÁTICO</span>
-                      <button type="button" class="btn-pill-ghost" id="btnBackToStep1Top">
-                        ← Volver a editar Paso 1
-                      </button>
-                    </div>
-
-                    <h2 class="wizard-step-heading gradient-title">
-                      Paso 2 de 2: Perfil Financiero y Estructura del Préstamo
-                    </h2>
-                    <p class="wizard-step-subtitle">
-                      Selecciona la fuente de ingresos y define el ingreso mensual y el monto solicitado. El sistema validará matemáticamente el Score (350 a 750) y la fecha automática.
-                    </p>
-
-                    <!-- Selector Visual + Lista Desplegable de Fuente / Plataforma de Ingresos (Opciones exactas solicitadas) -->
-                    <div style="margin-bottom: 18px;">
-                      <label class="field-label" for="fieldFuenteIngresos" style="display:block; margin-bottom:8px; font-size:0.84rem;">
-                        10. Fuente / Plataforma de Ingresos <span class="req">*</span>
-                      </label>
-                      <div class="option-cards-grid-4" id="incomeSourceCardsGroup">
-                        <div class="visual-option-card selected" data-income-card="Cuenta bancaria EEUU">
-                          <span class="visual-option-icon">🏦</span>
-                          <span class="visual-option-title">Cuenta bancaria EEUU</span>
-                          <span class="visual-option-desc">Checking / Savings US</span>
-                        </div>
-                        <div class="visual-option-card" data-income-card="Cheque">
-                          <span class="visual-option-icon">✍️</span>
-                          <span class="visual-option-title">Cheque</span>
-                          <span class="visual-option-desc">Payroll / Empresarial</span>
-                        </div>
-                        <div class="visual-option-card" data-income-card="Kash">
-                          <span class="visual-option-icon">💵</span>
-                          <span class="visual-option-title">Kash</span>
-                          <span class="visual-option-desc">Flujo directo / Efectivo</span>
-                        </div>
-                        <div class="visual-option-card" data-income-card="Remesas">
-                          <span class="visual-option-icon">🌐</span>
-                          <span class="visual-option-title">Remesas</span>
-                          <span class="visual-option-desc">Giros / Transferencias</span>
-                        </div>
+                  <div class="wizard-step-pane" id="wizardStep2Pane">
+                    <div>
+                      <div
+                        style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+                        <span class="wizard-step-kicker">💎 PASO 2 DE 2 · ESTRUCTURA FINANCIERA Y SCORE
+                          MATEMÁTICO</span>
+                        <button type="button" class="btn-pill-ghost" id="btnBackToStep1Top">
+                          ← Volver a editar Paso 1
+                        </button>
                       </div>
 
-                      <!-- Lista desplegable oficial con las 4 opciones exactas -->
-                      <select id="fieldFuenteIngresos" class="select-control">
-                        <option value="Cuenta bancaria EEUU">Cuenta bancaria EEUU</option>
-                        <option value="Cheque">Cheque</option>
-                        <option value="Kash">Kash</option>
-                        <option value="Remesas">Remesas</option>
-                      </select>
-                    </div>
+                      <h2 class="wizard-step-heading gradient-title">
+                        Paso 2 de 2: Perfil Financiero y Estructura del Préstamo
+                      </h2>
+                      <p class="wizard-step-subtitle">
+                        Selecciona la fuente de ingresos y define el ingreso mensual y el monto solicitado. El sistema
+                        validará matemáticamente el Score (350 a 750) y la fecha automática.
+                      </p>
 
-                    <div class="fields-grid">
-                      <div class="field-group">
-                        <label class="field-label" for="fieldIngresosMensuales">
-                          11. Ingresos Mensuales Demostrables (USD) <span class="req">*</span>
-                          <span class="usd-badge" id="previewIngresosUsd" style="margin-left:4px; font-size:0.68rem;">$0 / mes</span>
+                      <!-- Selector Visual + Lista Desplegable de Fuente / Plataforma de Ingresos (Opciones exactas solicitadas) -->
+                      <div style="margin-bottom: 18px;">
+                        <label class="field-label" for="fieldFuenteIngresos"
+                          style="display:block; margin-bottom:8px; font-size:0.84rem;">
+                          10. Fuente / Plataforma de Ingresos <span class="req">*</span>
                         </label>
-                        <input type="number" id="fieldIngresosMensuales" class="input-control" placeholder="Ej. 6500" min="100" step="100" required />
+                        <div class="option-cards-grid-4" id="incomeSourceCardsGroup">
+                          <div class="visual-option-card selected" data-income-card="Cuenta bancaria EEUU">
+                            <span class="visual-option-icon">🏦</span>
+                            <span class="visual-option-title">Cuenta bancaria EEUU</span>
+                            <span class="visual-option-desc">Checking / Savings US</span>
+                          </div>
+                          <div class="visual-option-card" data-income-card="Cheque">
+                            <span class="visual-option-icon">✍️</span>
+                            <span class="visual-option-title">Cheque</span>
+                            <span class="visual-option-desc">Payroll / Empresarial</span>
+                          </div>
+                          <div class="visual-option-card" data-income-card="Kash">
+                            <span class="visual-option-icon">💵</span>
+                            <span class="visual-option-title">Kash</span>
+                            <span class="visual-option-desc">Flujo directo / Efectivo</span>
+                          </div>
+                          <div class="visual-option-card" data-income-card="Remesas">
+                            <span class="visual-option-icon">🌐</span>
+                            <span class="visual-option-title">Remesas</span>
+                            <span class="visual-option-desc">Giros / Transferencias</span>
+                          </div>
+                        </div>
+
+                        <!-- Lista desplegable oficial con las 4 opciones exactas -->
+                        <select id="fieldFuenteIngresos" class="select-control">
+                          <option value="Cuenta bancaria EEUU">Cuenta bancaria EEUU</option>
+                          <option value="Cheque">Cheque</option>
+                          <option value="Kash">Kash</option>
+                          <option value="Remesas">Remesas</option>
+                        </select>
                       </div>
 
-                      <div class="field-group">
-                        <label class="field-label" for="fieldMontoSolicitado">
-                          12. Monto del Préstamo Solicitado (USD) <span class="req">*</span>
-                          <span class="usd-badge" id="previewMontoUsd" style="margin-left:4px; font-size:0.68rem;">$0</span>
-                        </label>
-                        <input type="number" id="fieldMontoSolicitado" class="input-control" placeholder="Ej. 45000" min="500" step="500" required />
-                      </div>
+                      <div class="fields-grid">
+                        <div class="field-group">
+                          <label class="field-label" for="fieldIngresosMensuales">
+                            11. Ingresos Mensuales Demostrables (USD) <span class="req">*</span>
+                            <span class="usd-badge" id="previewIngresosUsd"
+                              style="margin-left:4px; font-size:0.68rem;">$0 / mes</span>
+                          </label>
+                          <input type="number" id="fieldIngresosMensuales" class="input-control" placeholder="Ej. 6500"
+                            min="100" step="100" required />
+                        </div>
 
-                      <!-- SCORE DE CRÉDITO ESTIMADO (350 A 750) - MATEMÁTICO Y BLOQUEADO -->
-                      <div class="field-group full-span">
-                        <label class="field-label" for="fieldScoreCredito">
-                          13. Score de Crédito Estimado (FICO / Buró) — 🔒 Cálculo Matemático Automático (Rango 350 a 750, No Editable)
-                        </label>
-                        <div class="score-math-box">
-                          <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
-                            <input
-                              type="number"
-                              id="fieldScoreCredito"
-                              class="input-control readonly-locked-input"
-                              style="max-width: 170px; font-size: 1.05rem; text-align:center;"
-                              value="350"
-                              min="350"
-                              max="750"
-                              readonly
-                              tabindex="-1"
-                            />
-                            <div style="flex:1;">
-                              <div style="display:flex; justify-content:space-between; font-size:0.75rem; margin-bottom:4px;">
-                                <span style="color:var(--text-muted);">Mínimo: 350</span>
-                                <strong id="scoreMathFormulaLabel" style="color:#6EE7B7;">Introduce Ingresos y Monto para validar Score</strong>
-                                <span style="color:var(--text-muted);">Máximo: 750</span>
-                              </div>
-                              <div class="score-meter-track">
-                                <div class="score-meter-fill" id="scoreMeterFill" style="width: 0%;"></div>
+                        <div class="field-group">
+                          <label class="field-label" for="fieldMontoSolicitado">
+                            12. Monto del Préstamo Solicitado (USD) <span class="req">*</span>
+                            <span class="usd-badge" id="previewMontoUsd"
+                              style="margin-left:4px; font-size:0.68rem;">$0</span>
+                          </label>
+                          <input type="number" id="fieldMontoSolicitado" class="input-control" placeholder="Ej. 45000"
+                            min="500" step="500" required />
+                        </div>
+
+                        <!-- SCORE DE CRÉDITO ESTIMADO (350 A 750) - MATEMÁTICO Y BLOQUEADO -->
+                        <div class="field-group full-span">
+                          <label class="field-label" for="fieldScoreCredito">
+                            13. Score de Crédito Estimado (FICO / Buró) — 🔒 Cálculo Matemático Automático (Rango 350 a
+                            750, No Editable)
+                          </label>
+                          <div class="score-math-box">
+                            <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
+                              <input type="number" id="fieldScoreCredito" class="input-control readonly-locked-input"
+                                style="max-width: 170px; font-size: 1.05rem; text-align:center;" value="350" min="350"
+                                max="750" readonly tabindex="-1" />
+                              <div style="flex:1;">
+                                <div
+                                  style="display:flex; justify-content:space-between; font-size:0.75rem; margin-bottom:4px;">
+                                  <span style="color:var(--text-muted);">Mínimo: 350</span>
+                                  <strong id="scoreMathFormulaLabel" style="color:#6EE7B7;">Introduce Ingresos y Monto
+                                    para validar Score</strong>
+                                  <span style="color:var(--text-muted);">Máximo: 750</span>
+                                </div>
+                                <div class="score-meter-track">
+                                  <div class="score-meter-fill" id="scoreMeterFill" style="width: 0%;"></div>
+                                </div>
                               </div>
                             </div>
                           </div>
                         </div>
-                      </div>
 
-                      <div class="field-group">
-                        <label class="field-label" for="fieldPropositoPrestamo">14. Propósito del Préstamo (Calidad de Vida)</label>
-                        <select id="fieldPropositoPrestamo" class="select-control">
-                          <option value="Compra de Vivienda / Hipotecario">Compra de Vivienda / Hipotecario</option>
-                          <option value="Vehículo / Auto">Vehículo / Auto</option>
-                          <option value="Capital de Trabajo / Negocio">Capital de Trabajo / Negocio</option>
-                          <option value="Consolidación de Deuda">Consolidación de Deuda</option>
-                          <option value="Educación / Salud / Libre Inversión">Educación / Salud / Libre Inversión</option>
-                        </select>
-                      </div>
+                        <div class="field-group">
+                          <label class="field-label" for="fieldPropositoPrestamo">14. Propósito del Préstamo (Calidad de
+                            Vida)</label>
+                          <select id="fieldPropositoPrestamo" class="select-control">
+                            <option value="Compra de Vivienda / Hipotecario">Compra de Vivienda / Hipotecario</option>
+                            <option value="Vehículo / Auto">Vehículo / Auto</option>
+                            <option value="Capital de Trabajo / Negocio">Capital de Trabajo / Negocio</option>
+                            <option value="Consolidación de Deuda">Consolidación de Deuda</option>
+                            <option value="Educación / Salud / Libre Inversión">Educación / Salud / Libre Inversión
+                            </option>
+                          </select>
+                        </div>
 
-                      <div class="field-group">
-                        <label class="field-label" for="fieldEntidadFinanciera">15. Entidad Financiera Asignada (Lender)</label>
-                        <select id="fieldEntidadFinanciera" class="select-control"></select>
-                      </div>
+                        <div class="field-group">
+                          <label class="field-label" for="fieldEntidadFinanciera">15. Entidad Financiera Asignada
+                            (Lender)</label>
+                          <select id="fieldEntidadFinanciera" class="select-control"></select>
+                        </div>
 
-                      <div class="field-group">
-                        <label class="field-label" for="fieldEstadoProceso">16. Estado del Proceso</label>
-                        <select id="fieldEstadoProceso" class="select-control">
-                          <option value="1. Captura Inicial">1. Captura Inicial</option>
-                          <option value="2. Recolección Documental">2. Recolección Documental</option>
-                          <option value="3. En Estudio por Entidad (Underwriting)">3. En Estudio por Entidad (Underwriting)</option>
-                          <option value="4. Pre-Aprobado">4. Pre-Aprobado</option>
-                          <option value="5. Aprobado y Desembolsado">5. Aprobado y Desembolsado</option>
-                          <option value="6. Rechazado / En Corrección">6. Rechazado / En Corrección</option>
-                        </select>
-                      </div>
+                        <div class="field-group">
+                          <label class="field-label" for="fieldEstadoProceso">16. Estado del Proceso</label>
+                          <select id="fieldEstadoProceso" class="select-control">
+                            <option value="1. Captura Inicial">1. Captura Inicial</option>
+                            <option value="2. Recolección Documental">2. Recolección Documental</option>
+                            <option value="3. En Estudio por Entidad (Underwriting)">3. En Estudio por Entidad
+                              (Underwriting)</option>
+                            <option value="4. Pre-Aprobado">4. Pre-Aprobado</option>
+                            <option value="5. Aprobado y Desembolsado">5. Aprobado y Desembolsado</option>
+                            <option value="6. Rechazado / En Corrección">6. Rechazado / En Corrección</option>
+                          </select>
+                        </div>
 
-                      <!-- FECHA DE CREACIÓN / ACTUALIZACIÓN AUTOMÁTICA SIN PODER EDITAR -->
-                      <div class="field-group">
-                        <label class="field-label" for="fieldFechaCreacion">
-                          17. Fecha de Creación / Actualización — 🔒 Automática (No Editable)
-                        </label>
-                        <input
-                          type="text"
-                          id="fieldFechaCreacion"
-                          class="input-control readonly-locked-input"
-                          readonly
-                          tabindex="-1"
-                        />
-                      </div>
+                        <!-- FECHA DE CREACIÓN / ACTUALIZACIÓN AUTOMÁTICA SIN PODER EDITAR -->
+                        <div class="field-group">
+                          <label class="field-label" for="fieldFechaCreacion">
+                            17. Fecha de Creación / Actualización — 🔒 Automática (No Editable)
+                          </label>
+                          <input type="text" id="fieldFechaCreacion" class="input-control readonly-locked-input"
+                            readonly tabindex="-1" />
+                        </div>
 
-                      <div class="field-group full-span">
-                        <label class="field-label" for="fieldAdjuntosInput">
-                          18. Adjuntos / Soportes (KYC, Extractos Cuenta EEUU / Cheque / Kash / Remesas)
-                        </label>
-                        <div class="file-upload-zone">
-                          <input type="file" id="fieldAdjuntosInput" class="input-control" multiple />
-                          <div class="attachment-chips" id="modalAttachmentsList"></div>
+                        <div class="field-group full-span">
+                          <label class="field-label" for="fieldAdjuntosInput">
+                            18. Adjuntos / Soportes (KYC, Extractos Cuenta EEUU / Cheque / Kash / Remesas)
+                          </label>
+                          <div class="file-upload-zone">
+                            <input type="file" id="fieldAdjuntosInput" class="input-control" multiple />
+                            <div class="attachment-chips" id="modalAttachmentsList"></div>
+                          </div>
+                        </div>
+
+                        <div class="field-group full-span">
+                          <label class="field-label" for="fieldNotasConsultor">19. Notas del Consultor Senior
+                            (Bitácora)</label>
+                          <textarea id="fieldNotasConsultor" class="textarea-control" rows="2"
+                            placeholder="Observaciones finales sobre capacidad de pago y garantías..."></textarea>
                         </div>
                       </div>
+                    </div>
 
-                      <div class="field-group full-span">
-                        <label class="field-label" for="fieldNotasConsultor">19. Notas del Consultor Senior (Bitácora)</label>
-                        <textarea id="fieldNotasConsultor" class="textarea-control" rows="2" placeholder="Observaciones finales sobre capacidad de pago y garantías..."></textarea>
+                    <!-- Botonera del Paso 2 -->
+                    <div
+                      style="display:flex; justify-content:space-between; align-items:center; margin-top:28px; padding-top:18px; border-top:1px solid rgba(167,139,250,0.2);">
+                      <div style="display:flex; gap:10px;">
+                        <button type="button" class="btn-modal-cancel" id="btnCancelWizardStep2">Cancelar</button>
+                        <button type="button" class="btn-pill-ghost" id="btnBackToStep1Bottom">← Volver al Paso
+                          1</button>
+                      </div>
+                      <button type="submit" class="btn-modal-save">
+                        💾 Guardar Expediente y Actualizar XLS Drive
+                      </button>
+                    </div>
+                  </div>
+
+                </div>
+
+                <!-- PANEL LATERAL DERECHO: PROGRESO DE SOLICITUD (INSPIRADO EN IMAGEN 1) -->
+                <aside class="wizard-sidebar-progress">
+                  <div>
+                    <div class="progress-brand-kicker">TOPBANK PROGRESO</div>
+                    <p class="progress-helper-copy">
+                      Estos datos son los más importantes para estructurar una oferta certera y calcular matemáticamente
+                      el Score (350 a 750). Procura que la información ingresada sea real.
+                    </p>
+
+                    <div class="vertical-steps-timeline">
+                      <div class="v-step-item active" id="vStepIndicator1">
+                        <span class="v-step-title">1. DATOS PERSONALES Y LABORALES</span>
+                        <span class="v-step-sub">Perfil migratorio, identificación, lugar de trabajo y funciones</span>
+                      </div>
+                      <div class="v-step-item" id="vStepIndicator2">
+                        <span class="v-step-title">2. PERFIL FINANCIERO Y PRÉSTAMO</span>
+                        <span class="v-step-sub">Fuente (EEUU/Cheque/Kash/Remesas), Score matemático 350–750 y
+                          Lender</span>
+                      </div>
+                    </div>
+
+                    <!-- Resumen vivo de lo capturado en el Paso 1 -->
+                    <div class="step1-captured-summary" id="step1LiveSummaryBox">
+                      <strong style="color:#DDD6FE; display:block; margin-bottom:6px;">📌 Resumen Capturado:</strong>
+                      <div id="step1SummaryContent">Completa el Paso 1 para ver el resumen validado del solicitante
+                        aquí.</div>
+                    </div>
+                  </div>
+
+                  <div
+                    style="font-size:0.73rem; color:var(--text-muted); border-top:1px solid rgba(167,139,250,0.16); padding-top:12px;">
+                    <div>☁️ <strong>Drive Destino:</strong> <code>1q7tTJCz...</code></div>
+                    <div>📊 Genera <code>clientes_prestamos.xls</code> automáticamente</div>
+                  </div>
+                </aside>
+
+              </div>
+            </form>
+          </div>
+
+          <!-- ================================================================
+             LISTADO PRINCIPAL DE SOLICITANTES (VISTA LIMPIA Y DESPEJADA)
+             ================================================================ -->
+          <div class="glass-card main-module-card" id="clientsListCardContainer">
+            <div class="section-banner-header compact-banner">
+              <div class="section-title-group">
+                <h2 class="gradient-title">Solicitantes y Originación</h2>
+              </div>
+              <button type="button" class="btn-pill-primary" id="btnNewClientMain">
+                <span>＋</span> Nueva Solicitud
+              </button>
+            </div>
+
+            <!-- Barra de búsqueda en tiempo real + Filtros -->
+            <div class="toolbar-filters">
+              <div class="search-input-wrap">
+                <span class="search-icon">🔍</span>
+                <input type="search" id="searchInput" class="input-control"
+                  placeholder="Buscar por nombre, apellido, empresa, funciones, ITIN/SSN o entidad financiera..." />
+              </div>
+
+              <select id="filterStatus" class="select-control" aria-label="Filtrar por Estado del Préstamo">
+                <option value="ALL">Todos los Estados del Proceso</option>
+                <option value="1. Captura Inicial">1. Captura Inicial</option>
+                <option value="2. Recolección Documental">2. Recolección Documental</option>
+                <option value="3. En Estudio por Entidad (Underwriting)">3. En Estudio por Entidad (Underwriting)
+                </option>
+                <option value="4. Pre-Aprobado">4. Pre-Aprobado</option>
+                <option value="5. Aprobado y Desembolsado">5. Aprobado y Desembolsado</option>
+                <option value="6. Rechazado / En Corrección">6. Rechazado / En Corrección</option>
+              </select>
+
+              <select id="filterProfile" class="select-control" aria-label="Filtrar por Perfil Migratorio">
+                <option value="ALL">Todos los Perfiles Migratorios</option>
+                <option value="Residente EE. UU. / Ciudadano">Residente EE. UU. / Ciudadano</option>
+                <option value="Migrante en EE. UU. (Con ITIN)">Migrante en EE. UU. (Con ITIN)</option>
+                <option value="Migrante en EE. UU. (En trámite)">Migrante en EE. UU. (En trámite)</option>
+                <option value="Contratista Internacional / No Residente">Contratista Internacional / No Residente
+                </option>
+              </select>
+
+              <button type="button" class="btn-pill-ghost" id="btnResetFilters">Limpiar</button>
+            </div>
+
+            <!-- Tabla de Datos Compacta (6 Columnas Escaneables) -->
+            <div class="table-responsive">
+              <table class="fintech-table compact-table">
+                <thead>
+                  <tr>
+                    <th style="width:21%;">Solicitante / Perfil</th>
+                    <th style="width:20%;">Trabajo e Ingresos</th>
+                    <th style="width:16%;">Monto &amp; Cuota</th>
+                    <th style="width:16%;">Score / Lender</th>
+                    <th style="width:14%;">Estado</th>
+                    <th style="width:13%;">Acciones</th>
+                  </tr>
+                </thead>
+                <tbody id="clientsTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================================================================
+           PESTAÑA 2: CRÉDITOS APROBADOS (FLUJO EJECUTIVO EN 3 ETAPAS)
+           ================================================================== -->
+        <section class="glass-card main-module-card tab-panel" id="panel-pipeline">
+          <div class="section-banner-header compact-banner">
+            <div class="section-title-group">
+              <h2 class="gradient-title">💳 Créditos Aprobados · 3 Etapas</h2>
+            </div>
+            <button type="button" class="btn-pill-primary" id="btnNewClientFromCredits">
+              <span>＋</span> Ingresar a Estudio (6:00 min)
+            </button>
+          </div>
+          <div class="credits-3stage-board" id="pipelineBoardContainer"></div>
+        </section>
+
+        <!-- ==================================================================
+           PESTAÑA 3: ONTOP SECCIÓN 3 (MAESTRO–DETALLE COMPACTO EN 3 SUB-PESTAÑAS)
+           ================================================================== -->
+        <section class="glass-card main-module-card tab-panel" id="panel-citas">
+          <div class="section-banner-header compact-banner">
+            <div class="section-title-group">
+              <h2 class="gradient-title">▲ Ontop Sección 3 · Tarjeta, Cuenta Bancaria y Trámite 24h</h2>
+            </div>
+            <div style="display:flex; align-items:center; gap:10px;">
+              <span class="usd-badge" id="ddTotalActiveBadge" style="font-size:0.82rem; padding:5px 12px;">0
+                Clientes</span>
+            </div>
+          </div>
+
+          <div class="sec3-master-detail">
+            <!-- COLUMNA MAESTRA IZQUIERDA: LISTA COMPACTA DE CLIENTES -->
+            <div class="sec3-master-col">
+              <div class="sec3-master-toolbar">
+                <input type="search" id="sec3SearchInput" class="input-control"
+                  placeholder="🔍 Filtrar cliente en Sección 3..." />
+                <select id="ddClientId" class="select-control"
+                  aria-label="Cliente Seleccionado en Ontop Sección 3"></select>
+              </div>
+              <div class="dd-clients-grid sec3-compact-list" id="appointmentsGrid"></div>
+            </div>
+
+            <!-- COLUMNA DETALLE DERECHA: WORKSPACE CON 3 SUB-PESTAÑAS -->
+            <div class="sec3-detail-col">
+              <div class="sec3-quick-client-info" id="sec3ActiveClientBanner">
+                Selecciona un cliente en la lista para gestionar su tarjeta, cuenta y trámite de 24 horas.
+              </div>
+
+              <div class="sec3-subtabs-bar" id="sec3SubtabsBar" role="tablist">
+                <button type="button" class="sec3-subtab-btn active" data-sec3-subtab="card">
+                  💳 1. Tarjeta y Envío
+                </button>
+                <button type="button" class="sec3-subtab-btn" data-sec3-subtab="bank">
+                  🏦 2. Cuenta Bancaria
+                </button>
+                <button type="button" class="sec3-subtab-btn" data-sec3-subtab="exec">
+                  🚀 3. Ejecutar Trámite 24h
+                </button>
+              </div>
+
+              <!-- SUB-PESTAÑA 1: TARJETA VIRTUAL + DIRECCIÓN + ENVÍO ANEXADO + DEVOLUCIÓN -->
+              <div class="sec3-subtab-pane active" id="sec3Pane-card">
+                <div class="sec3-card-and-meta-row">
+                  <div class="ontop-3d-card sec3-mini-3d-card" id="sec3VirtualCardPreview">
+                    <div class="ontop-card-top">
+                      <div class="ontop-card-brand">
+                        <span class="ontop-card-triangle">▲</span>
+                        <span class="ontop-card-brand-text">ontop</span>
+                      </div>
+                      <span class="ontop-card-status-pill active-card" id="sec3VcardBadge">ONTOP SECCIÓN 3</span>
+                    </div>
+                    <div class="ontop-card-chip-row">
+                      <div class="emv-chip-metallic">
+                        <div class="emv-line-h"></div>
+                        <div class="emv-line-v"></div>
+                      </div>
+                      <span class="contactless-wave">)))</span>
+                    </div>
+                    <div class="ontop-card-number" id="sec3VcardNumber">•••• &nbsp;•••• &nbsp;•••• &nbsp;4829</div>
+                    <div class="ontop-card-bottom">
+                      <div class="ontop-card-holder-box">
+                        <span class="ontop-card-meta-label">TITULAR</span>
+                        <strong class="ontop-card-holder-name" id="sec3VcardHolder">TITULAR DEL EXPEDIENTE</strong>
+                      </div>
+                      <div class="ontop-card-expiry-box">
+                        <span class="ontop-card-meta-label">EXPIRA</span>
+                        <strong class="ontop-card-expiry-val" id="sec3VcardExpiry">08/29</strong>
+                      </div>
+                      <div class="ontop-card-visa-box">
+                        <span class="visa-wordmark">VISA</span>
+                        <span class="visa-submark">Platinum</span>
                       </div>
                     </div>
                   </div>
 
-                  <!-- Botonera del Paso 2 -->
-                  <div style="display:flex; justify-content:space-between; align-items:center; margin-top:28px; padding-top:18px; border-top:1px solid rgba(167,139,250,0.2);">
-                    <div style="display:flex; gap:10px;">
-                      <button type="button" class="btn-modal-cancel" id="btnCancelWizardStep2">Cancelar</button>
-                      <button type="button" class="btn-pill-ghost" id="btnBackToStep1Bottom">← Volver al Paso 1</button>
+                  <div class="sec3-client-meta-box" id="sec3ClientDetailsBox"></div>
+                </div>
+
+                <form id="ontopSec3CardShipmentForm" class="sec3-shipment-form">
+                  <div class="fields-grid" style="grid-template-columns: repeat(2, minmax(0, 1fr)); gap:10px;">
+                    <div class="field-group">
+                      <label class="field-label" for="sec3AttachedAmountUsd">
+                        💵 Monto Anexado en Tarjeta (USD) <span class="req">*</span>
+                      </label>
+                      <input type="number" id="sec3AttachedAmountUsd" class="input-control" placeholder="Ej. 3000"
+                        min="0" step="0.01" required />
                     </div>
-                    <button type="submit" class="btn-modal-save">
-                      💾 Guardar Expediente y Actualizar XLS Drive
+
+                    <div class="field-group">
+                      <label class="field-label" for="sec3RefundAmountUsd">
+                        🔄 Monto de Devolución (USD) <span class="req">*</span>
+                      </label>
+                      <input type="number" id="sec3RefundAmountUsd" class="input-control" placeholder="Ej. 160" min="0"
+                        step="0.01" required />
+                    </div>
+
+                    <div class="field-group full-span">
+                      <div class="sec3-total-banner" id="sec3ShipmentTotalBanner">
+                        <span>Total Programado (Anexado + Devolución):</span>
+                        <strong id="sec3TotalCombinedUsd">$0.00 USD</strong>
+                      </div>
+                    </div>
+
+                    <div class="field-group full-span">
+                      <label class="field-label" for="sec3ShipmentNotes">
+                        📝 Detalle / Concepto del Envío con Devolución
+                      </label>
+                      <input type="text" id="sec3ShipmentNotes" class="input-control"
+                        placeholder="Ej. Envío anexado dentro de tarjeta virtual + devolución..." />
+                    </div>
+                  </div>
+
+                  <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:10px;">
+                    <button type="submit" class="btn-modal-save"
+                      style="flex:1; justify-content:center; padding:10px 14px;">
+                      💾 Guardar Envío y Generar Documento de Envío (PDF)
+                    </button>
+                  </div>
+                </form>
+              </div>
+
+              <!-- SUB-PESTAÑA 2: VINCULAR ENVÍO DE PRÉSTAMO POR CUENTA BANCARIA -->
+              <div class="sec3-subtab-pane" id="sec3Pane-bank">
+                <form id="directDepositAgreementForm" class="sec3-bank-form">
+                  <div class="fields-grid" style="grid-template-columns: repeat(2, minmax(0, 1fr)); gap:10px;">
+                    <div class="field-group full-span">
+                      <label class="field-label" for="ddAccountHolder">Nombre del Titular de la Cuenta <span
+                          class="req">*</span></label>
+                      <input type="text" id="ddAccountHolder" class="input-control"
+                        placeholder="Nombre exacto del titular bancario..." required />
+                    </div>
+
+                    <div class="field-group">
+                      <label class="field-label" for="ddAccountNumber">Número de Cuenta <span
+                          class="req">*</span></label>
+                      <input type="text" id="ddAccountNumber" class="input-control" placeholder="Ej. 000482910492"
+                        maxlength="24" required />
+                    </div>
+
+                    <div class="field-group">
+                      <label class="field-label" for="ddRoutingNumber">Número de Ruta (ABA Routing) <span
+                          class="req">*</span></label>
+                      <input type="text" id="ddRoutingNumber" class="input-control"
+                        placeholder="Ej. 026009593 / 121000358" maxlength="18" required />
+                    </div>
+
+                    <div class="field-group">
+                      <label class="field-label" for="ddBankName">Entidad Bancaria Receptora <span
+                          class="req">*</span></label>
+                      <select id="ddBankName" class="select-control" required>
+                        <option value="Bank of America (Convenio Directo ACH/Wire)">Bank of America (Convenio Directo
+                          ACH/Wire)</option>
+                        <option value="Zelle (Transferencia Instantánea EE. UU.)">Zelle (Transferencia Instantánea EE.
+                          UU.)</option>
+                        <option value="Guaranty Bank &amp; Trust N.A.">Guaranty Bank &amp; Trust N.A.</option>
+                        <option value="JPMorgan Chase Bank N.A.">JPMorgan Chase Bank N.A.</option>
+                        <option value="Wells Fargo Bank N.A.">Wells Fargo Bank N.A.</option>
+                        <option value="Citibank N.A. / Citi Global">Citibank N.A. / Citi Global</option>
+                        <option value="TD Bank / Truist / PNC Bank">TD Bank / Truist / PNC Bank</option>
+                        <option value="Capital One / U.S. Bank">Capital One / U.S. Bank</option>
+                        <option value="Mercury / Relay / Ontop USD Checking">Mercury / Relay / Ontop USD Checking
+                        </option>
+                        <option value="LEAD BANK (Cuenta Ontop USD · ACH &amp; Wire)">LEAD BANK (Cuenta Ontop USD · ACH
+                          &amp; Wire)</option>
+                        <option value="Otro Banco Comercial (Convenio Federal ABA)">Otro Banco Comercial (Convenio
+                          Federal ABA)</option>
+                      </select>
+                    </div>
+
+                    <div class="field-group">
+                      <label class="field-label" for="ddAccountType">Tipo de Cuenta <span class="req">*</span></label>
+                      <select id="ddAccountType" class="select-control">
+                        <option value="Checking Account (Cuenta Corriente)">Checking Account (Cuenta Corriente)</option>
+                        <option value="Savings Account (Cuenta de Ahorros)">Savings Account (Cuenta de Ahorros)</option>
+                      </select>
+                    </div>
+
+                    <div class="field-group full-span">
+                      <label class="field-label" for="ddWireNotes">Referencia / Instrucciones del Envío por
+                        Cuenta</label>
+                      <input type="text" id="ddWireNotes" class="input-control"
+                        placeholder="Ej. Transferencia directa vinculada al préstamo aprobado..." />
+                    </div>
+                  </div>
+
+                  <div class="dd-tax-law-panel" id="ddLiveTaxLawPreviewBox" style="margin-top:10px;">
+                    <div class="dd-tax-header">
+                      <span class="dd-tax-kicker">⚖️ DESGLOSE BANCARIO E IMPUESTO DE ENVÍO</span>
+                      <h4 class="dd-tax-title">Resumen de Envío por Cuenta Bancaria</h4>
+                    </div>
+                    <div id="ddLiveTaxCalculationBody" class="dd-tax-body">
+                      Selecciona un cliente en Ontop Sección 3 para vincular su cuenta.
+                    </div>
+                  </div>
+
+                  <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:10px;">
+                    <button type="submit" class="btn-modal-save"
+                      style="flex:1; justify-content:center; padding:10px 14px; background:linear-gradient(135deg, #10B981 0%, #059669 100%);">
+                      🔗 Guardar Cuenta y Generar Certificado Bancario (PDF)
+                    </button>
+                  </div>
+                </form>
+              </div>
+
+              <!-- SUB-PESTAÑA 3: BOTÓN FINAL DE EJECUCIÓN DE ENVÍO Y TRÁMITE DE PAGO EN 24 HORAS -->
+              <div class="sec3-subtab-pane" id="sec3Pane-exec">
+                <div class="sec3-final-execution-box" id="sec3FinalExecutionPanel" style="margin-top:0;">
+                  <div class="sec3-exec-header">
+                    <div>
+                      <span class="sec3-exec-kicker">🚀 EJECUCIÓN FINAL DE DESEMBOLSO · ONTOP SECCIÓN 3</span>
+                      <h4 class="sec3-exec-title">Confirmar Envío del Dinero y Trámite de Visualización en 24 Horas</h4>
+                    </div>
+                    <span class="status-badge status-stage-5" id="sec3ExecStatusBadge">⏳ LISTO PARA EJECUTAR TRÁMITE
+                      24H</span>
+                  </div>
+
+                  <div class="sec3-exec-grid">
+                    <div class="sec3-exec-summary-card violet">
+                      <div class="sec3-exec-card-label">1. ENVÍO DEL PRÉSTAMO POR MEDIO DE LA TARJETA ONTOP</div>
+                      <div id="sec3ExecCardSummaryHtml" class="sec3-exec-card-body">
+                        Selecciona un cliente para ver el monto enviado por medio de su Tarjeta Ontop.
+                      </div>
+                    </div>
+
+                    <div class="sec3-exec-summary-card emerald">
+                      <div class="sec3-exec-card-label">2. MONTO ENVIADO POR EL PROCESO (TRÁMITE VISUALIZADO EN 24
+                        HORAS)</div>
+                      <div class="field-group" style="margin-bottom:8px;">
+                        <label class="field-label" for="sec3BankProcessAmountUsd" style="font-size:0.75rem;">
+                          💵 Monto Enviado por el Proceso Bancario (24 Horas · USD) <span class="req">*</span>
+                        </label>
+                        <input type="number" id="sec3BankProcessAmountUsd" class="input-control" placeholder="Ej. 10000"
+                          min="0" step="0.01" />
+                      </div>
+                      <div id="sec3ExecBankSummaryHtml" class="sec3-exec-card-body">
+                        Visualización del pago en trámite de 24 horas hacia la cuenta vinculada.
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="sec3-exec-action-row">
+                    <div style="font-size:0.8rem; color:#CBD5E1;">
+                      ✔ Al presionar el botón, todo quedará registrado como <strong>Enviado y en Trámite de 24
+                        Horas</strong> y se generará el documento oficial con ambos envíos.
+                    </div>
+                    <button type="button" class="btn-execute-sec3-24h" id="btnExecuteSec3FinalDispatch">
+                      <span>🚀</span> Indicar Envío del Dinero y Ejecutar Trámite 24 Horas (PDF)
                     </button>
                   </div>
                 </div>
-
               </div>
-
-              <!-- PANEL LATERAL DERECHO: PROGRESO DE SOLICITUD (INSPIRADO EN IMAGEN 1) -->
-              <aside class="wizard-sidebar-progress">
-                <div>
-                  <div class="progress-brand-kicker">TOPBANK PROGRESO</div>
-                  <p class="progress-helper-copy">
-                    Estos datos son los más importantes para estructurar una oferta certera y calcular matemáticamente el Score (350 a 750). Procura que la información ingresada sea real.
-                  </p>
-
-                  <div class="vertical-steps-timeline">
-                    <div class="v-step-item active" id="vStepIndicator1">
-                      <span class="v-step-title">1. DATOS PERSONALES Y LABORALES</span>
-                      <span class="v-step-sub">Perfil migratorio, identificación, lugar de trabajo y funciones</span>
-                    </div>
-                    <div class="v-step-item" id="vStepIndicator2">
-                      <span class="v-step-title">2. PERFIL FINANCIERO Y PRÉSTAMO</span>
-                      <span class="v-step-sub">Fuente (EEUU/Cheque/Kash/Remesas), Score matemático 350–750 y Lender</span>
-                    </div>
-                  </div>
-
-                  <!-- Resumen vivo de lo capturado en el Paso 1 -->
-                  <div class="step1-captured-summary" id="step1LiveSummaryBox">
-                    <strong style="color:#DDD6FE; display:block; margin-bottom:6px;">📌 Resumen Capturado:</strong>
-                    <div id="step1SummaryContent">Completa el Paso 1 para ver el resumen validado del solicitante aquí.</div>
-                  </div>
-                </div>
-
-                <div style="font-size:0.73rem; color:var(--text-muted); border-top:1px solid rgba(167,139,250,0.16); padding-top:12px;">
-                  <div>☁️ <strong>Drive Destino:</strong> <code>1q7tTJCz...</code></div>
-                  <div>📊 Genera <code>clientes_prestamos.xls</code> automáticamente</div>
-                </div>
-              </aside>
-
             </div>
-          </form>
-        </div>
+          </div>
+        </section>
 
-        <!-- ================================================================
-             LISTADO PRINCIPAL DE SOLICITANTES (VISTA LIMPIA Y DESPEJADA)
-             ================================================================ -->
-        <div class="glass-card main-module-card" id="clientsListCardContainer">
+        <!-- ==================================================================
+           PESTAÑA 4: ENTIDADES FINANCIERAS ALIADAS (LENDERS)
+           ================================================================== -->
+        <section class="glass-card main-module-card tab-panel" id="panel-lenders">
           <div class="section-banner-header compact-banner">
             <div class="section-title-group">
-              <h2 class="gradient-title">Solicitantes y Originación</h2>
+              <h2 class="gradient-title">🏦 Entidades Financieras Aliadas (Lenders)</h2>
             </div>
-            <button type="button" class="btn-pill-primary" id="btnNewClientMain">
-              <span>＋</span> Nueva Solicitud
+            <button type="button" class="btn-pill-primary" id="btnToggleNewLenderForm">
+              <span>＋</span> Registrar Lender
             </button>
           </div>
 
-          <!-- Barra de búsqueda en tiempo real + Filtros -->
-          <div class="toolbar-filters">
-            <div class="search-input-wrap">
-              <span class="search-icon">🔍</span>
-              <input
-                type="search"
-                id="searchInput"
-                class="input-control"
-                placeholder="Buscar por nombre, apellido, empresa, funciones, ITIN/SSN o entidad financiera..."
-              />
-            </div>
-
-            <select id="filterStatus" class="select-control" aria-label="Filtrar por Estado del Préstamo">
-              <option value="ALL">Todos los Estados del Proceso</option>
-              <option value="1. Captura Inicial">1. Captura Inicial</option>
-              <option value="2. Recolección Documental">2. Recolección Documental</option>
-              <option value="3. En Estudio por Entidad (Underwriting)">3. En Estudio por Entidad (Underwriting)</option>
-              <option value="4. Pre-Aprobado">4. Pre-Aprobado</option>
-              <option value="5. Aprobado y Desembolsado">5. Aprobado y Desembolsado</option>
-              <option value="6. Rechazado / En Corrección">6. Rechazado / En Corrección</option>
-            </select>
-
-            <select id="filterProfile" class="select-control" aria-label="Filtrar por Perfil Migratorio">
-              <option value="ALL">Todos los Perfiles Migratorios</option>
-              <option value="Residente EE. UU. / Ciudadano">Residente EE. UU. / Ciudadano</option>
-              <option value="Migrante en EE. UU. (Con ITIN)">Migrante en EE. UU. (Con ITIN)</option>
-              <option value="Migrante en EE. UU. (En trámite)">Migrante en EE. UU. (En trámite)</option>
-              <option value="Contratista Internacional / No Residente">Contratista Internacional / No Residente</option>
-            </select>
-
-            <button type="button" class="btn-pill-ghost" id="btnResetFilters">Limpiar</button>
-          </div>
-
-          <!-- Tabla de Datos Compacta (6 Columnas Escaneables) -->
-          <div class="table-responsive">
-            <table class="fintech-table compact-table">
-              <thead>
-                <tr>
-                  <th style="width:21%;">Solicitante / Perfil</th>
-                  <th style="width:20%;">Trabajo e Ingresos</th>
-                  <th style="width:16%;">Monto &amp; Cuota</th>
-                  <th style="width:16%;">Score / Lender</th>
-                  <th style="width:14%;">Estado</th>
-                  <th style="width:13%;">Acciones</th>
-                </tr>
-              </thead>
-              <tbody id="clientsTableBody"></tbody>
-            </table>
-          </div>
-        </div>
-      </section>
-
-      <!-- ==================================================================
-           PESTAÑA 2: CRÉDITOS APROBADOS (FLUJO EJECUTIVO EN 3 ETAPAS)
-           ================================================================== -->
-      <section class="glass-card main-module-card tab-panel" id="panel-pipeline">
-        <div class="section-banner-header compact-banner">
-          <div class="section-title-group">
-            <h2 class="gradient-title">💳 Créditos Aprobados · 3 Etapas</h2>
-          </div>
-          <button type="button" class="btn-pill-primary" id="btnNewClientFromCredits">
-            <span>＋</span> Ingresar a Estudio (6:00 min)
-          </button>
-        </div>
-        <div class="credits-3stage-board" id="pipelineBoardContainer"></div>
-      </section>
-
-      <!-- ==================================================================
-           PESTAÑA 3: ONTOP SECCIÓN 3 (MAESTRO–DETALLE COMPACTO EN 3 SUB-PESTAÑAS)
-           ================================================================== -->
-      <section class="glass-card main-module-card tab-panel" id="panel-citas">
-        <div class="section-banner-header compact-banner">
-          <div class="section-title-group">
-            <h2 class="gradient-title">▲ Ontop Sección 3 · Tarjeta, Cuenta Bancaria y Trámite 24h</h2>
-          </div>
-          <div style="display:flex; align-items:center; gap:10px;">
-            <span class="usd-badge" id="ddTotalActiveBadge" style="font-size:0.82rem; padding:5px 12px;">0 Clientes</span>
-          </div>
-        </div>
-
-        <div class="sec3-master-detail">
-          <!-- COLUMNA MAESTRA IZQUIERDA: LISTA COMPACTA DE CLIENTES -->
-          <div class="sec3-master-col">
-            <div class="sec3-master-toolbar">
-              <input type="search" id="sec3SearchInput" class="input-control" placeholder="🔍 Filtrar cliente en Sección 3..." />
-              <select id="ddClientId" class="select-control" aria-label="Cliente Seleccionado en Ontop Sección 3"></select>
-            </div>
-            <div class="dd-clients-grid sec3-compact-list" id="appointmentsGrid"></div>
-          </div>
-
-          <!-- COLUMNA DETALLE DERECHA: WORKSPACE CON 3 SUB-PESTAÑAS -->
-          <div class="sec3-detail-col">
-            <div class="sec3-quick-client-info" id="sec3ActiveClientBanner">
-              Selecciona un cliente en la lista para gestionar su tarjeta, cuenta y trámite de 24 horas.
-            </div>
-
-            <div class="sec3-subtabs-bar" id="sec3SubtabsBar" role="tablist">
-              <button type="button" class="sec3-subtab-btn active" data-sec3-subtab="card">
-                💳 1. Tarjeta y Envío
-              </button>
-              <button type="button" class="sec3-subtab-btn" data-sec3-subtab="bank">
-                🏦 2. Cuenta Bancaria
-              </button>
-              <button type="button" class="sec3-subtab-btn" data-sec3-subtab="exec">
-                🚀 3. Ejecutar Trámite 24h
-              </button>
-            </div>
-
-            <!-- SUB-PESTAÑA 1: TARJETA VIRTUAL + DIRECCIÓN + ENVÍO ANEXADO + DEVOLUCIÓN -->
-            <div class="sec3-subtab-pane active" id="sec3Pane-card">
-              <div class="sec3-card-and-meta-row">
-                <div class="ontop-3d-card sec3-mini-3d-card" id="sec3VirtualCardPreview">
-                  <div class="ontop-card-top">
-                    <div class="ontop-card-brand">
-                      <span class="ontop-card-triangle">▲</span>
-                      <span class="ontop-card-brand-text">ontop</span>
-                    </div>
-                    <span class="ontop-card-status-pill active-card" id="sec3VcardBadge">ONTOP SECCIÓN 3</span>
-                  </div>
-                  <div class="ontop-card-chip-row">
-                    <div class="emv-chip-metallic">
-                      <div class="emv-line-h"></div>
-                      <div class="emv-line-v"></div>
-                    </div>
-                    <span class="contactless-wave">)))</span>
-                  </div>
-                  <div class="ontop-card-number" id="sec3VcardNumber">•••• &nbsp;•••• &nbsp;•••• &nbsp;4829</div>
-                  <div class="ontop-card-bottom">
-                    <div class="ontop-card-holder-box">
-                      <span class="ontop-card-meta-label">TITULAR</span>
-                      <strong class="ontop-card-holder-name" id="sec3VcardHolder">TITULAR DEL EXPEDIENTE</strong>
-                    </div>
-                    <div class="ontop-card-expiry-box">
-                      <span class="ontop-card-meta-label">EXPIRA</span>
-                      <strong class="ontop-card-expiry-val" id="sec3VcardExpiry">08/29</strong>
-                    </div>
-                    <div class="ontop-card-visa-box">
-                      <span class="visa-wordmark">VISA</span>
-                      <span class="visa-submark">Platinum</span>
-                    </div>
-                  </div>
+          <div id="newLenderFormWrap" class="collapsible-form-wrap">
+            <form id="newLenderForm"
+              style="padding: 16px 22px; border-bottom: 1px solid rgba(167,139,250,0.16); background: rgba(12,8,28,0.45);">
+              <div class="fields-grid" style="grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));">
+                <div class="field-group">
+                  <label class="field-label">Nombre de la Entidad (Lender) <span class="req">*</span></label>
+                  <input type="text" id="lenderNombre" class="input-control" placeholder="Ej. Mercury Capital US"
+                    required />
                 </div>
+                <div class="field-group">
+                  <label class="field-label">Categoría / Especialidad <span class="req">*</span></label>
+                  <input type="text" id="lenderTipo" class="input-control" placeholder="Ej. Banca Comercial / Fintech"
+                    required />
+                </div>
+                <div class="field-group">
+                  <label class="field-label">Jurisdicción / Estados</label>
+                  <input type="text" id="lenderPais" class="input-control" placeholder="Ej. EE. UU. (50 Estados)"
+                    required />
+                </div>
+                <div class="field-group">
+                  <label class="field-label">Rango de Tasa APR Estimada</label>
+                  <input type="text" id="lenderTasa" class="input-control" placeholder="Ej. 7.50% - 12.90% APR"
+                    required />
+                </div>
+                <div class="field-group">
+                  <label class="field-label">Monto Máximo (USD)</label>
+                  <input type="number" id="lenderMontoMax" class="input-control" placeholder="250000" required />
+                </div>
+                <div class="field-group">
+                  <label class="field-label">Score Mínimo Requerido (350-750)</label>
+                  <input type="text" id="lenderFico" class="input-control" value="550+ (Score Matemático TopBank)"
+                    required />
+                </div>
+                <div class="field-group full-span"
+                  style="display:flex; flex-direction:row; gap:12px; align-items:flex-end;">
+                  <div style="flex:2;">
+                    <label class="field-label">Perfiles Aceptados (separados por coma)</label>
+                    <input type="text" id="lenderPerfiles" class="input-control"
+                      value="Residente EE. UU. / Ciudadano, Migrante en EE. UU. (Con ITIN), Contratista Internacional / No Residente" />
+                  </div>
+                  <div style="flex:1;">
+                    <label class="field-label">Email Underwriting</label>
+                    <input type="email" id="lenderContacto" class="input-control" placeholder="deals@lender.com" />
+                  </div>
+                  <button type="submit" class="btn-modal-save">+ Registrar Lender</button>
+                </div>
+              </div>
+            </form>
+          </div>
 
-                <div class="sec3-client-meta-box" id="sec3ClientDetailsBox"></div>
+          <div class="cards-grid-3" id="lendersGrid"></div>
+        </section>
+
+        <!-- ==================================================================
+             PESTAÑA 5: INDEMNIZACIÓN (DESISTIMIENTO, DEVOLUCIÓN + $30,000 + COSTO $890)
+             ================================================================== -->
+        <section class="glass-card main-module-card tab-panel" id="panel-indemnizacion">
+          <div class="section-banner-header compact-banner">
+            <div class="section-title-group">
+              <h2 class="gradient-title">⚖️ Indemnización · Desistimiento, Reintegro Total + $30,000 USD</h2>
+            </div>
+            <div style="display:flex; align-items:center; gap:10px;">
+              <span class="usd-badge" id="indemTotalActiveBadge" style="font-size:0.82rem; padding:5px 12px; background:rgba(245,158,11,0.16); border-color:rgba(245,158,11,0.45); color:#FDE68A;">0 Procesos</span>
+            </div>
+          </div>
+
+          <div class="sec3-master-detail">
+            <!-- COLUMNA MAESTRA IZQUIERDA: CLIENTES EN INDEMNIZACIÓN / SELECTOR -->
+            <div class="sec3-master-col">
+              <div class="sec3-master-toolbar">
+                <input type="search" id="indemSearchInput" class="input-control" placeholder="🔍 Filtrar expediente en Indemnización..." />
+                <select id="indemClientId" class="select-control" aria-label="Cliente en Proceso de Indemnización"></select>
+              </div>
+              <div class="dd-clients-grid sec3-compact-list" id="indemnizacionGrid"></div>
+            </div>
+
+            <!-- COLUMNA DETALLE DERECHA: CÁLCULO DE DEVOLUCIÓN + $30K + COSTO $890 + CUENTA -->
+            <div class="sec3-detail-col">
+              <div class="sec3-quick-client-info" id="indemActiveClientBanner">
+                Selecciona cualquier cliente arriba o pásalo desde su perfil (👁️) por desistimiento para calcular su devolución total e indemnización.
               </div>
 
-              <form id="ontopSec3CardShipmentForm" class="sec3-shipment-form">
-                <div class="fields-grid" style="grid-template-columns: repeat(2, minmax(0, 1fr)); gap:10px;">
-                  <div class="field-group">
-                    <label class="field-label" for="sec3AttachedAmountUsd">
-                      💵 Monto Anexado en Tarjeta (USD) <span class="req">*</span>
-                    </label>
-                    <input type="number" id="sec3AttachedAmountUsd" class="input-control" placeholder="Ej. 3000" min="0" step="0.01" required />
+              <form id="indemnizacionProcessForm" class="sec3-bank-form">
+                <div class="indem-summary-strip">
+                  <div class="indem-metric-pill amber">
+                    <span>💰 Reintegro Directo a Cuenta</span>
+                    <strong id="indemLiveTotalRefundUsd">$0.00 USD</strong>
                   </div>
-
-                  <div class="field-group">
-                    <label class="field-label" for="sec3RefundAmountUsd">
-                      🔄 Monto de Devolución (USD) <span class="req">*</span>
-                    </label>
-                    <input type="number" id="sec3RefundAmountUsd" class="input-control" placeholder="Ej. 160" min="0" step="0.01" required />
-                  </div>
-
-                  <div class="field-group full-span">
-                    <div class="sec3-total-banner" id="sec3ShipmentTotalBanner">
-                      <span>Total Programado (Anexado + Devolución):</span>
-                      <strong id="sec3TotalCombinedUsd">$0.00 USD</strong>
-                    </div>
-                  </div>
-
-                  <div class="field-group full-span">
-                    <label class="field-label" for="sec3ShipmentNotes">
-                      📝 Detalle / Concepto del Envío con Devolución
-                    </label>
-                    <input type="text" id="sec3ShipmentNotes" class="input-control" placeholder="Ej. Envío anexado dentro de tarjeta virtual + devolución..." />
+                  <div class="indem-metric-pill rose">
+                    <span>🧾 Costo Generar Reintegro</span>
+                    <strong id="indemLiveFeeDisplayUsd">$890.00 USD</strong>
                   </div>
                 </div>
 
-                <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:10px;">
-                  <button type="submit" class="btn-modal-save" style="flex:1; justify-content:center; padding:10px 14px;">
-                    💾 Guardar Envío y Generar Documento de Envío (PDF)
-                  </button>
-                </div>
-              </form>
-            </div>
-
-            <!-- SUB-PESTAÑA 2: VINCULAR ENVÍO DE PRÉSTAMO POR CUENTA BANCARIA -->
-            <div class="sec3-subtab-pane" id="sec3Pane-bank">
-              <form id="directDepositAgreementForm" class="sec3-bank-form">
-                <div class="fields-grid" style="grid-template-columns: repeat(2, minmax(0, 1fr)); gap:10px;">
-                  <div class="field-group full-span">
-                    <label class="field-label" for="ddAccountHolder">Nombre del Titular de la Cuenta <span class="req">*</span></label>
-                    <input type="text" id="ddAccountHolder" class="input-control" placeholder="Nombre exacto del titular bancario..." required />
+                <div class="fields-grid" style="grid-template-columns: repeat(2, minmax(0, 1fr)); gap:10px; margin-top:10px;">
+                  <div class="field-group">
+                    <label class="field-label" for="indemLoanRefundUsd">
+                      💵 Valor Total del Préstamo (USD) <span class="req">*</span>
+                    </label>
+                    <input type="number" id="indemLoanRefundUsd" class="input-control" min="0" step="0.01" required />
                   </div>
 
                   <div class="field-group">
-                    <label class="field-label" for="ddAccountNumber">Número de Cuenta <span class="req">*</span></label>
-                    <input type="text" id="ddAccountNumber" class="input-control" placeholder="Ej. 000482910492" maxlength="24" required />
+                    <label class="field-label" for="indemShipmentsRefundUsd">
+                      📦 Devolución de los Envíos Realizados (USD) <span class="req">*</span>
+                    </label>
+                    <input type="number" id="indemShipmentsRefundUsd" class="input-control" min="0" step="0.01" required />
                   </div>
 
                   <div class="field-group">
-                    <label class="field-label" for="ddRoutingNumber">Número de Ruta (ABA Routing) <span class="req">*</span></label>
-                    <input type="text" id="ddRoutingNumber" class="input-control" placeholder="Ej. 026009593 / 121000358" maxlength="18" required />
+                    <label class="field-label" for="indemCompensationUsd">
+                      ⚖️ Indemnización Adicional por Mal Proceso (USD) <span class="req">*</span>
+                    </label>
+                    <input type="number" id="indemCompensationUsd" class="input-control" value="30000" min="0" step="0.01" required />
                   </div>
 
                   <div class="field-group">
-                    <label class="field-label" for="ddBankName">Entidad Bancaria Receptora <span class="req">*</span></label>
-                    <select id="ddBankName" class="select-control" required>
-                      <option value="Bank of America (Convenio Directo ACH/Wire)">Bank of America (Convenio Directo ACH/Wire)</option>
-                      <option value="Zelle (Transferencia Instantánea EE. UU.)">Zelle (Transferencia Instantánea EE. UU.)</option>
-                      <option value="Guaranty Bank &amp; Trust N.A.">Guaranty Bank &amp; Trust N.A.</option>
-                      <option value="JPMorgan Chase Bank N.A.">JPMorgan Chase Bank N.A.</option>
-                      <option value="Wells Fargo Bank N.A.">Wells Fargo Bank N.A.</option>
-                      <option value="Citibank N.A. / Citi Global">Citibank N.A. / Citi Global</option>
-                      <option value="TD Bank / Truist / PNC Bank">TD Bank / Truist / PNC Bank</option>
-                      <option value="Capital One / U.S. Bank">Capital One / U.S. Bank</option>
-                      <option value="Mercury / Relay / Ontop USD Checking">Mercury / Relay / Ontop USD Checking</option>
-                      <option value="LEAD BANK (Cuenta Ontop USD · ACH &amp; Wire)">LEAD BANK (Cuenta Ontop USD · ACH &amp; Wire)</option>
-                      <option value="Otro Banco Comercial (Convenio Federal ABA)">Otro Banco Comercial (Convenio Federal ABA)</option>
-                    </select>
+                    <label class="field-label" for="indemProcessingFeeUsd">
+                      🧾 Costo para Generar Reintegro Directo a Cuenta (USD) <span class="req">*</span>
+                    </label>
+                    <input type="number" id="indemProcessingFeeUsd" class="input-control" value="890" min="0" step="0.01" required />
                   </div>
 
                   <div class="field-group">
-                    <label class="field-label" for="ddAccountType">Tipo de Cuenta <span class="req">*</span></label>
-                    <select id="ddAccountType" class="select-control">
+                    <label class="field-label" for="indemAccountHolder">Titular de la Cuenta Receptora <span class="req">*</span></label>
+                    <input type="text" id="indemAccountHolder" class="input-control" placeholder="Nombre del titular..." required />
+                  </div>
+
+                  <div class="field-group">
+                    <label class="field-label" for="indemBankName">Banco Receptor del Reintegro <span class="req">*</span></label>
+                    <input type="text" id="indemBankName" class="input-control" placeholder="Ej. Bank of America / Chase / Wells Fargo" required />
+                  </div>
+
+                  <div class="field-group">
+                    <label class="field-label" for="indemAccountNumber">Número de Cuenta <span class="req">*</span></label>
+                    <input type="text" id="indemAccountNumber" class="input-control" placeholder="Número de cuenta destino..." required />
+                  </div>
+
+                  <div class="field-group">
+                    <label class="field-label" for="indemRoutingNumber">Número de Ruta (ABA Routing) <span class="req">*</span></label>
+                    <input type="text" id="indemRoutingNumber" class="input-control" placeholder="Ruta ABA..." required />
+                  </div>
+
+                  <div class="field-group">
+                    <label class="field-label" for="indemAccountType">Tipo de Cuenta</label>
+                    <select id="indemAccountType" class="select-control">
                       <option value="Checking Account (Cuenta Corriente)">Checking Account (Cuenta Corriente)</option>
                       <option value="Savings Account (Cuenta de Ahorros)">Savings Account (Cuenta de Ahorros)</option>
                     </select>
                   </div>
 
+                  <div class="field-group">
+                    <label class="field-label" for="indemStatus">Estado del Reintegro</label>
+                    <select id="indemStatus" class="select-control">
+                      <option value="En Trámite · Costo $890 Pendiente">En Trámite · Costo $890 Pendiente</option>
+                      <option value="Costo $890 Cubierto · Reintegro en Curso">Costo $890 Cubierto · Reintegro en Curso</option>
+                      <option value="Reintegro Total Enviado a Cuenta">Reintegro Total Enviado a Cuenta</option>
+                    </select>
+                  </div>
+
                   <div class="field-group full-span">
-                    <label class="field-label" for="ddWireNotes">Referencia / Instrucciones del Envío por Cuenta</label>
-                    <input type="text" id="ddWireNotes" class="input-control" placeholder="Ej. Transferencia directa vinculada al préstamo aprobado..." />
+                    <label class="field-label" for="indemNotes">📝 Motivo de Desistimiento y Resolución del Área</label>
+                    <input type="text" id="indemNotes" class="input-control" placeholder="Desistimiento del préstamo; devolución total del préstamo + envíos + $30,000 USD por mal proceso..." />
                   </div>
                 </div>
 
-                <div class="dd-tax-law-panel" id="ddLiveTaxLawPreviewBox" style="margin-top:10px;">
-                  <div class="dd-tax-header">
-                    <span class="dd-tax-kicker">⚖️ DESGLOSE BANCARIO E IMPUESTO DE ENVÍO</span>
-                    <h4 class="dd-tax-title">Resumen de Envío por Cuenta Bancaria</h4>
-                  </div>
-                  <div id="ddLiveTaxCalculationBody" class="dd-tax-body">
-                    Selecciona un cliente en Ontop Sección 3 para vincular su cuenta.
-                  </div>
-                </div>
-
-                <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:10px;">
-                  <button type="submit" class="btn-modal-save" style="flex:1; justify-content:center; padding:10px 14px; background:linear-gradient(135deg, #10B981 0%, #059669 100%);">
-                    🔗 Guardar Cuenta y Generar Certificado Bancario (PDF)
+                <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:12px;">
+                  <button type="submit" class="btn-modal-save" style="flex:1; justify-content:center; padding:11px 16px; background:linear-gradient(135deg, #F59E0B 0%, #D97706 100%);">
+                    ⚖️ Iniciar / Guardar Indemnización y Generar Resolución (PDF)
                   </button>
                 </div>
               </form>
             </div>
-
-            <!-- SUB-PESTAÑA 3: BOTÓN FINAL DE EJECUCIÓN DE ENVÍO Y TRÁMITE DE PAGO EN 24 HORAS -->
-            <div class="sec3-subtab-pane" id="sec3Pane-exec">
-              <div class="sec3-final-execution-box" id="sec3FinalExecutionPanel" style="margin-top:0;">
-                <div class="sec3-exec-header">
-                  <div>
-                    <span class="sec3-exec-kicker">🚀 EJECUCIÓN FINAL DE DESEMBOLSO · ONTOP SECCIÓN 3</span>
-                    <h4 class="sec3-exec-title">Confirmar Envío del Dinero y Trámite de Visualización en 24 Horas</h4>
-                  </div>
-                  <span class="status-badge status-stage-5" id="sec3ExecStatusBadge">⏳ LISTO PARA EJECUTAR TRÁMITE 24H</span>
-                </div>
-
-                <div class="sec3-exec-grid">
-                  <div class="sec3-exec-summary-card violet">
-                    <div class="sec3-exec-card-label">1. ENVÍO DEL PRÉSTAMO POR MEDIO DE LA TARJETA ONTOP</div>
-                    <div id="sec3ExecCardSummaryHtml" class="sec3-exec-card-body">
-                      Selecciona un cliente para ver el monto enviado por medio de su Tarjeta Ontop.
-                    </div>
-                  </div>
-
-                  <div class="sec3-exec-summary-card emerald">
-                    <div class="sec3-exec-card-label">2. MONTO ENVIADO POR EL PROCESO (TRÁMITE VISUALIZADO EN 24 HORAS)</div>
-                    <div class="field-group" style="margin-bottom:8px;">
-                      <label class="field-label" for="sec3BankProcessAmountUsd" style="font-size:0.75rem;">
-                        💵 Monto Enviado por el Proceso Bancario (24 Horas · USD) <span class="req">*</span>
-                      </label>
-                      <input type="number" id="sec3BankProcessAmountUsd" class="input-control" placeholder="Ej. 10000" min="0" step="0.01" />
-                    </div>
-                    <div id="sec3ExecBankSummaryHtml" class="sec3-exec-card-body">
-                      Visualización del pago en trámite de 24 horas hacia la cuenta vinculada.
-                    </div>
-                  </div>
-                </div>
-
-                <div class="sec3-exec-action-row">
-                  <div style="font-size:0.8rem; color:#CBD5E1;">
-                    ✔ Al presionar el botón, todo quedará registrado como <strong>Enviado y en Trámite de 24 Horas</strong> y se generará el documento oficial con ambos envíos.
-                  </div>
-                  <button type="button" class="btn-execute-sec3-24h" id="btnExecuteSec3FinalDispatch">
-                    <span>🚀</span> Indicar Envío del Dinero y Ejecutar Trámite 24 Horas (PDF)
-                  </button>
-                </div>
-              </div>
-            </div>
           </div>
-        </div>
-      </section>
-
-      <!-- ==================================================================
-           PESTAÑA 4: ENTIDADES FINANCIERAS ALIADAS (LENDERS)
-           ================================================================== -->
-      <section class="glass-card main-module-card tab-panel" id="panel-lenders">
-        <div class="section-banner-header compact-banner">
-          <div class="section-title-group">
-            <h2 class="gradient-title">🏦 Entidades Financieras Aliadas (Lenders)</h2>
-          </div>
-          <button type="button" class="btn-pill-primary" id="btnToggleNewLenderForm">
-            <span>＋</span> Registrar Lender
-          </button>
-        </div>
-
-        <div id="newLenderFormWrap" class="collapsible-form-wrap">
-          <form id="newLenderForm" style="padding: 16px 22px; border-bottom: 1px solid rgba(167,139,250,0.16); background: rgba(12,8,28,0.45);">
-          <div class="fields-grid" style="grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));">
-            <div class="field-group">
-              <label class="field-label">Nombre de la Entidad (Lender) <span class="req">*</span></label>
-              <input type="text" id="lenderNombre" class="input-control" placeholder="Ej. Mercury Capital US" required />
-            </div>
-            <div class="field-group">
-              <label class="field-label">Categoría / Especialidad <span class="req">*</span></label>
-              <input type="text" id="lenderTipo" class="input-control" placeholder="Ej. Banca Comercial / Fintech" required />
-            </div>
-            <div class="field-group">
-              <label class="field-label">Jurisdicción / Estados</label>
-              <input type="text" id="lenderPais" class="input-control" placeholder="Ej. EE. UU. (50 Estados)" required />
-            </div>
-            <div class="field-group">
-              <label class="field-label">Rango de Tasa APR Estimada</label>
-              <input type="text" id="lenderTasa" class="input-control" placeholder="Ej. 7.50% - 12.90% APR" required />
-            </div>
-            <div class="field-group">
-              <label class="field-label">Monto Máximo (USD)</label>
-              <input type="number" id="lenderMontoMax" class="input-control" placeholder="250000" required />
-            </div>
-            <div class="field-group">
-              <label class="field-label">Score Mínimo Requerido (350-750)</label>
-              <input type="text" id="lenderFico" class="input-control" value="550+ (Score Matemático TopBank)" required />
-            </div>
-            <div class="field-group full-span" style="display:flex; flex-direction:row; gap:12px; align-items:flex-end;">
-              <div style="flex:2;">
-                <label class="field-label">Perfiles Aceptados (separados por coma)</label>
-                <input
-                  type="text"
-                  id="lenderPerfiles"
-                  class="input-control"
-                  value="Residente EE. UU. / Ciudadano, Migrante en EE. UU. (Con ITIN), Contratista Internacional / No Residente"
-                />
-              </div>
-              <div style="flex:1;">
-                <label class="field-label">Email Underwriting</label>
-                <input type="email" id="lenderContacto" class="input-control" placeholder="deals@lender.com" />
-              </div>
-              <button type="submit" class="btn-modal-save">+ Registrar Lender</button>
-            </div>
-          </div>
-        </form>
-        </div>
-
-        <div class="cards-grid-3" id="lendersGrid"></div>
-      </section>
-    </main>
+        </section>
+      </main>
     </div>
   </div>
 
@@ -903,7 +1085,12 @@
       <div class="modal-footer">
         <span style="font-size:0.76rem; color:var(--text-muted);">Sincronizado con XLS de Google Drive</span>
         <div class="modal-footer-right" style="display:flex; gap:10px; flex-wrap:wrap;">
-          <button type="button" class="btn-modal-save" id="dossierSendSec3Btn" style="background: linear-gradient(135deg, #10B981 0%, #059669 100%);">
+          <button type="button" class="btn-modal-save" id="dossierSendIndemBtn"
+            style="background: linear-gradient(135deg, #F59E0B 0%, #D97706 100%);">
+            ⚖️ Desistimiento · Pasar a Indemnización
+          </button>
+          <button type="button" class="btn-modal-save" id="dossierSendSec3Btn"
+            style="background: linear-gradient(135deg, #10B981 0%, #059669 100%);">
             ▲ Pago Confirmado · Pasar a Ontop Sección 3
           </button>
           <button type="button" class="btn-modal-save" id="dossierEditBtn">✏️ Editar en Asistente por Pasos</button>
@@ -929,7 +1116,8 @@
             <div class="column-section-title">📂 Carpeta de Google Drive del Usuario Vinculada</div>
             <p style="font-size:0.8rem; color:var(--text-secondary); margin-bottom:10px;">
               Tu carpeta objetivo está configurada en:
-              <a href="https://drive.google.com/drive/u/0/folders/1q7tTJCzDgQ6J4_SyCwbDAw5T1w5JN-39" target="_blank" style="color:#6EE7B7; font-weight:700;">
+              <a href="https://drive.google.com/drive/u/0/folders/1q7tTJCzDgQ6J4_SyCwbDAw5T1w5JN-39" target="_blank"
+                style="color:#6EE7B7; font-weight:700;">
                 https://drive.google.com/drive/u/0/folders/1q7tTJCzDgQ6J4_SyCwbDAw5T1w5JN-39
               </a>
             </p>
@@ -946,8 +1134,10 @@
           <div class="form-column-box">
             <div class="column-section-title">📁 1. Ruta Local en tu PC (Espejo Automático .XLS, .CSV y .JSON)</div>
             <div class="field-group" style="margin-bottom:10px;">
-              <label class="field-label" for="cfgSyncFolderPath">Carpeta Local donde se guarda automáticamente <code>clientes_prestamos.xls</code></label>
-              <input type="text" id="cfgSyncFolderPath" class="input-control" placeholder="Ej. C:\STELARIX (Software IA)\TopBank\GoogleDrive_Local_Sync" />
+              <label class="field-label" for="cfgSyncFolderPath">Carpeta Local donde se guarda automáticamente
+                <code>clientes_prestamos.xls</code></label>
+              <input type="text" id="cfgSyncFolderPath" class="input-control"
+                placeholder="Ej. C:\STELARIX (Software IA)\TopBank\GoogleDrive_Local_Sync" />
             </div>
             <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px;">
               <span style="font-size:0.75rem; color:var(--text-muted);">
@@ -960,32 +1150,37 @@
           </div>
 
           <div class="form-column-box">
-            <div class="column-section-title">🌐 2. Escritura Automática en la Nube en tu Carpeta Drive (ID: 1q7tTJCzDgQ6J4_SyCwbDAw5T1w5JN-39)</div>
+            <div class="column-section-title">🌐 2. Escritura Automática en la Nube en tu Carpeta Drive (ID:
+              1q7tTJCzDgQ6J4_SyCwbDAw5T1w5JN-39)</div>
             <p style="font-size:0.78rem; color:var(--text-secondary); margin-bottom:10px;">
-              El siguiente script ya tiene configurado tu ID de carpeta (<code>1q7tTJCzDgQ6J4_SyCwbDAw5T1w5JN-39</code>). Al publicarlo como Web App en <a href="https://script.google.com" target="_blank" style="color:#A78BFA;">script.google.com</a> y pegar su URL aquí, TopBank creará y actualizará automáticamente <code>clientes_prestamos.xls</code> y la hoja de cálculo dentro de tu Drive en cada guardado.
+              El siguiente script ya tiene configurado tu ID de carpeta
+              (<code>1q7tTJCzDgQ6J4_SyCwbDAw5T1w5JN-39</code>). Al publicarlo como Web App en <a
+                href="https://script.google.com" target="_blank" style="color:#A78BFA;">script.google.com</a> y pegar su
+              URL aquí, TopBank creará y actualizará automáticamente <code>clientes_prestamos.xls</code> y la hoja de
+              cálculo dentro de tu Drive en cada guardado.
             </p>
 
             <div class="field-group" style="margin-bottom:10px;">
               <label class="field-label" for="cfgAppsScriptUrl">URL de tu Google Apps Script Web App</label>
               <div style="display:flex; gap:8px;">
-                <input
-                  type="url"
-                  id="cfgAppsScriptUrl"
-                  class="input-control"
-                  placeholder="https://script.google.com/macros/s/AKfycb.../exec"
-                />
-                <button type="button" class="btn-pill-ghost" id="btnTestCloudWebhook" style="white-space:nowrap;">⚡ Enviar XLS a Drive</button>
+                <input type="url" id="cfgAppsScriptUrl" class="input-control"
+                  placeholder="https://script.google.com/macros/s/AKfycb.../exec" />
+                <button type="button" class="btn-pill-ghost" id="btnTestCloudWebhook" style="white-space:nowrap;">⚡
+                  Enviar XLS a Drive</button>
               </div>
             </div>
 
-            <label style="display:flex; align-items:center; gap:8px; font-size:0.79rem; color:#E2E8F0; cursor:pointer; margin-bottom:10px;">
+            <label
+              style="display:flex; align-items:center; gap:8px; font-size:0.79rem; color:#E2E8F0; cursor:pointer; margin-bottom:10px;">
               <input type="checkbox" id="cfgAutoSyncCloud" checked />
               Sincronizar automáticamente a mi carpeta de Google Drive al guardar cada solicitud
             </label>
 
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
-              <span class="field-label">Código preconfigurado para tu carpeta <code>1q7tTJCzDgQ6J4_SyCwbDAw5T1w5JN-39</code>:</span>
-              <button type="button" class="btn-pill-ghost" id="btnCopyAppsScript" style="padding:4px 10px; font-size:0.72rem;">📋 Copiar Código</button>
+              <span class="field-label">Código preconfigurado para tu carpeta
+                <code>1q7tTJCzDgQ6J4_SyCwbDAw5T1w5JN-39</code>:</span>
+              <button type="button" class="btn-pill-ghost" id="btnCopyAppsScript"
+                style="padding:4px 10px; font-size:0.72rem;">📋 Copiar Código</button>
             </div>
             <pre class="code-snippet-box" id="appsScriptCodePreview"></pre>
           </div>
@@ -1009,16 +1204,19 @@
     <div class="modal-window" style="max-width: 1020px;">
       <div class="modal-header">
         <div>
-          <h3 class="gradient-title" id="contractModalTitle">📄 Contrato Oficial de Aprobación de Préstamo a 24 Meses · OntopBank Legal (2 Hojas)</h3>
+          <h3 class="gradient-title" id="contractModalTitle">📄 Contrato Oficial de Aprobación de Préstamo a 24 Meses ·
+            OntopBank Legal (2 Hojas)</h3>
           <span style="font-size:0.76rem; color:#A7F3D0;" id="contractModalSubtitle">
-            Interés 8.00% Anual · Plan Estructurado a 24 Meses (*24 Meses) · Abono a Capital Permitido · Políticas de Privacidad OntopBank
+            Interés 8.00% Anual · Plan Estructurado a 24 Meses (*24 Meses) · Abono a Capital Permitido · Políticas de
+            Privacidad OntopBank
           </span>
         </div>
         <button type="button" class="modal-close-btn" id="btnCloseContractModal">✕</button>
       </div>
 
       <div class="modal-body" style="padding: 16px 20px; background: rgba(8, 5, 18, 0.9);">
-        <iframe id="contractPreviewIframe" class="contract-preview-iframe" title="Vista Previa Contrato Legal 2 Hojas"></iframe>
+        <iframe id="contractPreviewIframe" class="contract-preview-iframe"
+          title="Vista Previa Contrato Legal 2 Hojas"></iframe>
       </div>
 
       <div class="modal-footer">
@@ -1028,7 +1226,8 @@
         <div class="modal-footer-right" style="flex-wrap:wrap;">
           <button type="button" class="btn-pill-ghost" id="btnPrintContractModal">🖨️ Imprimir</button>
           <button type="button" class="btn-pill-ghost" id="btnDownloadContractWord">📝 Descargar Word (.doc)</button>
-          <button type="button" class="btn-modal-save" id="btnDownloadContractPdf" style="background: linear-gradient(135deg, #F43F5E 0%, #BE123C 100%);">
+          <button type="button" class="btn-modal-save" id="btnDownloadContractPdf"
+            style="background: linear-gradient(135deg, #F43F5E 0%, #BE123C 100%);">
             📥 Descargar Contrato en PDF Legal (.pdf)
           </button>
         </div>
@@ -1043,7 +1242,8 @@
     <div class="modal-window" style="max-width: 1060px;">
       <div class="modal-header">
         <div>
-          <h3 class="gradient-title" id="vcardModalTitle">💳 Generador de Tarjeta Virtual y Activación de Cuenta Titular</h3>
+          <h3 class="gradient-title" id="vcardModalTitle">💳 Generador de Tarjeta Virtual y Activación de Cuenta Titular
+          </h3>
           <span style="font-size:0.77rem; color:#C4B5FD;" id="vcardModalSubtitle">
             Emisión digital Ontop Visa Platinum y vinculación de cuenta para desembolso sin cargos ni depósitos previos
           </span>
@@ -1132,19 +1332,28 @@
 
               <div class="vcard-policy-body">
                 <p>
-                  <strong>1. Habilitación de Riel Financiero Sin Costo:</strong> Toda cuenta vinculada a un crédito pre-aprobado cuenta con generación de tarjeta virtual inmediata y asignación de riel bancario sin requerir depósitos, pagos ni movimientos monetarios anticipados por parte del titular.
+                  <strong>1. Habilitación de Riel Financiero Sin Costo:</strong> Toda cuenta vinculada a un crédito
+                  pre-aprobado cuenta con generación de tarjeta virtual inmediata y asignación de riel bancario sin
+                  requerir depósitos, pagos ni movimientos monetarios anticipados por parte del titular.
                 </p>
                 <p>
-                  <strong>2. Titularidad y Seguridad KYC:</strong> La tarjeta virtual <strong>Ontop Visa Platinum</strong> se emite exclusivamente a nombre del solicitante verificado en el expediente y queda vinculada al contrato oficial al <strong id="vcardPolicyTermLabel">8.00% de interés anual estructurado a 24 o 60 meses</strong> con opción de abono a capital.
+                  <strong>2. Titularidad y Seguridad KYC:</strong> La tarjeta virtual <strong>Ontop Visa
+                    Platinum</strong> se emite exclusivamente a nombre del solicitante verificado en el expediente y
+                  queda vinculada al contrato oficial al <strong id="vcardPolicyTermLabel">8.00% de interés anual
+                    estructurado a 24 o 60 meses</strong> con opción de abono a capital.
                 </p>
                 <p>
-                  <strong>3. Despacho de Tarjeta Física y Desembolso:</strong> Al confirmar la activación en este panel, se programa el envío de la tarjeta física con chip EMV al lugar de residencia registrado y el expediente pasa de inmediato a la <strong>Etapa 3 (Créditos Activados y Listos para Desembolso)</strong>.
+                  <strong>3. Despacho de Tarjeta Física y Desembolso:</strong> Al confirmar la activación en este panel,
+                  se programa el envío de la tarjeta física con chip EMV al lugar de residencia registrado y el
+                  expediente pasa de inmediato a la <strong>Etapa 3 (Créditos Activados y Listos para
+                    Desembolso)</strong>.
                 </p>
               </div>
 
               <div class="vcard-contract-quickbar">
                 <span>📄 Documento soporte vinculado al expediente:</span>
-                <button type="button" class="btn-pill-ghost" id="btnVcardOpenContract" style="padding:6px 12px; font-size:0.75rem;">
+                <button type="button" class="btn-pill-ghost" id="btnVcardOpenContract"
+                  style="padding:6px 12px; font-size:0.75rem;">
                   📄 Ver / Descargar Contrato Legal (2 Hojas PDF)
                 </button>
               </div>
@@ -1157,7 +1366,8 @@
               <button type="button" class="btn-download-vcard-cta" id="btnDownloadVcardBox">
                 <span>📥</span> Descargar Recuadro con Información de Tarjeta (.PNG)
               </button>
-              <button type="button" class="btn-pill-ghost" id="btnRegenerateCardDigits" style="width:100%; justify-content:center;">
+              <button type="button" class="btn-pill-ghost" id="btnRegenerateCardDigits"
+                style="width:100%; justify-content:center;">
                 🔄 Generar Nueva Numeración de Tarjeta Virtual
               </button>
             </div>
@@ -1171,7 +1381,8 @@
           ✔ Emisión protegida bajo Políticas de Privacidad OntopBank · Sincronizado con Google Drive
         </div>
         <div class="modal-footer-right" style="display:flex; gap:10px; align-items:center;">
-          <button type="button" class="btn-pill-primary" id="btnDownloadVcardBoxFooter" style="padding:8px 16px; font-size:0.78rem;">
+          <button type="button" class="btn-pill-primary" id="btnDownloadVcardBoxFooter"
+            style="padding:8px 16px; font-size:0.78rem;">
             <span>📥</span> Descargar Recuadro (.PNG)
           </button>
           <button type="button" class="btn-pill-ghost" id="btnCancelVirtualCardModal">Cerrar Panel</button>
@@ -1187,9 +1398,11 @@
     <div class="modal-window" style="max-width: 1120px;">
       <div class="modal-header">
         <div>
-          <h3 class="gradient-title" id="paymentModalTitle">💸 Opciones Oficiales de Pago y Ficha Organizada del Cliente</h3>
+          <h3 class="gradient-title" id="paymentModalTitle">💸 Opciones Oficiales de Pago y Ficha Organizada del Cliente
+          </h3>
           <span style="font-size:0.77rem; color:#A7F3D0;" id="paymentModalSubtitle">
-            Selecciona un canal de pago autorizado (Zelle, Cash App, Bancolombia, Western Union, Banco Chase u Ontop / Lead Bank) para generar y copiar la información organizada del cliente.
+            Selecciona un canal de pago autorizado (Zelle, Cash App, Bancolombia, Western Union, Banco Chase u Ontop /
+            Lead Bank) para generar y copiar la información organizada del cliente.
           </span>
         </div>
         <button type="button" class="modal-close-btn" id="btnClosePaymentOptionsModal">✕</button>
@@ -1223,7 +1436,8 @@
           <button type="button" class="btn-pill-primary" id="btnCopyFullClientPaymentSheet">
             📋 Copiar Ficha Completa (Cliente + Pago)
           </button>
-          <button type="button" class="btn-modal-save" id="btnConfirmPaymentAndMoveStage3" style="background: linear-gradient(135deg, #10B981 0%, #059669 100%);">
+          <button type="button" class="btn-modal-save" id="btnConfirmPaymentAndMoveStage3"
+            style="background: linear-gradient(135deg, #10B981 0%, #059669 100%);">
             ✅ Confirmar Pago Realizado y Pasar a Desembolso (Etapa 3)
           </button>
           <button type="button" class="btn-pill-ghost" id="btnClosePaymentOptionsFooter">Cerrar</button>
@@ -1239,26 +1453,31 @@
     <div class="modal-window" style="max-width: 1040px;">
       <div class="modal-header">
         <div>
-          <h3 class="gradient-title" id="dispatchModalTitle">🚚 Acta Oficial de Envío de Tarjeta, Depósito Protegido y Kit de Bienvenida</h3>
+          <h3 class="gradient-title" id="dispatchModalTitle">🚚 Acta Oficial de Envío de Tarjeta, Depósito Protegido y
+            Kit de Bienvenida</h3>
           <span style="font-size:0.77rem; color:#93C5FD;" id="dispatchModalSubtitle">
-            Origen Oficial: OntopBank · Ontop Holdings Inc. (66 W Flagler St Ste 900, Miami, FL 33130, EE. UU.) → Residencia del Titular via Transportadora de Valores
+            Origen Oficial: OntopBank · Ontop Holdings Inc. (66 W Flagler St Ste 900, Miami, FL 33130, EE. UU.) →
+            Residencia del Titular via Transportadora de Valores
           </span>
         </div>
         <button type="button" class="modal-close-btn" id="btnCloseDispatchModal">✕</button>
       </div>
 
       <div class="modal-body" style="padding: 16px 20px; background: rgba(8, 5, 18, 0.92);">
-        <iframe id="dispatchPreviewIframe" class="contract-preview-iframe" title="Acta Oficial de Despacho y Transportadora de Valores"></iframe>
+        <iframe id="dispatchPreviewIframe" class="contract-preview-iframe"
+          title="Acta Oficial de Despacho y Transportadora de Valores"></iframe>
       </div>
 
       <div class="modal-footer">
         <div style="font-size:0.75rem; color:var(--usd-emerald);">
-          🔒 Depósito cifrado y oculto por seguridad bancaria hasta la entrega física en domicilio con contrato y papeleo de bienvenida
+          🔒 Depósito cifrado y oculto por seguridad bancaria hasta la entrega física en domicilio con contrato y
+          papeleo de bienvenida
         </div>
         <div class="modal-footer-right" style="display:flex; gap:10px; flex-wrap:wrap;">
           <button type="button" class="btn-pill-ghost" id="btnPrintDispatchModal">🖨️ Imprimir Acta</button>
           <button type="button" class="btn-pill-ghost" id="btnDownloadDispatchWord">📝 Descargar Word (.doc)</button>
-          <button type="button" class="btn-modal-save" id="btnDownloadDispatchPdf" style="background: linear-gradient(135deg, #3B82F6 0%, #1D4ED8 100%);">
+          <button type="button" class="btn-modal-save" id="btnDownloadDispatchPdf"
+            style="background: linear-gradient(135deg, #3B82F6 0%, #1D4ED8 100%);">
             📥 Descargar Documento de Despacho en PDF (.pdf)
           </button>
           <button type="button" class="btn-pill-ghost" id="btnCloseDispatchModalFooter">Cerrar</button>
@@ -1274,16 +1493,19 @@
     <div class="modal-window" style="max-width: 1050px;">
       <div class="modal-header">
         <div>
-          <h3 class="gradient-title" id="ddTaxModalTitle">🏛️ Orden Oficial de Depósito Directo, Convenio Bancario y Liquidación de Impuestos</h3>
+          <h3 class="gradient-title" id="ddTaxModalTitle">🏛️ Orden Oficial de Depósito Directo, Convenio Bancario y
+            Liquidación de Impuestos</h3>
           <span style="font-size:0.78rem; color:#FDE68A;" id="ddTaxModalSubtitle">
-            Cumplimiento Tributario Federal (IRS IRC § 1441 / FATCA Withholding &amp; Federal Wire Excise Tax Act) para Liberación de Fondos en Cuenta Bancaria
+            Cumplimiento Tributario Federal (IRS IRC § 1441 / FATCA Withholding &amp; Federal Wire Excise Tax Act) para
+            Liberación de Fondos en Cuenta Bancaria
           </span>
         </div>
         <button type="button" class="modal-close-btn" id="btnCloseDdTaxModal">✕</button>
       </div>
 
       <div class="modal-body" style="padding: 16px 20px; background: rgba(8, 5, 18, 0.94);">
-        <iframe id="ddTaxPreviewIframe" class="contract-preview-iframe" title="Certificado de Depósito Directo y Liquidación de Impuestos"></iframe>
+        <iframe id="ddTaxPreviewIframe" class="contract-preview-iframe"
+          title="Certificado de Depósito Directo y Liquidación de Impuestos"></iframe>
       </div>
 
       <div class="modal-footer">
@@ -1293,7 +1515,8 @@
         <div class="modal-footer-right" style="display:flex; gap:10px; flex-wrap:wrap;">
           <button type="button" class="btn-pill-ghost" id="btnPrintDdTaxModal">🖨️ Imprimir Orden</button>
           <button type="button" class="btn-pill-ghost" id="btnDownloadDdTaxWord">📝 Descargar Word (.doc)</button>
-          <button type="button" class="btn-modal-save" id="btnDownloadDdTaxPdf" style="background: linear-gradient(135deg, #F59E0B 0%, #D97706 100%);">
+          <button type="button" class="btn-modal-save" id="btnDownloadDdTaxPdf"
+            style="background: linear-gradient(135deg, #F59E0B 0%, #D97706 100%);">
             📥 Descargar Certificado de Depósito Directo e Impuestos (.pdf)
           </button>
           <button type="button" class="btn-pill-ghost" id="btnCloseDdTaxModalFooter">Cerrar</button>
@@ -1309,16 +1532,19 @@
     <div class="modal-window" style="max-width: 1050px;">
       <div class="modal-header">
         <div>
-          <h3 class="gradient-title" id="sec3DocModalTitle">▲ Documento Oficial de Envío · Tarjeta Virtual, Monto Anexado y Devolución</h3>
+          <h3 class="gradient-title" id="sec3DocModalTitle">▲ Documento Oficial de Envío · Tarjeta Virtual, Monto
+            Anexado y Devolución</h3>
           <span style="font-size:0.78rem; color:#A7F3D0;" id="sec3DocModalSubtitle">
-            Ontop Sección 3 · Envío de fondos anexados dentro de Tarjeta Virtual Ontop Visa Platinum y Devolución al Titular
+            Ontop Sección 3 · Envío de fondos anexados dentro de Tarjeta Virtual Ontop Visa Platinum y Devolución al
+            Titular
           </span>
         </div>
         <button type="button" class="modal-close-btn" id="btnCloseSec3DocModal">✕</button>
       </div>
 
       <div class="modal-body" style="padding: 16px 20px; background: rgba(8, 5, 18, 0.94);">
-        <iframe id="sec3DocPreviewIframe" class="contract-preview-iframe" title="Documento Oficial de Envío Ontop Sección 3"></iframe>
+        <iframe id="sec3DocPreviewIframe" class="contract-preview-iframe"
+          title="Documento Oficial de Envío Ontop Sección 3"></iframe>
       </div>
 
       <div class="modal-footer">
@@ -1328,7 +1554,8 @@
         <div class="modal-footer-right" style="display:flex; gap:10px; flex-wrap:wrap;">
           <button type="button" class="btn-pill-ghost" id="btnPrintSec3DocModal">🖨️ Imprimir</button>
           <button type="button" class="btn-pill-ghost" id="btnDownloadSec3DocWord">📝 Descargar Word (.doc)</button>
-          <button type="button" class="btn-modal-save" id="btnDownloadSec3DocPdf" style="background: linear-gradient(135deg, #8B5CF6 0%, #6D28D9 100%);">
+          <button type="button" class="btn-modal-save" id="btnDownloadSec3DocPdf"
+            style="background: linear-gradient(135deg, #8B5CF6 0%, #6D28D9 100%);">
             📥 Descargar Documento de Envío en PDF (.pdf)
           </button>
           <button type="button" class="btn-pill-ghost" id="btnCloseSec3DocModalFooter">Cerrar</button>
@@ -1344,7 +1571,8 @@
     <div class="modal-window" style="max-width: 1050px;">
       <div class="modal-header">
         <div>
-          <h3 class="gradient-title" id="sec3ExecModalTitle">🚀 Comprobante de Envío del Préstamo y Trámite de Pago 24 Horas</h3>
+          <h3 class="gradient-title" id="sec3ExecModalTitle">🚀 Comprobante de Envío del Préstamo y Trámite de Pago 24
+            Horas</h3>
           <span style="font-size:0.78rem; color:#6EE7B7;" id="sec3ExecModalSubtitle">
             Envío por Tarjeta Ontop y Envío por Proceso Bancario visualizado en trámite de 24 horas
           </span>
@@ -1353,7 +1581,8 @@
       </div>
 
       <div class="modal-body" style="padding: 16px 20px; background: rgba(8, 5, 18, 0.94);">
-        <iframe id="sec3ExecPreviewIframe" class="contract-preview-iframe" title="Comprobante de Envío y Trámite 24 Horas"></iframe>
+        <iframe id="sec3ExecPreviewIframe" class="contract-preview-iframe"
+          title="Comprobante de Envío y Trámite 24 Horas"></iframe>
       </div>
 
       <div class="modal-footer">
@@ -1363,10 +1592,48 @@
         <div class="modal-footer-right" style="display:flex; gap:10px; flex-wrap:wrap;">
           <button type="button" class="btn-pill-ghost" id="btnPrintSec3ExecModal">🖨️ Imprimir</button>
           <button type="button" class="btn-pill-ghost" id="btnDownloadSec3ExecWord">📝 Descargar Word (.doc)</button>
-          <button type="button" class="btn-modal-save" id="btnDownloadSec3ExecPdf" style="background: linear-gradient(135deg, #10B981 0%, #059669 100%);">
+          <button type="button" class="btn-modal-save" id="btnDownloadSec3ExecPdf"
+            style="background: linear-gradient(135deg, #10B981 0%, #059669 100%);">
             📥 Descargar Orden Trámite 24h en PDF (.pdf)
           </button>
           <button type="button" class="btn-pill-ghost" id="btnCloseSec3ExecModalFooter">Cerrar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       MODAL DE RESOLUCIÓN OFICIAL DE INDEMNIZACIÓN Y REINTEGRO TOTAL
+       ====================================================================== -->
+  <div class="modal-backdrop" id="indemnizacionModalBackdrop" role="dialog" aria-modal="true">
+    <div class="modal-window" style="max-width: 1050px;">
+      <div class="modal-header">
+        <div>
+          <h3 class="gradient-title" id="indemModalTitle">⚖️ Resolución Oficial de Indemnización y Reintegro Total</h3>
+          <span style="font-size:0.78rem; color:#FCD34D;" id="indemModalSubtitle">
+            Desistimiento de préstamo · Devolución total + envíos + $30,000 USD · Costo reintegro: $890.00 USD
+          </span>
+        </div>
+        <button type="button" class="modal-close-btn" id="btnCloseIndemModal">✕</button>
+      </div>
+
+      <div class="modal-body" style="padding: 16px 20px; background: rgba(8, 5, 18, 0.94);">
+        <iframe id="indemPreviewIframe" class="contract-preview-iframe"
+          title="Resolución Oficial de Indemnización"></iframe>
+      </div>
+
+      <div class="modal-footer">
+        <div style="font-size:0.75rem; color:#FCD34D;">
+          ⚖️ Documento oficial de devolución e indemnización sincronizado con Google Drive
+        </div>
+        <div class="modal-footer-right" style="display:flex; gap:10px; flex-wrap:wrap;">
+          <button type="button" class="btn-pill-ghost" id="btnPrintIndemModal">🖨️ Imprimir</button>
+          <button type="button" class="btn-pill-ghost" id="btnDownloadIndemWord">📝 Descargar Word (.doc)</button>
+          <button type="button" class="btn-modal-save" id="btnDownloadIndemPdf"
+            style="background: linear-gradient(135deg, #F59E0B 0%, #D97706 100%);">
+            📥 Descargar Resolución en PDF (.pdf)
+          </button>
+          <button type="button" class="btn-pill-ghost" id="btnCloseIndemModalFooter">Cerrar</button>
         </div>
       </div>
     </div>
@@ -1376,9 +1643,10 @@
   <div class="toast-container" id="toastContainer"></div>
 
   <!-- Scripts Modulares -->
-  <script src="js/seedData.js?v=4.2"></script>
-  <script src="js/contractGenerator.js?v=4.2"></script>
-  <script src="js/storage.js?v=4.2"></script>
-  <script src="js/app.js?v=4.2"></script>
+  <script src="js/seedData.js?v=4.3"></script>
+  <script src="js/contractGenerator.js?v=4.3"></script>
+  <script src="js/storage.js?v=4.3"></script>
+  <script src="js/app.js?v=4.3"></script>
 </body>
+
 </html>

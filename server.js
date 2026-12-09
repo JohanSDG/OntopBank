@@ -139,6 +139,12 @@ function generateClientDocumentFiles(client, syncDir, docType = 'contract') {
         });
         baseFileName = `Orden_Envio_Tramite_24Horas_${sanitizeFolderName(client.id)}`;
         fallbackBinaryFn = () => contractGen.buildOntopSection3ExecutionPdfBinary(client);
+      } else if (docType === 'indemnizacion') {
+        htmlContent = contractGen.buildIndemnizacionResolutionHtml(client, {
+          redLogoDataUrl: RED_LOGO_DATA_URL
+        });
+        baseFileName = `Resolucion_Indemnizacion_${sanitizeFolderName(client.id)}`;
+        fallbackBinaryFn = () => contractGen.buildIndemnizacionResolutionPdfBinary(client);
       } else {
         htmlContent = contractGen.buildTwoPageContractHtml(client, {
           redLogoDataUrl: RED_LOGO_DATA_URL

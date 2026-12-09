@@ -3349,3 +3349,56 @@ body::before {
     grid-template-columns: 1fr;
   }
 }
+
+/* ==========================================================================
+   MÓDULO DE INDEMNIZACIÓN (SUMMARY STRIP)
+   ========================================================================== */
+.indem-summary-strip {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.indem-metric-pill {
+  padding: 10px 14px;
+  border-radius: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.indem-metric-pill span {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+}
+
+.indem-metric-pill strong {
+  font-size: 1.08rem;
+  font-weight: 900;
+}
+
+.indem-metric-pill.amber {
+  background: rgba(245, 158, 11, 0.14);
+  border: 1px solid rgba(245, 158, 11, 0.45);
+}
+
+.indem-metric-pill.amber strong {
+  color: #FCD34D;
+}
+
+.indem-metric-pill.rose {
+  background: rgba(244, 63, 94, 0.14);
+  border: 1px solid rgba(244, 63, 94, 0.45);
+}
+
+.indem-metric-pill.rose strong {
+  color: #FDA4AF;
+}
+
+@media (max-width: 720px) {
+  .indem-summary-strip {
+    grid-template-columns: 1fr;
+  }
+}

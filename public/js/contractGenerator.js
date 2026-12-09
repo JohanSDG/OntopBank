@@ -2301,6 +2301,252 @@
     return pdf;
   }
 
+  function buildIndemnizacionResolutionHtml(client, options = {}) {
+    const c = client || {};
+    const effectiveDate =
+      c.indemUpdatedAt ||
+      c.indemStartedAt ||
+      c.fechaActualizacion ||
+      c.fechaCreacion ||
+      new Date().toISOString().slice(0, 10);
+    const fullName = `${c.nombres || 'TITULAR'} ${c.apellidos || ''}`.trim().toUpperCase();
+    const idLabel = `${c.tipoId || 'ID'}: ${c.numeroId || 'N/A'}`;
+    const residence = c.residencia || 'Estados Unidos';
+
+    const loanRefundUsd = Number(c.indemLoanRefundUsd ?? c.montoSolicitado ?? 0) || 0;
+    const defaultShipments =
+      (Number(c.sec3AttachedAmountUsd || 0) || 0) + (Number(c.sec3RefundAmountUsd || 0) || 0);
+    const shipmentsRefundUsd = Number(c.indemShipmentsRefundUsd ?? defaultShipments) || 0;
+    const compensationUsd = Number(c.indemCompensationUsd ?? 30000) || 0;
+    const totalRefundUsd = loanRefundUsd + shipmentsRefundUsd + compensationUsd;
+    const processingFeeUsd = Number(c.indemProcessingFeeUsd ?? 890) || 0;
+
+    const bankHolder = (c.indemAccountHolder || c.ddAccountHolder || fullName).toUpperCase();
+    const bankName = c.indemBankName || c.ddBankName || 'Entidad Bancaria Receptora';
+    const bankAccount = c.indemAccountNumber || c.ddAccountNumber || 'Por vincular';
+    const bankRouting = c.indemRoutingNumber || c.ddRoutingNumber || 'Por vincular';
+    const bankType = c.indemAccountType || c.ddAccountType || 'Checking Account (Cuenta Corriente)';
+    const indemNotes =
+      c.indemNotes ||
+      'Desistimiento formal del préstamo por parte del titular. El área autoriza la devolución total del préstamo, los envíos realizados y $30,000.00 USD adicionales de indemnización por mal proceso de la entidad, sujeto al costo operativo de $890.00 USD para generar el reintegro directo a cuenta.';
+
+    const resCode = `INDEM-${String(c.id || 'EXP-2026').replace(/[^A-Z0-9]/gi, '')}`;
+    const redLogoSrc = options.redLogoDataUrl || '/Contenido/red.jpg';
+
+    return `<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Resolución de Indemnización y Reintegro Total - ${esc(fullName)}</title>
+  <style>
+    @page { size: letter portrait; margin: 0; }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+    body { font-family: 'Plus Jakarta Sans', 'Inter', 'Segoe UI', Arial, sans-serif; background: #E2E8F0; color: #0F172A; line-height: 1.4; font-size: 10.4px; }
+    .legal-sheet {
+      position: relative; width: 8.5in; height: 11in; margin: 10px auto; background: #FFFFFF;
+      padding: 0.42in 0.55in 0.36in 0.78in; box-shadow: 0 10px 30px rgba(0,0,0,0.22);
+      display: flex; flex-direction: column; justify-content: space-between; overflow: hidden;
+    }
+    .coral-left-bar { position: absolute; top: 0; left: 0; bottom: 0; width: 7mm; background: linear-gradient(180deg, #F59E0B 0%, #E11D48 55%, #4C1D95 100%); }
+    .sheet-header { display: flex; align-items: center; justify-content: space-between; border-bottom: 2px solid #E2E8F0; padding-bottom: 9px; margin-bottom: 9px; }
+    .hero-banner {
+      background: linear-gradient(135deg, #1E1B4B 0%, #3B0764 55%, #450A0A 100%);
+      color: #FFFFFF; border: 2px solid #F59E0B; border-radius: 12px; padding: 11px 15px; margin-bottom: 10px;
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+    }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 11px; margin-bottom: 10px; }
+    .box-card { border: 1.5px solid #CBD5E1; border-radius: 10px; padding: 9px 12px; background: #F8FAFC; }
+    .box-card.amber { border-left: 4px solid #D97706; background: #FFFBEB; }
+    .box-card.emerald { border-left: 4px solid #059669; background: #ECFDF5; }
+    .kicker { font-size: 8.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: #475569; margin-bottom: 3px; }
+    .exec-table { width: 100%; border-collapse: collapse; margin-bottom: 10px; font-size: 9.7px; }
+    .exec-table th { background: #0F172A; color: #FFFFFF; padding: 6px 9px; text-align: left; font-size: 8.6px; text-transform: uppercase; }
+    .exec-table td { padding: 6.5px 9px; border-bottom: 1px solid #CBD5E1; color: #1E293B; }
+    .fee-notice-box {
+      border: 1.5px solid #F59E0B; background: #FFFBEB; border-radius: 10px; padding: 9px 12px; margin-bottom: 10px;
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+    }
+    .signatures-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 6px; padding-top: 9px; border-top: 1.5px solid #CBD5E1; }
+    .sig-line { font-family: 'Georgia', serif; font-style: italic; font-size: 14px; font-weight: 700; color: #9F1239; border-bottom: 1.5px solid #0F172A; padding-bottom: 3px; margin: 9px 0 4px; }
+    .sheet-footer { border-top: 1px solid #CBD5E1; padding-top: 6px; font-size: 8.6px; color: #64748B; display: flex; justify-content: space-between; }
+    @media print { body { background: #FFFFFF; } .legal-sheet { margin: 0; box-shadow: none; } }
+  </style>
+</head>
+<body>
+  <section class="legal-sheet">
+    <div class="coral-left-bar"></div>
+    <div>
+      <header class="sheet-header">
+        <div>
+          ${getOntopHeaderLogoSvg(redLogoSrc)}
+          <div style="font-size:8.8px; color:#475569; font-weight:700; margin-top:2px;">
+            ONTOP HOLDINGS INC. · ÁREA DE RESOLUCIÓN E INDEMNIZACIÓN FINANCIERA
+          </div>
+        </div>
+        <div style="text-align:right;">
+          <div style="font-size:8.8px; font-weight:800; color:#B45309; letter-spacing:0.06em;">DESISTIMIENTO Y REINTEGRO TOTAL</div>
+          <div style="font-size:11.2px; font-weight:900; color:#0F172A;">ACTA: ${esc(resCode)}</div>
+          <div style="font-size:9px; color:#334155;">Expediente: <strong>${esc(c.id || 'EXP-2026')}</strong> · Fecha: ${esc(effectiveDate)}</div>
+        </div>
+        <div>${getLegalOntopStampSvg()}</div>
+      </header>
+
+      <h1 style="font-size:12.4px; font-weight:900; color:#0F172A; text-transform:uppercase; margin-bottom:8px;">
+        ACTA OFICIAL DE DESISTIMIENTO DE PRÉSTAMO, INDEMNIZACIÓN POR MAL PROCESO Y ORDEN DE REINTEGRO DIRECTO A CUENTA
+      </h1>
+
+      <div class="hero-banner">
+        <div>
+          <div style="font-size:8.8px; font-weight:800; color:#FCD34D; letter-spacing:0.07em; text-transform:uppercase;">
+            ⚖️ PROCESO ACTIVO DE DEVOLUCIÓN E INDEMNIZACIÓN · DESISTIMIENTO REGISTRADO
+          </div>
+          <div style="font-size:12px; font-weight:900; color:#FFFFFF; margin-top:2px;">
+            Beneficiario: ${esc(fullName)} (${esc(idLabel)})
+          </div>
+          <div style="font-size:9.3px; color:#E2E8F0; margin-top:2px;">
+            Residencia: ${esc(residence)} · Tel: ${esc(c.telefono || 'N/A')} · Email: ${esc(c.email || 'N/A')}
+          </div>
+        </div>
+        <div style="background:rgba(245,158,11,0.18); border:1.5px solid #FBBF24; border-radius:9px; padding:7px 12px; text-align:right; flex-shrink:0;">
+          <div style="font-size:8.2px; font-weight:800; color:#FDE68A; text-transform:uppercase;">TOTAL A REINTEGRAR</div>
+          <div style="font-size:15.5px; font-weight:900; color:#FFFFFF;">$${formatMoney(totalRefundUsd)} USD</div>
+        </div>
+      </div>
+
+      <table class="exec-table">
+        <thead>
+          <tr>
+            <th>Concepto del Proceso de Indemnización</th>
+            <th>Detalle / Motivo Autorizado</th>
+            <th style="text-align:right;">Monto (USD)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>1. Devolución Valor Total del Préstamo</strong></td>
+            <td>Reintegro íntegro del capital correspondiente al préstamo por desistimiento formal</td>
+            <td style="text-align:right; font-weight:800;">$${formatMoney(loanRefundUsd)} USD</td>
+          </tr>
+          <tr>
+            <td><strong>2. Devolución de los Envíos Realizados</strong></td>
+            <td>Reembolso total de los montos y giros enviados previamente en el trámite</td>
+            <td style="text-align:right; font-weight:800;">$${formatMoney(shipmentsRefundUsd)} USD</td>
+          </tr>
+          <tr>
+            <td><strong>3. Indemnización Adicional por Mal Proceso</strong></td>
+            <td>Compensación aprobada por inconvenientes y mal proceso atribuible a la entidad</td>
+            <td style="text-align:right; font-weight:900; color:#B45309;">+$${formatMoney(compensationUsd)} USD</td>
+          </tr>
+          <tr style="background:#ECFDF5;">
+            <td colspan="2"><strong style="color:#065F46; font-size:10.3px;">TOTAL GENERAL A REINTEGRAR DIRECTAMENTE A LA CUENTA BANCARIA</strong></td>
+            <td style="text-align:right; font-weight:900; font-size:11px; color:#047857;">$${formatMoney(totalRefundUsd)} USD</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="fee-notice-box">
+        <div>
+          <div style="font-size:8.8px; font-weight:800; color:#92400E; text-transform:uppercase;">
+            💼 COSTO OPERATIVO PARA GENERAR EL REINTEGRO DIRECTO A LA CUENTA
+          </div>
+          <div style="font-size:9.6px; color:#78350F; margin-top:2px;">
+            Para ejecutar la dispersión directa de <strong>$${formatMoney(totalRefundUsd)} USD</strong> a la cuenta bancaria del titular, corresponde cubrir el costo administrativo de emisión y liberación del reintegro:
+          </div>
+        </div>
+        <div style="background:#FFFFFF; border:1.5px solid #D97706; border-radius:8px; padding:6px 12px; text-align:center; flex-shrink:0;">
+          <div style="font-size:8px; font-weight:800; color:#92400E;">COSTO DE REINTEGRO</div>
+          <div style="font-size:14px; font-weight:900; color:#B45309;">$${formatMoney(processingFeeUsd)} USD</div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="box-card emerald">
+          <div class="kicker">🏦 CUENTA BANCARIA RECEPTORA DEL REINTEGRO</div>
+          <div><strong>Titular Receptor:</strong> ${esc(bankHolder)}</div>
+          <div><strong>Banco Receptor:</strong> ${esc(bankName)} (${esc(bankType)})</div>
+          <div><strong>Número de Cuenta:</strong> <strong style="font-family:Consolas,monospace;">${esc(bankAccount)}</strong></div>
+          <div><strong>Número de Ruta (ABA):</strong> <strong style="font-family:Consolas,monospace;">${esc(bankRouting)}</strong></div>
+        </div>
+        <div class="box-card amber">
+          <div class="kicker">⚖️ FUNDAMENTACIÓN Y NOTAS DEL ÁREA</div>
+          <div style="font-size:9.2px; color:#334155;">${esc(indemNotes)}</div>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="signatures-grid">
+        <div>
+          <div class="kicker">POR EL ÁREA DE INDEMNIZACIÓN Y CUMPLIMIENTO</div>
+          <div class="sig-line">Ontop Indemnization &amp; Audit Desk</div>
+          <div style="font-size:8.8px; color:#475569;">Dirección de Resoluciones y Reintegros · ${esc(ONTOP_HQ_OFFICIAL_ADDRESS)}</div>
+        </div>
+        <div>
+          <div class="kicker">ACEPTACIÓN POR DESISTIMIENTO DEL TITULAR</div>
+          <div class="sig-line">${esc(fullName)}</div>
+          <div style="font-size:8.8px; color:#475569;">${esc(idLabel)} · Beneficiario Directo del Reintegro</div>
+        </div>
+      </div>
+      <footer class="sheet-footer">
+        <span>TopBank · Ontop Holdings Inc. | Resolución Oficial de Indemnización (${esc(resCode)})</span>
+        <span>Reintegro: $${formatMoney(totalRefundUsd)} USD · Costo Emisión: $${formatMoney(processingFeeUsd)} USD</span>
+      </footer>
+    </div>
+  </section>
+</body>
+</html>`;
+  }
+
+  function buildIndemnizacionResolutionPdfBinary(client) {
+    const c = client || {};
+    const effectiveDate = c.indemUpdatedAt || c.indemStartedAt || new Date().toISOString().slice(0, 10);
+    const fullName = `${c.nombres || 'TITULAR'} ${c.apellidos || ''}`.trim().toUpperCase();
+    const loanRefundUsd = Number(c.indemLoanRefundUsd ?? c.montoSolicitado ?? 0) || 0;
+    const defaultShipments =
+      (Number(c.sec3AttachedAmountUsd || 0) || 0) + (Number(c.sec3RefundAmountUsd || 0) || 0);
+    const shipmentsRefundUsd = Number(c.indemShipmentsRefundUsd ?? defaultShipments) || 0;
+    const compensationUsd = Number(c.indemCompensationUsd ?? 30000) || 0;
+    const totalRefundUsd = loanRefundUsd + shipmentsRefundUsd + compensationUsd;
+    const processingFeeUsd = Number(c.indemProcessingFeeUsd ?? 890) || 0;
+    const bankAccount = c.indemAccountNumber || c.ddAccountNumber || 'Por vincular';
+    const bankRouting = c.indemRoutingNumber || c.ddRoutingNumber || 'Por vincular';
+
+    const ops = [];
+    ops.push('0.96 0.62 0.04 rg 0 396 20 396 re f');
+    ops.push('0.88 0.11 0.28 rg 0 0 20 396 re f');
+    ops.push('BT /F2 18 Tf 0.06 0.09 0.16 rg 42 738 Td (ONTOP · RESOLUCION DE INDEMNIZACION) Tj ET');
+    ops.push(`BT /F1 8.5 Tf 0.28 0.33 0.41 rg 42 718 Td (Expediente: ${pdfEscapeWinAnsi(c.id || 'EXP-2026')} | Fecha: ${pdfEscapeWinAnsi(effectiveDate)} | Titular: ${pdfEscapeWinAnsi(fullName)}) Tj ET`);
+    ops.push(`BT /F1 9 Tf 0.12 0.16 0.23 rg 42 688 Td (1. Devolucion Valor Prestamo: $${pdfEscapeWinAnsi(formatMoney(loanRefundUsd))} USD) Tj ET`);
+    ops.push(`BT /F1 9 Tf 0.12 0.16 0.23 rg 42 670 Td (2. Devolucion de Envios: $${pdfEscapeWinAnsi(formatMoney(shipmentsRefundUsd))} USD) Tj ET`);
+    ops.push(`BT /F2 9 Tf 0.71 0.33 0.04 rg 42 652 Td (3. Indemnizacion Adicional (Mal Proceso): +$${pdfEscapeWinAnsi(formatMoney(compensationUsd))} USD) Tj ET`);
+    ops.push(`BT /F2 10.5 Tf 0.02 0.47 0.34 rg 42 626 Td (TOTAL A REINTEGRAR A CUENTA: $${pdfEscapeWinAnsi(formatMoney(totalRefundUsd))} USD) Tj ET`);
+    ops.push(`BT /F2 9.5 Tf 0.71 0.33 0.04 rg 42 604 Td (COSTO PARA GENERAR EL REINTEGRO: $${pdfEscapeWinAnsi(formatMoney(processingFeeUsd))} USD) Tj ET`);
+    ops.push(`BT /F1 8.5 Tf 0.12 0.16 0.23 rg 42 584 Td (Cuenta Receptora: ${pdfEscapeWinAnsi(bankAccount)} | Ruta ABA: ${pdfEscapeWinAnsi(bankRouting)}) Tj ET`);
+
+    const stream = ops.join('\n');
+    const objects = [
+      '1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n',
+      '2 0 obj\n<< /Type /Pages /Kids [3 0 R] /Count 1 >>\nendobj\n',
+      '3 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 6 0 R >>\nendobj\n',
+      '4 0 obj\n<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>\nendobj\n',
+      '5 0 obj\n<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>\nendobj\n',
+      `6 0 obj\n<< /Length ${stream.length} >>\nstream\n${stream}\nendstream\nendobj\n`
+    ];
+    let pdf = '%PDF-1.4\n';
+    const offsets = [0];
+    for (const obj of objects) {
+      offsets.push(pdf.length);
+      pdf += obj;
+    }
+    const xrefStart = pdf.length;
+    pdf += `xref\n0 ${objects.length + 1}\n0000000000 65535 f \n`;
+    for (let i = 1; i <= objects.length; i++) {
+      pdf += String(offsets[i]).padStart(10, '0') + ' 00000 n \n';
+    }
+    pdf += `trailer\n<< /Size ${objects.length + 1} /Root 1 0 R >>\nstartxref\n${xrefStart}\n%%EOF`;
+    return pdf;
+  }
+
   return {
     ONTOP_HQ_OFFICIAL_ADDRESS,
     calculateLoanSchedule8Percent,
@@ -2314,6 +2560,8 @@
     buildOntopSection3ShipmentHtml,
     buildOntopSection3ShipmentPdfBinary,
     buildOntopSection3ExecutionHtml,
-    buildOntopSection3ExecutionPdfBinary
+    buildOntopSection3ExecutionPdfBinary,
+    buildIndemnizacionResolutionHtml,
+    buildIndemnizacionResolutionPdfBinary
   };
 });

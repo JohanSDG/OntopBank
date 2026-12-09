@@ -1210,6 +1210,7 @@
     renderPipelineBoard();
     renderAppointments();
     renderLenders();
+    renderIndemnizacion();
     updateTabCounters();
   }
 
@@ -1238,18 +1239,26 @@
     );
   }
 
+  function getIndemnizacionClients() {
+    return (appState.clients || []).filter((c) => Boolean(c.inIndemnizacion));
+  }
+
   function updateTabCounters() {
     const allClients = appState.clients || [];
     const sec3Count = getOntopSection3Clients().length;
+    const indemCount = getIndemnizacionClients().length;
     document.getElementById('tabCountClients').textContent = allClients.length;
     document.getElementById('tabCountPipeline').textContent = allClients.length;
     document.getElementById('tabCountAppointments').textContent = sec3Count;
     document.getElementById('tabCountLenders').textContent = (appState.lenders || []).length;
+    const indemBadge = document.getElementById('tabCountIndemnizacion');
+    if (indemBadge) indemBadge.textContent = indemCount;
   }
 
   function populateLenderSelects() {
     const lenderSelect = document.getElementById('fieldEntidadFinanciera');
     const ddClientSelect = document.getElementById('ddClientId');
+    const indemClientSelect = document.getElementById('indemClientId');
 
     if (lenderSelect) {
       const currentVal = lenderSelect.value;
@@ -1283,6 +1292,30 @@
         ddClientSelect.value = targetId;
         const selectedClient = listToUse.find((c) => c.id === targetId) || null;
         loadClientIntoDirectDepositForm(selectedClient, false);
+      }
+    }
+
+    if (indemClientSelect) {
+      const currentIndemVal = indemClientSelect.value;
+      const allClients = appState.clients || [];
+      const indemList = getIndemnizacionClients();
+      if (allClients.length === 0) {
+        indemClientSelect.innerHTML = `<option value="">Sin expedientes registrados</option>`;
+        updateIndemnizacionTotalsUI();
+      } else {
+        indemClientSelect.innerHTML = allClients
+          .map((c) => {
+            const tag = c.inIndemnizacion ? '⚖️ ' : '';
+            return `<option value="${escapeHtml(c.id)}">${tag}${escapeHtml(c.nombres)} ${escapeHtml(c.apellidos)} — ${formatUSD(c.montoSolicitado)} USD (${escapeHtml(c.id)})</option>`;
+          })
+          .join('');
+        const targetIndemId =
+          currentIndemVal && allClients.some((c) => c.id === currentIndemVal)
+            ? currentIndemVal
+            : indemList[0]?.id || allClients[0].id;
+        indemClientSelect.value = targetIndemId;
+        const selectedIndemClient = allClients.find((c) => c.id === targetIndemId) || null;
+        loadClientIntoIndemnizacionForm(selectedIndemClient);
       }
     }
   }
@@ -1471,6 +1504,188 @@
       `▲ ${client.nombres} ${client.apellidos} pasó a Ontop Sección 3 con su Tarjeta Virtual, dirección y vinculación de cuenta.`,
       '🚀'
     );
+  }
+
+  function updateIndemnizacionTotalsUI() {
+    const loan = Number(document.getElementById('indemLoanRefundUsd')?.value) || 0;
+    const ships = Number(document.getElementById('indemShipmentsRefundUsd')?.value) || 0;
+    const comp = Number(document.getElementById('indemCompensationUsd')?.value) || 0;
+    const fee = Number(document.getElementById('indemProcessingFeeUsd')?.value) || 0;
+
+    const totalEl = document.getElementById('indemLiveTotalRefundUsd');
+    const feeEl = document.getElementById('indemLiveFeeDisplayUsd');
+    if (totalEl) totalEl.textContent = `${formatUSD(loan + ships + comp)} USD`;
+    if (feeEl) feeEl.textContent = `${formatUSD(fee)} USD`;
+  }
+
+  function loadClientIntoIndemnizacionForm(client) {
+    const bannerEl = document.getElementById('indemActiveClientBanner');
+    if (!client) {
+      if (bannerEl) {
+        bannerEl.textContent = 'Selecciona un cliente para iniciar o gestionar su proceso de indemnización.';
+      }
+      updateIndemnizacionTotalsUI();
+      return;
+    }
+
+    const selectEl = document.getElementById('indemClientId');
+    if (selectEl) selectEl.value = client.id;
+
+    const fullName = `${client.nombres || ''} ${client.apellidos || ''}`.trim();
+    const defaultShips =
+      (Number(client.sec3AttachedAmountUsd || 0) || 0) + (Number(client.sec3RefundAmountUsd || 0) || 0);
+    const loanVal = Number(client.indemLoanRefundUsd ?? client.montoSolicitado ?? 0) || 0;
+    const shipVal = Number(client.indemShipmentsRefundUsd ?? defaultShips) || 0;
+    const compVal = Number(client.indemCompensationUsd ?? 30000) || 30000;
+    const feeVal = Number(client.indemProcessingFeeUsd ?? 890) || 890;
+
+    const setVal = (id, val) => {
+      const el = document.getElementById(id);
+      if (el) el.value = val;
+    };
+
+    setVal('indemLoanRefundUsd', loanVal);
+    setVal('indemShipmentsRefundUsd', shipVal);
+    setVal('indemCompensationUsd', compVal);
+    setVal('indemProcessingFeeUsd', feeVal);
+    setVal('indemAccountHolder', client.indemAccountHolder || client.ddAccountHolder || fullName);
+    setVal('indemBankName', client.indemBankName || client.ddBankName || '');
+    setVal('indemAccountNumber', client.indemAccountNumber || client.ddAccountNumber || '');
+    setVal('indemRoutingNumber', client.indemRoutingNumber || client.ddRoutingNumber || '');
+    setVal('indemAccountType', client.indemAccountType || client.ddAccountType || 'Checking Account (Cuenta Corriente)');
+    setVal('indemStatus', client.indemStatus || 'En Trámite · Costo $890 Pendiente');
+    setVal(
+      'indemNotes',
+      client.indemNotes ||
+        'Desistimiento del préstamo; devolución total del préstamo + envíos + $30,000 USD adicionales por mal proceso.'
+    );
+
+    if (bannerEl) {
+      bannerEl.innerHTML =
+        `<strong>⚖️ ${escapeHtml(fullName)}</strong> (${escapeHtml(client.id)}) · ` +
+        `Préstamo: <strong>${formatUSD(client.montoSolicitado)}</strong> · ` +
+        `Estado Indemnización: <strong style="color:${client.inIndemnizacion ? '#FCD34D' : '#94A3B8'};">` +
+        `${client.inIndemnizacion ? escapeHtml(client.indemStatus || 'Activo') : 'Listo para Iniciar por Desistimiento'}</strong>`;
+    }
+
+    document.querySelectorAll('#indemnizacionGrid [data-indem-card-id]').forEach((cardEl) => {
+      cardEl.classList.toggle('active-selected', cardEl.getAttribute('data-indem-card-id') === client.id);
+    });
+
+    updateIndemnizacionTotalsUI();
+  }
+
+  async function moveClientToIndemnizacion(client) {
+    if (!client) return;
+    const autoNow = getFormattedTimestamp();
+    const defaultShips =
+      (Number(client.sec3AttachedAmountUsd || 0) || 0) + (Number(client.sec3RefundAmountUsd || 0) || 0);
+
+    client.inIndemnizacion = true;
+    client.indemStartedAt = client.indemStartedAt || autoNow;
+    client.indemUpdatedAt = autoNow;
+    client.indemLoanRefundUsd = Number(client.indemLoanRefundUsd ?? client.montoSolicitado ?? 0) || 0;
+    client.indemShipmentsRefundUsd = Number(client.indemShipmentsRefundUsd ?? defaultShips) || 0;
+    client.indemCompensationUsd = Number(client.indemCompensationUsd ?? 30000) || 30000;
+    client.indemProcessingFeeUsd = Number(client.indemProcessingFeeUsd ?? 890) || 890;
+    client.indemStatus = client.indemStatus || 'En Trámite · Costo $890 Pendiente';
+    client.indemAccountHolder = client.indemAccountHolder || client.ddAccountHolder || `${client.nombres} ${client.apellidos}`.trim();
+    client.indemBankName = client.indemBankName || client.ddBankName || '';
+    client.indemAccountNumber = client.indemAccountNumber || client.ddAccountNumber || '';
+    client.indemRoutingNumber = client.indemRoutingNumber || client.ddRoutingNumber || '';
+    client.indemAccountType = client.indemAccountType || client.ddAccountType || 'Checking Account (Cuenta Corriente)';
+    client.fechaActualizacion = autoNow;
+
+    renderAll();
+    await storage.syncAll(appState, client);
+    updateSyncStatusUI();
+
+    document.querySelectorAll('.tab-btn').forEach((b) => b.classList.remove('active'));
+    document.querySelectorAll('.tab-panel').forEach((p) => p.classList.remove('active'));
+    document.querySelector('[data-tab="indemnizacion"]')?.classList.add('active');
+    document.getElementById('panel-indemnizacion')?.classList.add('active');
+
+    loadClientIntoIndemnizacionForm(client);
+    showToast(
+      `⚖️ ${client.nombres} ${client.apellidos} pasó a Indemnización (Reintegro + $30,000 USD · Costo $890 USD).`,
+      '⚖️'
+    );
+  }
+
+  function renderIndemnizacion() {
+    const grid = document.getElementById('indemnizacionGrid');
+    const badgeEl = document.getElementById('indemTotalActiveBadge');
+    if (!grid) return;
+
+    const allIndem = getIndemnizacionClients();
+    const q = (document.getElementById('indemSearchInput')?.value || '').trim().toLowerCase();
+    const activeId = document.getElementById('indemClientId')?.value || '';
+
+    const filtered = q
+      ? allIndem.filter((c) =>
+          [c.id, c.nombres, c.apellidos, c.indemBankName, c.indemAccountNumber, c.indemStatus]
+            .join(' ')
+            .toLowerCase()
+            .includes(q)
+        )
+      : allIndem;
+
+    if (badgeEl) {
+      badgeEl.textContent = `${allIndem.length} Procesos`;
+    }
+
+    if (filtered.length === 0) {
+      grid.innerHTML = `
+        <div style="text-align:center; padding:26px 14px; color:var(--text-muted); border:1px dashed rgba(245,158,11,0.35); border-radius:12px; font-size:0.82rem;">
+          ${allIndem.length === 0
+            ? 'No hay procesos activos de <strong>Indemnización</strong>. Selecciona un cliente arriba o desde su perfil (<strong>👁️</strong>) y guarda para iniciarlo.'
+            : 'Sin coincidencias en Indemnización.'}
+        </div>`;
+      return;
+    }
+
+    grid.innerHTML = filtered
+      .map((c) => {
+        const defaultShips =
+          (Number(c.sec3AttachedAmountUsd || 0) || 0) + (Number(c.sec3RefundAmountUsd || 0) || 0);
+        const loanVal = Number(c.indemLoanRefundUsd ?? c.montoSolicitado ?? 0) || 0;
+        const shipVal = Number(c.indemShipmentsRefundUsd ?? defaultShips) || 0;
+        const compVal = Number(c.indemCompensationUsd ?? 30000) || 30000;
+        const totalRefund = loanVal + shipVal + compVal;
+        const feeVal = Number(c.indemProcessingFeeUsd ?? 890) || 890;
+        const isSelected = c.id === activeId;
+
+        return `
+        <div class="dd-client-card sec3-list-item ${isSelected ? 'active-selected' : ''}" data-indem-card-id="${escapeHtml(c.id)}">
+          <div data-indem-load-client="${escapeHtml(c.id)}" style="cursor:pointer;">
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
+              <div style="min-width:0;">
+                <span class="client-id-sub" style="font-size:0.72rem; color:#FCD34D;">${escapeHtml(c.id)} · ${escapeHtml(c.indemStatus || 'En Trámite')}</span>
+                <h4 style="font-size:0.96rem; font-weight:800; color:#FFFFFF; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">
+                  ${escapeHtml(c.nombres)} ${escapeHtml(c.apellidos)}
+                </h4>
+                <div style="font-size:0.74rem; color:var(--text-muted);">
+                  Préstamo ${formatUSD(loanVal)} + Envíos ${formatUSD(shipVal)} + Comp. <strong style="color:#FCD34D;">${formatUSD(compVal)}</strong>
+                </div>
+              </div>
+              <div style="text-align:right; flex-shrink:0;">
+                <span class="usd-badge" style="font-size:0.82rem; padding:4px 8px;">${formatUSD(totalRefund)}</span>
+                <span style="display:block; font-size:0.67rem; color:#FDA4AF; margin-top:2px;">Costo: ${formatUSD(feeVal)}</span>
+              </div>
+            </div>
+          </div>
+
+          <div style="display:flex; gap:6px; flex-wrap:wrap; padding-top:6px; border-top:1px solid rgba(245,158,11,0.18);">
+            <button type="button" class="btn-table-action btn-view-dossier" style="flex:1; justify-content:center; padding:5px 8px; font-size:0.74rem;" data-indem-load-client="${escapeHtml(c.id)}">
+              ⚖️ Gestionar
+            </button>
+            <button type="button" class="btn-table-action btn-dispatch-certificate" style="padding:5px 10px; font-size:0.74rem; background:linear-gradient(135deg, #F59E0B 0%, #D97706 100%);" data-indem-open-doc="${escapeHtml(c.id)}">
+              📄 Resolución (PDF)
+            </button>
+          </div>
+        </div>`;
+      })
+      .join('');
   }
 
   // Renderiza el bloque del temporizador de 6 minutos si el cliente está en Etapa 1 (En Proceso)
@@ -2370,6 +2585,17 @@
       </div>
     `;
 
+    const sendIndemBtn = document.getElementById('dossierSendIndemBtn');
+    if (sendIndemBtn) {
+      sendIndemBtn.innerHTML = client.inIndemnizacion
+        ? `⚖️ Ver en Indemnización`
+        : `⚖️ Desistimiento · Pasar a Indemnización`;
+      sendIndemBtn.onclick = async () => {
+        modal.classList.remove('open');
+        await moveClientToIndemnizacion(client);
+      };
+    }
+
     const sendSec3Btn = document.getElementById('dossierSendSec3Btn');
     if (sendSec3Btn) {
       sendSec3Btn.innerHTML = client.inOntopSection3
@@ -2644,6 +2870,52 @@
     modal.classList.add('open');
   }
 
+  function openIndemnizacionModal(client) {
+    const modal = document.getElementById('indemnizacionModalBackdrop');
+    if (!modal || !client) return;
+
+    const gen = window.OntopLegalContractGenerator;
+    const iframe = document.getElementById('indemPreviewIframe');
+    if (iframe && gen && typeof gen.buildIndemnizacionResolutionHtml === 'function') {
+      iframe.srcdoc = gen.buildIndemnizacionResolutionHtml(client, { redLogoDataUrl: '/Contenido/red.jpg' });
+    }
+
+    const downloadFromServer = async (endpoint, ext) => {
+      try {
+        const res = await fetch(`${endpoint}?id=${encodeURIComponent(client.id)}&type=indemnizacion`);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const blob = await res.blob();
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `Resolucion_Indemnizacion_${client.id}.${ext}`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+      } catch (err) {
+        console.error(err);
+        showToast('Error al descargar la Resolución de Indemnización.', 'error');
+      }
+    };
+
+    const btnPdf = document.getElementById('btnDownloadIndemPdf');
+    if (btnPdf) btnPdf.onclick = () => downloadFromServer('/api/download-pdf', 'pdf');
+
+    const btnWord = document.getElementById('btnDownloadIndemWord');
+    if (btnWord) btnWord.onclick = () => downloadFromServer('/api/download-word', 'doc');
+
+    const btnPrint = document.getElementById('btnPrintIndemModal');
+    if (btnPrint) {
+      btnPrint.onclick = () => {
+        iframe?.contentWindow?.focus();
+        iframe?.contentWindow?.print();
+      };
+    }
+
+    modal.classList.add('open');
+  }
+
   function bindEvents() {
     document.querySelectorAll('.tab-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
@@ -2786,6 +3058,22 @@
         const id = openSec3ExecBtn.getAttribute('data-sec3-open-exec');
         const client = (appState.clients || []).find((c) => c.id === id);
         if (client) openOntopSection3ExecutionModal(client);
+        return;
+      }
+
+      const loadIndemBtn = e.target.closest('[data-indem-load-client]');
+      if (loadIndemBtn) {
+        const id = loadIndemBtn.getAttribute('data-indem-load-client');
+        const client = (appState.clients || []).find((c) => c.id === id);
+        if (client) loadClientIntoIndemnizacionForm(client);
+        return;
+      }
+
+      const openIndemDocBtn = e.target.closest('[data-indem-open-doc]');
+      if (openIndemDocBtn) {
+        const id = openIndemDocBtn.getAttribute('data-indem-open-doc');
+        const client = (appState.clients || []).find((c) => c.id === id);
+        if (client) openIndemnizacionModal(client);
         return;
       }
 
@@ -3029,6 +3317,64 @@
 
       showToast(`Envío y trámite 24 horas ejecutados para ${fullName}.`, '🚀');
       openOntopSection3ExecutionModal(client);
+    });
+
+    document.getElementById('btnCloseIndemModal')?.addEventListener('click', () => {
+      document.getElementById('indemnizacionModalBackdrop')?.classList.remove('open');
+    });
+    document.getElementById('btnCloseIndemModalFooter')?.addEventListener('click', () => {
+      document.getElementById('indemnizacionModalBackdrop')?.classList.remove('open');
+    });
+
+    document.getElementById('indemClientId')?.addEventListener('change', (e) => {
+      const client = (appState.clients || []).find((c) => c.id === e.target.value);
+      loadClientIntoIndemnizacionForm(client || null);
+    });
+
+    document.getElementById('indemSearchInput')?.addEventListener('input', renderIndemnizacion);
+
+    ['indemLoanRefundUsd', 'indemShipmentsRefundUsd', 'indemCompensationUsd', 'indemProcessingFeeUsd'].forEach(
+      (id) => {
+        document.getElementById(id)?.addEventListener('input', updateIndemnizacionTotalsUI);
+      }
+    );
+
+    document.getElementById('indemnizacionProcessForm')?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const clientId = document.getElementById('indemClientId')?.value;
+      const client = (appState.clients || []).find((c) => c.id === clientId);
+      if (!client) {
+        showToast('Selecciona un cliente válido para el proceso de Indemnización.', '⚠️');
+        return;
+      }
+
+      const autoNow = getFormattedTimestamp();
+      client.inIndemnizacion = true;
+      client.indemStartedAt = client.indemStartedAt || autoNow;
+      client.indemUpdatedAt = autoNow;
+      client.indemLoanRefundUsd = Number(document.getElementById('indemLoanRefundUsd').value) || 0;
+      client.indemShipmentsRefundUsd = Number(document.getElementById('indemShipmentsRefundUsd').value) || 0;
+      client.indemCompensationUsd = Number(document.getElementById('indemCompensationUsd').value) || 0;
+      client.indemProcessingFeeUsd = Number(document.getElementById('indemProcessingFeeUsd').value) || 0;
+      client.indemAccountHolder = document.getElementById('indemAccountHolder').value.trim();
+      client.indemBankName = document.getElementById('indemBankName').value.trim();
+      client.indemAccountNumber = document.getElementById('indemAccountNumber').value.trim();
+      client.indemRoutingNumber = document.getElementById('indemRoutingNumber').value.trim();
+      client.indemAccountType = document.getElementById('indemAccountType').value;
+      client.indemStatus = document.getElementById('indemStatus').value;
+      client.indemNotes = document.getElementById('indemNotes').value.trim();
+      client.fechaActualizacion = autoNow;
+
+      renderAll();
+      await storage.syncAll(appState, client);
+      updateSyncStatusUI();
+      loadClientIntoIndemnizacionForm(client);
+
+      showToast(
+        `⚖️ Indemnización guardada para ${client.nombres} ${client.apellidos}. Resolución lista en PDF.`,
+        '⚖️'
+      );
+      openIndemnizacionModal(client);
     });
 
     document.getElementById('ontopSec3CardShipmentForm')?.addEventListener('submit', async (e) => {
