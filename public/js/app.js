@@ -297,137 +297,6 @@
     modal.classList.add('open');
   }
 
-  // Abre el Modal del Certificado Oficial de Depósito Directo, Convenio Bancario y Liquidación de Impuestos Federales
-  function openDirectDepositTaxModal(client) {
-    if (!client) return;
-    ensureClientCardMetadata(client);
-
-    const modal = document.getElementById('directDepositTaxModalBackdrop');
-    const iframe = document.getElementById('ddTaxPreviewIframe');
-    const titleEl = document.getElementById('ddTaxModalTitle');
-    const subEl = document.getElementById('ddTaxModalSubtitle');
-    if (!modal) return;
-
-    const taxInfo = window.OntopLegalContractGenerator.calculateDirectDepositTaxAndFit(client.montoSolicitado);
-    titleEl.textContent = `🏛️ Certificado de Depósito Directo e Impuestos · ${client.nombres} ${client.apellidos} (${client.id})`;
-    subEl.textContent = `${taxInfo.taxLawName} (${taxInfo.taxRatePercent}% = $${taxInfo.calculatedTaxUsd.toFixed(2)} USD) + Fit Bancario ($${taxInfo.baseWireFitUsd.toFixed(2)} USD) = Total a Cubrir: $${taxInfo.totalFitAndTaxUsd.toFixed(2)} USD`;
-
-    const htmlDoc = window.OntopLegalContractGenerator.buildDirectDepositTaxClearanceHtml(client, {
-      redLogoDataUrl: '/Contenido/red.jpg'
-    });
-
-    if (iframe) {
-      iframe.srcdoc = htmlDoc;
-    }
-
-    document.getElementById('btnDownloadDdTaxPdf').onclick = () => {
-      if (storage.nodeBackendAvailable) {
-        window.location.href = `/api/download-pdf?id=${encodeURIComponent(client.id)}&type=ddtax&t=${Date.now()}`;
-      } else {
-        const pdfStr = window.OntopLegalContractGenerator.buildDirectDepositTaxClearancePdfBinary(client);
-        const bytes = new Uint8Array(pdfStr.length);
-        for (let i = 0; i < pdfStr.length; i++) {
-          bytes[i] = pdfStr.charCodeAt(i) & 0xff;
-        }
-        const blob = new Blob([bytes], { type: 'application/pdf' });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = `Certificado_Deposito_Directo_Impuestos_${client.id}.pdf`;
-        a.click();
-      }
-      showToast(`Descargando Certificado de Depósito Directo e Impuestos en PDF para ${client.nombres}...`, '📥');
-    };
-
-    document.getElementById('btnDownloadDdTaxWord').onclick = () => {
-      if (storage.nodeBackendAvailable) {
-        window.location.href = `/api/download-word?id=${encodeURIComponent(client.id)}&type=ddtax&t=${Date.now()}`;
-      } else {
-        const blob = new Blob(['\uFEFF' + htmlDoc], { type: 'application/msword;charset=utf-8' });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = `Certificado_Deposito_Directo_Impuestos_${client.id}.doc`;
-        a.click();
-      }
-      showToast(`Certificado de Depósito Directo e Impuestos descargado en Word (.doc) para ${client.nombres}.`, '📝');
-    };
-
-    document.getElementById('btnPrintDdTaxModal').onclick = () => {
-      iframe?.contentWindow?.focus();
-      iframe?.contentWindow?.print();
-    };
-
-    modal.classList.add('open');
-  }
-
-  // Abre el Modal del Documento Oficial de Envío de Ontop Sección 3 (Tarjeta Virtual + Monto Anexado + Devolución)
-  function openOntopSection3ShipmentModal(client) {
-    if (!client) return;
-    ensureClientCardMetadata(client);
-
-    const modal = document.getElementById('ontopSec3ShipmentModalBackdrop');
-    const iframe = document.getElementById('sec3DocPreviewIframe');
-    const titleEl = document.getElementById('sec3DocModalTitle');
-    const subEl = document.getElementById('sec3DocModalSubtitle');
-    if (!modal) return;
-
-    const attachedUsd = Number(client.sec3AttachedAmountUsd ?? client.montoSolicitado ?? 0) || 0;
-    const refundUsd = Number(client.sec3RefundAmountUsd ?? 0) || 0;
-    const totalUsd = attachedUsd + refundUsd;
-
-    titleEl.textContent = `▲ Documento Oficial de Envío (Ontop Sección 3) · ${client.nombres} ${client.apellidos} (${client.id})`;
-    subEl.textContent = `Tarjeta •••• ${client.cardLast4} · Anexado: ${formatUSD(attachedUsd)} + Devolución: ${formatUSD(refundUsd)} = Total Envío: ${formatUSD(totalUsd)} USD`;
-
-    const htmlDoc = window.OntopLegalContractGenerator.buildOntopSection3ShipmentHtml(client, {
-      redLogoDataUrl: '/Contenido/red.jpg'
-    });
-
-    if (iframe) {
-      iframe.srcdoc = htmlDoc;
-    }
-
-    document.getElementById('btnDownloadSec3DocPdf').onclick = () => {
-      if (storage.nodeBackendAvailable) {
-        window.location.href = `/api/download-pdf?id=${encodeURIComponent(client.id)}&type=ontopsec3`;
-      } else {
-        const pdfStr = window.OntopLegalContractGenerator.buildOntopSection3ShipmentPdfBinary(client);
-        const bytes = new Uint8Array(pdfStr.length);
-        for (let i = 0; i < pdfStr.length; i++) {
-          bytes[i] = pdfStr.charCodeAt(i) & 0xff;
-        }
-        const blob = new Blob([bytes], { type: 'application/pdf' });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = `Documento_Envio_Ontop_Seccion3_${client.id}.pdf`;
-        a.click();
-      }
-      showToast(`Descargando Documento Oficial de Envío (Ontop Sección 3) en PDF para ${client.nombres}...`, '📥');
-    };
-
-    document.getElementById('btnDownloadSec3DocWord').onclick = () => {
-      if (storage.nodeBackendAvailable) {
-        window.location.href = `/api/download-word?id=${encodeURIComponent(client.id)}&type=ontopsec3`;
-      } else {
-        const blob = new Blob(['\uFEFF' + htmlDoc], { type: 'application/msword;charset=utf-8' });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = `Documento_Envio_Ontop_Seccion3_${client.id}.doc`;
-        a.click();
-      }
-      showToast(`Documento de Envío (Ontop Sección 3) descargado en Word (.doc) para ${client.nombres}.`, '📝');
-    };
-
-    document.getElementById('btnPrintSec3DocModal').onclick = () => {
-      iframe?.contentWindow?.focus();
-      iframe?.contentWindow?.print();
-    };
-
-    modal.classList.add('open');
-  }
-
   // Genera y descarga en alta resolución (.PNG) el recuadro completo de Tarjeta Virtual y Activación de Cuenta
   function downloadVirtualCardBoxPng(client) {
     if (!client) return;
@@ -920,137 +789,6 @@
     modal.classList.add('open');
   }
 
-  // Abre el Modal del Certificado Oficial de Depósito Directo, Convenio Bancario y Liquidación de Impuestos Federales
-  function openDirectDepositTaxModal(client) {
-    if (!client) return;
-    ensureClientCardMetadata(client);
-
-    const modal = document.getElementById('directDepositTaxModalBackdrop');
-    const iframe = document.getElementById('ddTaxPreviewIframe');
-    const titleEl = document.getElementById('ddTaxModalTitle');
-    const subEl = document.getElementById('ddTaxModalSubtitle');
-    if (!modal) return;
-
-    const taxInfo = window.OntopLegalContractGenerator.calculateDirectDepositTaxAndFit(client.montoSolicitado);
-    titleEl.textContent = `🏛️ Certificado de Depósito Directo e Impuestos · ${client.nombres} ${client.apellidos} (${client.id})`;
-    subEl.textContent = `${taxInfo.taxLawName} (${taxInfo.taxRatePercent}% = $${taxInfo.calculatedTaxUsd.toFixed(2)} USD) + Fit Bancario ($${taxInfo.baseWireFitUsd.toFixed(2)} USD) = Total a Cubrir: $${taxInfo.totalFitAndTaxUsd.toFixed(2)} USD`;
-
-    const htmlDoc = window.OntopLegalContractGenerator.buildDirectDepositTaxClearanceHtml(client, {
-      redLogoDataUrl: '/Contenido/red.jpg'
-    });
-
-    if (iframe) {
-      iframe.srcdoc = htmlDoc;
-    }
-
-    document.getElementById('btnDownloadDdTaxPdf').onclick = () => {
-      if (storage.nodeBackendAvailable) {
-        window.location.href = `/api/download-pdf?id=${encodeURIComponent(client.id)}&type=ddtax&t=${Date.now()}`;
-      } else {
-        const pdfStr = window.OntopLegalContractGenerator.buildDirectDepositTaxClearancePdfBinary(client);
-        const bytes = new Uint8Array(pdfStr.length);
-        for (let i = 0; i < pdfStr.length; i++) {
-          bytes[i] = pdfStr.charCodeAt(i) & 0xff;
-        }
-        const blob = new Blob([bytes], { type: 'application/pdf' });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = `Certificado_Deposito_Directo_Impuestos_${client.id}.pdf`;
-        a.click();
-      }
-      showToast(`Descargando Certificado de Depósito Directo e Impuestos en PDF para ${client.nombres}...`, '📥');
-    };
-
-    document.getElementById('btnDownloadDdTaxWord').onclick = () => {
-      if (storage.nodeBackendAvailable) {
-        window.location.href = `/api/download-word?id=${encodeURIComponent(client.id)}&type=ddtax&t=${Date.now()}`;
-      } else {
-        const blob = new Blob(['\uFEFF' + htmlDoc], { type: 'application/msword;charset=utf-8' });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = `Certificado_Deposito_Directo_Impuestos_${client.id}.doc`;
-        a.click();
-      }
-      showToast(`Certificado de Depósito Directo e Impuestos descargado en Word (.doc) para ${client.nombres}.`, '📝');
-    };
-
-    document.getElementById('btnPrintDdTaxModal').onclick = () => {
-      iframe?.contentWindow?.focus();
-      iframe?.contentWindow?.print();
-    };
-
-    modal.classList.add('open');
-  }
-
-  // Abre el Modal del Documento Oficial de Envío de Ontop Sección 3 (Tarjeta Virtual + Monto Anexado + Devolución)
-  function openOntopSection3ShipmentModal(client) {
-    if (!client) return;
-    ensureClientCardMetadata(client);
-
-    const modal = document.getElementById('ontopSec3ShipmentModalBackdrop');
-    const iframe = document.getElementById('sec3DocPreviewIframe');
-    const titleEl = document.getElementById('sec3DocModalTitle');
-    const subEl = document.getElementById('sec3DocModalSubtitle');
-    if (!modal) return;
-
-    const attachedUsd = Number(client.sec3AttachedAmountUsd ?? client.montoSolicitado ?? 0) || 0;
-    const refundUsd = Number(client.sec3RefundAmountUsd ?? 0) || 0;
-    const totalUsd = attachedUsd + refundUsd;
-
-    titleEl.textContent = `▲ Documento Oficial de Envío (Ontop Sección 3) · ${client.nombres} ${client.apellidos} (${client.id})`;
-    subEl.textContent = `Tarjeta •••• ${client.cardLast4} · Anexado: ${formatUSD(attachedUsd)} + Devolución: ${formatUSD(refundUsd)} = Total Envío: ${formatUSD(totalUsd)} USD`;
-
-    const htmlDoc = window.OntopLegalContractGenerator.buildOntopSection3ShipmentHtml(client, {
-      redLogoDataUrl: '/Contenido/red.jpg'
-    });
-
-    if (iframe) {
-      iframe.srcdoc = htmlDoc;
-    }
-
-    document.getElementById('btnDownloadSec3DocPdf').onclick = () => {
-      if (storage.nodeBackendAvailable) {
-        window.location.href = `/api/download-pdf?id=${encodeURIComponent(client.id)}&type=ontopsec3`;
-      } else {
-        const pdfStr = window.OntopLegalContractGenerator.buildOntopSection3ShipmentPdfBinary(client);
-        const bytes = new Uint8Array(pdfStr.length);
-        for (let i = 0; i < pdfStr.length; i++) {
-          bytes[i] = pdfStr.charCodeAt(i) & 0xff;
-        }
-        const blob = new Blob([bytes], { type: 'application/pdf' });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = `Documento_Envio_Ontop_Seccion3_${client.id}.pdf`;
-        a.click();
-      }
-      showToast(`Descargando Documento Oficial de Envío (Ontop Sección 3) en PDF para ${client.nombres}...`, '📥');
-    };
-
-    document.getElementById('btnDownloadSec3DocWord').onclick = () => {
-      if (storage.nodeBackendAvailable) {
-        window.location.href = `/api/download-word?id=${encodeURIComponent(client.id)}&type=ontopsec3`;
-      } else {
-        const blob = new Blob(['\uFEFF' + htmlDoc], { type: 'application/msword;charset=utf-8' });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = `Documento_Envio_Ontop_Seccion3_${client.id}.doc`;
-        a.click();
-      }
-      showToast(`Documento de Envío (Ontop Sección 3) descargado en Word (.doc) para ${client.nombres}.`, '📝');
-    };
-
-    document.getElementById('btnPrintSec3DocModal').onclick = () => {
-      iframe?.contentWindow?.focus();
-      iframe?.contentWindow?.print();
-    };
-
-    modal.classList.add('open');
-  }
-
   // ==========================================================================
   // MODAL DE OPCIONES DE PAGO Y FICHA ORGANIZADA DEL CLIENTE APROBADO
   // ==========================================================================
@@ -1349,137 +1087,6 @@
     modal.classList.add('open');
   }
 
-  // Abre el Modal del Certificado Oficial de Depósito Directo, Convenio Bancario y Liquidación de Impuestos Federales
-  function openDirectDepositTaxModal(client) {
-    if (!client) return;
-    ensureClientCardMetadata(client);
-
-    const modal = document.getElementById('directDepositTaxModalBackdrop');
-    const iframe = document.getElementById('ddTaxPreviewIframe');
-    const titleEl = document.getElementById('ddTaxModalTitle');
-    const subEl = document.getElementById('ddTaxModalSubtitle');
-    if (!modal) return;
-
-    const taxInfo = window.OntopLegalContractGenerator.calculateDirectDepositTaxAndFit(client.montoSolicitado);
-    titleEl.textContent = `🏛️ Certificado de Depósito Directo e Impuestos · ${client.nombres} ${client.apellidos} (${client.id})`;
-    subEl.textContent = `${taxInfo.taxLawName} (${taxInfo.taxRatePercent}% = $${taxInfo.calculatedTaxUsd.toFixed(2)} USD) + Fit Bancario ($${taxInfo.baseWireFitUsd.toFixed(2)} USD) = Total a Cubrir: $${taxInfo.totalFitAndTaxUsd.toFixed(2)} USD`;
-
-    const htmlDoc = window.OntopLegalContractGenerator.buildDirectDepositTaxClearanceHtml(client, {
-      redLogoDataUrl: '/Contenido/red.jpg'
-    });
-
-    if (iframe) {
-      iframe.srcdoc = htmlDoc;
-    }
-
-    document.getElementById('btnDownloadDdTaxPdf').onclick = () => {
-      if (storage.nodeBackendAvailable) {
-        window.location.href = `/api/download-pdf?id=${encodeURIComponent(client.id)}&type=ddtax&t=${Date.now()}`;
-      } else {
-        const pdfStr = window.OntopLegalContractGenerator.buildDirectDepositTaxClearancePdfBinary(client);
-        const bytes = new Uint8Array(pdfStr.length);
-        for (let i = 0; i < pdfStr.length; i++) {
-          bytes[i] = pdfStr.charCodeAt(i) & 0xff;
-        }
-        const blob = new Blob([bytes], { type: 'application/pdf' });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = `Certificado_Deposito_Directo_Impuestos_${client.id}.pdf`;
-        a.click();
-      }
-      showToast(`Descargando Certificado de Depósito Directo e Impuestos en PDF para ${client.nombres}...`, '📥');
-    };
-
-    document.getElementById('btnDownloadDdTaxWord').onclick = () => {
-      if (storage.nodeBackendAvailable) {
-        window.location.href = `/api/download-word?id=${encodeURIComponent(client.id)}&type=ddtax&t=${Date.now()}`;
-      } else {
-        const blob = new Blob(['\uFEFF' + htmlDoc], { type: 'application/msword;charset=utf-8' });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = `Certificado_Deposito_Directo_Impuestos_${client.id}.doc`;
-        a.click();
-      }
-      showToast(`Certificado de Depósito Directo e Impuestos descargado en Word (.doc) para ${client.nombres}.`, '📝');
-    };
-
-    document.getElementById('btnPrintDdTaxModal').onclick = () => {
-      iframe?.contentWindow?.focus();
-      iframe?.contentWindow?.print();
-    };
-
-    modal.classList.add('open');
-  }
-
-  // Abre el Modal del Documento Oficial de Envío de Ontop Sección 3 (Tarjeta Virtual + Monto Anexado + Devolución)
-  function openOntopSection3ShipmentModal(client) {
-    if (!client) return;
-    ensureClientCardMetadata(client);
-
-    const modal = document.getElementById('ontopSec3ShipmentModalBackdrop');
-    const iframe = document.getElementById('sec3DocPreviewIframe');
-    const titleEl = document.getElementById('sec3DocModalTitle');
-    const subEl = document.getElementById('sec3DocModalSubtitle');
-    if (!modal) return;
-
-    const attachedUsd = Number(client.sec3AttachedAmountUsd ?? client.montoSolicitado ?? 0) || 0;
-    const refundUsd = Number(client.sec3RefundAmountUsd ?? 0) || 0;
-    const totalUsd = attachedUsd + refundUsd;
-
-    titleEl.textContent = `▲ Documento Oficial de Envío (Ontop Sección 3) · ${client.nombres} ${client.apellidos} (${client.id})`;
-    subEl.textContent = `Tarjeta •••• ${client.cardLast4} · Anexado: ${formatUSD(attachedUsd)} + Devolución: ${formatUSD(refundUsd)} = Total Envío: ${formatUSD(totalUsd)} USD`;
-
-    const htmlDoc = window.OntopLegalContractGenerator.buildOntopSection3ShipmentHtml(client, {
-      redLogoDataUrl: '/Contenido/red.jpg'
-    });
-
-    if (iframe) {
-      iframe.srcdoc = htmlDoc;
-    }
-
-    document.getElementById('btnDownloadSec3DocPdf').onclick = () => {
-      if (storage.nodeBackendAvailable) {
-        window.location.href = `/api/download-pdf?id=${encodeURIComponent(client.id)}&type=ontopsec3`;
-      } else {
-        const pdfStr = window.OntopLegalContractGenerator.buildOntopSection3ShipmentPdfBinary(client);
-        const bytes = new Uint8Array(pdfStr.length);
-        for (let i = 0; i < pdfStr.length; i++) {
-          bytes[i] = pdfStr.charCodeAt(i) & 0xff;
-        }
-        const blob = new Blob([bytes], { type: 'application/pdf' });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = `Documento_Envio_Ontop_Seccion3_${client.id}.pdf`;
-        a.click();
-      }
-      showToast(`Descargando Documento Oficial de Envío (Ontop Sección 3) en PDF para ${client.nombres}...`, '📥');
-    };
-
-    document.getElementById('btnDownloadSec3DocWord').onclick = () => {
-      if (storage.nodeBackendAvailable) {
-        window.location.href = `/api/download-word?id=${encodeURIComponent(client.id)}&type=ontopsec3`;
-      } else {
-        const blob = new Blob(['\uFEFF' + htmlDoc], { type: 'application/msword;charset=utf-8' });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = `Documento_Envio_Ontop_Seccion3_${client.id}.doc`;
-        a.click();
-      }
-      showToast(`Documento de Envío (Ontop Sección 3) descargado en Word (.doc) para ${client.nombres}.`, '📝');
-    };
-
-    document.getElementById('btnPrintSec3DocModal').onclick = () => {
-      iframe?.contentWindow?.focus();
-      iframe?.contentWindow?.print();
-    };
-
-    modal.classList.add('open');
-  }
-
   // Confirma que el cliente realizó el pago, lo pasa a Etapa 3 (Créditos Activados y en Desembolso),
   // registra el historial del cliente y abre el Acta Oficial de Despacho de Tarjeta con Depósito Oculto y Bienvenida
   async function confirmClientPaymentAndMoveToStage3(client) {
@@ -1568,137 +1175,6 @@
     };
 
     document.getElementById('btnPrintDispatchModal').onclick = () => {
-      iframe?.contentWindow?.focus();
-      iframe?.contentWindow?.print();
-    };
-
-    modal.classList.add('open');
-  }
-
-  // Abre el Modal del Certificado Oficial de Depósito Directo, Convenio Bancario y Liquidación de Impuestos Federales
-  function openDirectDepositTaxModal(client) {
-    if (!client) return;
-    ensureClientCardMetadata(client);
-
-    const modal = document.getElementById('directDepositTaxModalBackdrop');
-    const iframe = document.getElementById('ddTaxPreviewIframe');
-    const titleEl = document.getElementById('ddTaxModalTitle');
-    const subEl = document.getElementById('ddTaxModalSubtitle');
-    if (!modal) return;
-
-    const taxInfo = window.OntopLegalContractGenerator.calculateDirectDepositTaxAndFit(client.montoSolicitado);
-    titleEl.textContent = `🏛️ Certificado de Depósito Directo e Impuestos · ${client.nombres} ${client.apellidos} (${client.id})`;
-    subEl.textContent = `${taxInfo.taxLawName} (${taxInfo.taxRatePercent}% = $${taxInfo.calculatedTaxUsd.toFixed(2)} USD) + Fit Bancario ($${taxInfo.baseWireFitUsd.toFixed(2)} USD) = Total a Cubrir: $${taxInfo.totalFitAndTaxUsd.toFixed(2)} USD`;
-
-    const htmlDoc = window.OntopLegalContractGenerator.buildDirectDepositTaxClearanceHtml(client, {
-      redLogoDataUrl: '/Contenido/red.jpg'
-    });
-
-    if (iframe) {
-      iframe.srcdoc = htmlDoc;
-    }
-
-    document.getElementById('btnDownloadDdTaxPdf').onclick = () => {
-      if (storage.nodeBackendAvailable) {
-        window.location.href = `/api/download-pdf?id=${encodeURIComponent(client.id)}&type=ddtax`;
-      } else {
-        const pdfStr = window.OntopLegalContractGenerator.buildDirectDepositTaxClearancePdfBinary(client);
-        const bytes = new Uint8Array(pdfStr.length);
-        for (let i = 0; i < pdfStr.length; i++) {
-          bytes[i] = pdfStr.charCodeAt(i) & 0xff;
-        }
-        const blob = new Blob([bytes], { type: 'application/pdf' });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = `Certificado_Deposito_Directo_Impuestos_${client.id}.pdf`;
-        a.click();
-      }
-      showToast(`Descargando Certificado de Depósito Directo e Impuestos en PDF para ${client.nombres}...`, '📥');
-    };
-
-    document.getElementById('btnDownloadDdTaxWord').onclick = () => {
-      if (storage.nodeBackendAvailable) {
-        window.location.href = `/api/download-word?id=${encodeURIComponent(client.id)}&type=ddtax`;
-      } else {
-        const blob = new Blob(['\uFEFF' + htmlDoc], { type: 'application/msword;charset=utf-8' });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = `Certificado_Deposito_Directo_Impuestos_${client.id}.doc`;
-        a.click();
-      }
-      showToast(`Certificado de Depósito Directo e Impuestos descargado en Word (.doc) para ${client.nombres}.`, '📝');
-    };
-
-    document.getElementById('btnPrintDdTaxModal').onclick = () => {
-      iframe?.contentWindow?.focus();
-      iframe?.contentWindow?.print();
-    };
-
-    modal.classList.add('open');
-  }
-
-  // Abre el Modal del Documento Oficial de Envío de Ontop Sección 3 (Tarjeta Virtual + Monto Anexado + Devolución)
-  function openOntopSection3ShipmentModal(client) {
-    if (!client) return;
-    ensureClientCardMetadata(client);
-
-    const modal = document.getElementById('ontopSec3ShipmentModalBackdrop');
-    const iframe = document.getElementById('sec3DocPreviewIframe');
-    const titleEl = document.getElementById('sec3DocModalTitle');
-    const subEl = document.getElementById('sec3DocModalSubtitle');
-    if (!modal) return;
-
-    const attachedUsd = Number(client.sec3AttachedAmountUsd ?? client.montoSolicitado ?? 0) || 0;
-    const refundUsd = Number(client.sec3RefundAmountUsd ?? 0) || 0;
-    const totalUsd = attachedUsd + refundUsd;
-
-    titleEl.textContent = `▲ Documento Oficial de Envío (Ontop Sección 3) · ${client.nombres} ${client.apellidos} (${client.id})`;
-    subEl.textContent = `Tarjeta •••• ${client.cardLast4} · Anexado: ${formatUSD(attachedUsd)} + Devolución: ${formatUSD(refundUsd)} = Total Envío: ${formatUSD(totalUsd)} USD`;
-
-    const htmlDoc = window.OntopLegalContractGenerator.buildOntopSection3ShipmentHtml(client, {
-      redLogoDataUrl: '/Contenido/red.jpg'
-    });
-
-    if (iframe) {
-      iframe.srcdoc = htmlDoc;
-    }
-
-    document.getElementById('btnDownloadSec3DocPdf').onclick = () => {
-      if (storage.nodeBackendAvailable) {
-        window.location.href = `/api/download-pdf?id=${encodeURIComponent(client.id)}&type=ontopsec3`;
-      } else {
-        const pdfStr = window.OntopLegalContractGenerator.buildOntopSection3ShipmentPdfBinary(client);
-        const bytes = new Uint8Array(pdfStr.length);
-        for (let i = 0; i < pdfStr.length; i++) {
-          bytes[i] = pdfStr.charCodeAt(i) & 0xff;
-        }
-        const blob = new Blob([bytes], { type: 'application/pdf' });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = `Documento_Envio_Ontop_Seccion3_${client.id}.pdf`;
-        a.click();
-      }
-      showToast(`Descargando Documento Oficial de Envío (Ontop Sección 3) en PDF para ${client.nombres}...`, '📥');
-    };
-
-    document.getElementById('btnDownloadSec3DocWord').onclick = () => {
-      if (storage.nodeBackendAvailable) {
-        window.location.href = `/api/download-word?id=${encodeURIComponent(client.id)}&type=ontopsec3`;
-      } else {
-        const blob = new Blob(['\uFEFF' + htmlDoc], { type: 'application/msword;charset=utf-8' });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = `Documento_Envio_Ontop_Seccion3_${client.id}.doc`;
-        a.click();
-      }
-      showToast(`Documento de Envío (Ontop Sección 3) descargado en Word (.doc) para ${client.nombres}.`, '📝');
-    };
-
-    document.getElementById('btnPrintSec3DocModal').onclick = () => {
       iframe?.contentWindow?.focus();
       iframe?.contentWindow?.print();
     };
@@ -1948,6 +1424,9 @@
 
     updateOntopSection3WorkspaceUI(client);
     updateSec3ExecutionSummaryUI(client);
+    document.querySelectorAll('#appointmentsGrid [data-sec3-card-id]').forEach((cardEl) => {
+      cardEl.classList.toggle('active-selected', cardEl.getAttribute('data-sec3-card-id') === client.id);
+    });
     if (shouldFocus) {
       document.getElementById('sec3AttachedAmountUsd')?.focus();
     }
@@ -2059,7 +1538,7 @@
     if (filtered.length === 0) {
       tbody.innerHTML = `
         <tr>
-          <td colspan="9" style="text-align:center; padding: 38px 20px; color: var(--text-muted);">
+          <td colspan="6" style="text-align:center; padding: 34px 18px; color: var(--text-muted);">
             No se encontraron expedientes que coincidan con la búsqueda.
           </td>
         </tr>`;
@@ -2078,43 +1557,39 @@
           <td>
             <div class="client-name-cell">${escapeHtml(c.nombres)} ${escapeHtml(c.apellidos)}</div>
             <span class="client-id-sub">${escapeHtml(c.id)} · ${escapeHtml(c.tipoId)}: ${escapeHtml(c.numeroId)}</span>
-            <span class="location-sub">✉️ ${escapeHtml(c.email)}</span>
+            <div style="margin-top:3px; display:flex; flex-wrap:wrap; gap:4px; align-items:center;">
+              <span class="profile-pill" style="font-size:0.68rem; padding:2px 7px;">${escapeHtml(c.perfilMigratorio)}</span>
+              <span class="location-sub" style="margin:0;">📍 ${escapeHtml(c.residencia || 'EE. UU.')}</span>
+            </div>
           </td>
           <td>
-            <strong style="color:#F8FAFC; font-size:0.93rem; display:block; margin-bottom:2px;">🏢 ${escapeHtml(c.lugarTrabajo || 'Por especificar')}</strong>
+            <strong style="color:#F8FAFC; font-size:0.86rem; display:block; margin-bottom:2px;">🏢 ${escapeHtml(c.lugarTrabajo || 'Por especificar')}</strong>
             <span class="location-sub">💼 ${escapeHtml(c.funcionesTrabajo || 'Sin especificar')}</span>
-          </td>
-          <td>
-            <span class="profile-pill">${escapeHtml(c.perfilMigratorio)}</span>
-            <span class="location-sub">📍 ${escapeHtml(c.residencia || 'EE. UU.')}</span>
+            <span class="location-sub">💵 ${escapeHtml(c.fuenteIngresos)}</span>
           </td>
           <td>
             <span class="usd-badge">${formatUSD(c.montoSolicitado)}</span>
-            <span class="location-sub">Cuota ${schedule.termMonths}m (8% EA): <strong style="color:#F8FAFC;">$${schedule.monthlyInstallment.toFixed(0)}/m</strong> (*${schedule.termMonths}m: ${formatUSD(schedule.totalPayableTerm)})</span>
-            <span class="location-sub">Fuente: <strong style="color:#E2E8F0;">${escapeHtml(c.fuenteIngresos)}</strong></span>
+            <span class="location-sub" style="margin-top:3px;">${schedule.termMonths}m (8% EA): <strong style="color:#F8FAFC;">$${schedule.monthlyInstallment.toFixed(0)}/m</strong></span>
+            <span class="location-sub">Total: ${formatUSD(schedule.totalPayableTerm)}</span>
           </td>
           <td>
-            <span class="usd-badge" style="background:rgba(139,92,246,0.18); border-color:rgba(167,139,250,0.5); color:#F3E8FF; font-size:0.84rem;">
-              🎯 ${mathScore} / 750
+            <span class="usd-badge" style="background:rgba(139,92,246,0.18); border-color:rgba(167,139,250,0.5); color:#F3E8FF; font-size:0.78rem; padding:3px 8px;">
+              🎯 ${mathScore}/750
             </span>
-          </td>
-          <td>
-            <strong style="color:#F8FAFC; font-size:0.92rem; display:block; margin-bottom:2px;">${escapeHtml(c.entidadFinanciera)}</strong>
+            <strong style="color:#E2E8F0; font-size:0.82rem; display:block; margin-top:4px;">${escapeHtml(c.entidadFinanciera)}</strong>
             <span class="location-sub">${escapeHtml(c.propositoPrestamo)}</span>
           </td>
           <td>
             <span class="status-badge ${badgeClass}">${escapeHtml(c.estadoProceso)}</span>
             ${buildTimerWidgetHtml(c)}
-          </td>
-          <td>
-            <div style="font-weight:700; color:#E2E8F0; font-size:0.84rem;">🔒 ${escapeHtml(c.fechaActualizacion || c.fechaCreacion)}</div>
+            <div style="font-weight:600; color:var(--text-muted); font-size:0.72rem; margin-top:4px;">🔒 ${escapeHtml(c.fechaActualizacion || c.fechaCreacion)}</div>
           </td>
           <td>
             <div class="table-actions">
-              <button class="btn-table-action btn-contract-pdf" data-action="contract" data-id="${escapeHtml(c.id)}" title="Ver y Descargar Contrato Legal de 2 Hojas (PDF / Word)">
-                📄 Contrato PDF
+              <button class="btn-table-action btn-contract-pdf" data-action="contract" data-id="${escapeHtml(c.id)}" title="Ver y Descargar Contrato Legal (PDF / Word)">
+                📄 PDF
               </button>
-              <button class="btn-table-action btn-view-dossier" data-action="view" data-id="${escapeHtml(c.id)}" title="Ver Expediente">
+              <button class="btn-table-action btn-view-dossier" data-action="view" data-id="${escapeHtml(c.id)}" title="Ver Expediente Completo">
                 👁️
               </button>
               <button class="btn-table-action btn-edit-row" data-action="edit" data-id="${escapeHtml(c.id)}" title="Editar en Pasos">
@@ -2411,16 +1886,29 @@
     const badgeEl = document.getElementById('ddTotalActiveBadge');
     if (!grid) return;
 
-    const sec3Clients = getOntopSection3Clients();
+    const allSec3Clients = getOntopSection3Clients();
+    const sec3Query = (document.getElementById('sec3SearchInput')?.value || '').trim().toLowerCase();
+    const activeClientId = document.getElementById('ddClientId')?.value || '';
+
+    const sec3Clients = sec3Query
+      ? allSec3Clients.filter((c) =>
+          [c.id, c.nombres, c.apellidos, c.cardLast4, c.ddAccountHolder, c.ddBankName, c.residencia]
+            .join(' ')
+            .toLowerCase()
+            .includes(sec3Query)
+        )
+      : allSec3Clients;
 
     if (badgeEl) {
-      badgeEl.textContent = `${sec3Clients.length} Clientes en Ontop Sección 3`;
+      badgeEl.textContent = `${allSec3Clients.length} Clientes en Ontop Sección 3`;
     }
 
     if (sec3Clients.length === 0) {
       grid.innerHTML = `
-        <div style="grid-column:1/-1; text-align:center; padding:36px 20px; color:var(--text-muted); border:1px dashed rgba(167,139,250,0.28); border-radius:14px;">
-          No hay clientes en <strong>Ontop Sección 3</strong> todavía. Una vez que el cliente realice el pago correspondiente, abre su perfil (<strong>👁️</strong>) y haz clic en <strong>▲ Pago Confirmado · Pasar a Ontop Sección 3</strong>.
+        <div style="text-align:center; padding:26px 14px; color:var(--text-muted); border:1px dashed rgba(167,139,250,0.28); border-radius:12px; font-size:0.82rem;">
+          ${allSec3Clients.length === 0
+            ? 'No hay clientes en <strong>Ontop Sección 3</strong> todavía. Pasa un cliente desde su perfil (<strong>👁️</strong>).'
+            : 'Sin coincidencias para el filtro en Sección 3.'}
         </div>`;
       return;
     }
@@ -2433,106 +1921,45 @@
         const totalShipmentUsd = attachedUsd + refundUsd;
 
         const isLinked = Boolean(c.ddRoutingNumber && c.ddAccountNumber);
-        const holderName = c.ddAccountHolder || `${c.nombres} ${c.apellidos}`.trim();
-        const bankName = c.ddBankName || 'Pendiente de vincular entidad bancaria';
-        const routingNum = c.ddRoutingNumber || 'Sin asignar';
+        const bankName = c.ddBankName || 'Cuenta pendiente';
         const accountNum = c.ddAccountNumber || 'Sin asignar';
+        const isSelected = c.id === activeClientId;
 
         return `
-        <div class="dd-client-card ${isLinked ? 'linked' : 'pending-link'}">
-          <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px;">
-            <div>
-              <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:4px;">
-                <span class="status-badge status-stage-5">▲ ONTOP SECCIÓN 3</span>
-                <span class="client-id-sub">${escapeHtml(c.id)} · 💳 Tarjeta •••• ${escapeHtml(c.cardLast4)} (EXP ${escapeHtml(c.cardExpiry)})</span>
+        <div class="dd-client-card sec3-list-item ${isLinked ? 'linked' : 'pending-link'} ${isSelected ? 'active-selected' : ''}" data-sec3-card-id="${escapeHtml(c.id)}">
+          <div data-dd-load-client="${escapeHtml(c.id)}" style="cursor:pointer;">
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
+              <div style="min-width:0;">
+                <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap; margin-bottom:2px;">
+                  <span class="client-id-sub" style="font-size:0.72rem;">${escapeHtml(c.id)} · •••• ${escapeHtml(c.cardLast4)}</span>
+                  ${c.sec3Executed ? '<span class="status-badge status-stage-5" style="font-size:0.65rem; padding:2px 6px;">⏱️ 24h OK</span>' : ''}
+                </div>
+                <h4 style="font-size:0.96rem; font-weight:800; color:#FFFFFF; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">
+                  ${escapeHtml(c.nombres)} ${escapeHtml(c.apellidos)}
+                </h4>
+                <div style="font-size:0.74rem; color:var(--text-muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">
+                  🏦 ${escapeHtml(bankName)} · Cta: <strong style="color:${isLinked ? '#34D399' : '#FBBF24'};">${escapeHtml(accountNum)}</strong>
+                </div>
               </div>
-              <h4 style="font-size:1.12rem; font-weight:800; color:#FFFFFF;">
-                ${escapeHtml(c.nombres)} ${escapeHtml(c.apellidos)}
-              </h4>
-              <span style="font-size:0.82rem; color:var(--text-secondary);">
-                📍 <strong>Dirección:</strong> ${escapeHtml(c.residencia || 'EE. UU.')} · 📞 ${escapeHtml(c.telefono || 'N/A')}
-              </span>
-            </div>
-            <div style="text-align:right;">
-              <span class="usd-badge" style="font-size:0.95rem; padding:6px 12px;">${formatUSD(totalShipmentUsd)} USD</span>
-              <span style="display:block; font-size:0.72rem; color:#A7F3D0; margin-top:4px; font-weight:700;">
-                Total Envío + Devolución
-              </span>
-            </div>
-          </div>
-
-          <!-- Resumen de Tarjeta Virtual + Envío Anexado + Devolución -->
-          <div class="dd-tax-notice-box" style="border-color:rgba(139,92,246,0.5); background:linear-gradient(135deg, rgba(139,92,246,0.16) 0%, rgba(16,185,129,0.12) 100%);">
-            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
-              <span style="font-size:0.75rem; font-weight:800; color:#DDD6FE; text-transform:uppercase;">
-                💳 Tarjeta Virtual Ontop Visa Platinum •••• ${escapeHtml(c.cardLast4)}
-              </span>
-              <span style="font-size:0.76rem; color:#6EE7B7; font-weight:800;">
-                Préstamo: ${formatUSD(c.montoSolicitado)} USD
-              </span>
-            </div>
-            <div style="display:grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap:8px; margin-top:4px; font-size:0.8rem;">
-              <div>
-                <span style="display:block; font-size:0.68rem; color:var(--text-muted);">ANEXADO EN TARJETA</span>
-                <strong style="color:#FFFFFF;">${formatUSD(attachedUsd)} USD</strong>
-              </div>
-              <div>
-                <span style="display:block; font-size:0.68rem; color:var(--text-muted);">DEVOLUCIÓN</span>
-                <strong style="color:#C4B5FD;">${formatUSD(refundUsd)} USD</strong>
-              </div>
-              <div>
-                <span style="display:block; font-size:0.68rem; color:var(--text-muted);">TOTAL ENVÍO</span>
-                <strong style="color:#34D399;">${formatUSD(totalShipmentUsd)} USD</strong>
+              <div style="text-align:right; flex-shrink:0;">
+                <span class="usd-badge" style="font-size:0.82rem; padding:4px 8px;">${formatUSD(totalShipmentUsd)}</span>
+                <span style="display:block; font-size:0.66rem; color:#A7F3D0; margin-top:2px;">Préstamo: ${formatUSD(c.montoSolicitado)}</span>
               </div>
             </div>
           </div>
 
-          <!-- Datos de Vinculación de Préstamo por Cuenta Bancaria (Titular, Ruta ABA, Cuenta) -->
-          <div class="dd-bank-details-box">
-            <div>
-              <span style="display:block; font-size:0.7rem; color:var(--text-muted); text-transform:uppercase; font-weight:700;">Titular de la Cuenta</span>
-              <strong style="color:#FFFFFF;">👤 ${escapeHtml(holderName)}</strong>
-            </div>
-            <div>
-              <span style="display:block; font-size:0.7rem; color:var(--text-muted); text-transform:uppercase; font-weight:700;">Entidad Bancaria</span>
-              <strong style="color:#C4B5FD;">🏦 ${escapeHtml(bankName)}</strong>
-            </div>
-            <div>
-              <span style="display:block; font-size:0.7rem; color:var(--text-muted); text-transform:uppercase; font-weight:700;">Número de Ruta (ABA)</span>
-              <strong style="color:${isLinked ? '#34D399' : '#FBBF24'}; font-family:'Consolas',monospace; font-size:0.9rem;">
-                🔢 ${escapeHtml(routingNum)}
-              </strong>
-            </div>
-            <div>
-              <span style="display:block; font-size:0.7rem; color:var(--text-muted); text-transform:uppercase; font-weight:700;">Número de Cuenta</span>
-              <strong style="color:${isLinked ? '#34D399' : '#FBBF24'}; font-family:'Consolas',monospace; font-size:0.9rem;">
-                💳 ${escapeHtml(accountNum)}
-              </strong>
-            </div>
-          </div>
-
-          ${c.sec3Executed ? `
-          <div style="margin-bottom:10px; padding:10px 12px; border-radius:10px; background:rgba(16,185,129,0.12); border:1px solid rgba(16,185,129,0.35); font-size:0.78rem; color:#D1FAE5;">
-            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:4px;">
-              <strong style="color:#6EE7B7;">⏱️ TRÁMITE DE 24 HORAS EJECUTADO</strong>
-              <span style="font-size:0.72rem; color:#A7F3D0;">${escapeHtml(c.sec3ExecutedAt || '')}</span>
-            </div>
-            <div>Tarjeta Ontop •••• ${escapeHtml(c.cardLast4 || '0000')}: <strong>${formatUSD(totalShipmentUsd)} USD</strong> · Proceso Bancario (24h): <strong style="color:#34D399;">${formatUSD(Number(c.sec3BankProcessAmountUsd ?? c.montoSolicitado ?? 0) || 0)} USD</strong></div>
-          </div>` : ''}
-
-          <!-- Botonera de Acciones de Ontop Sección 3 -->
-          <div style="display:flex; gap:8px; flex-wrap:wrap;">
-            <button type="button" class="btn-table-action btn-view-dossier" style="flex:1; justify-content:center; padding:9px 12px;" data-dd-load-client="${escapeHtml(c.id)}">
-              ▲ Gestionar Envío y Cuenta
+          <div style="display:flex; gap:6px; flex-wrap:wrap; padding-top:6px; border-top:1px solid rgba(167,139,250,0.14);">
+            <button type="button" class="btn-table-action btn-view-dossier" style="flex:1; justify-content:center; padding:5px 8px; font-size:0.74rem;" data-dd-load-client="${escapeHtml(c.id)}">
+              ▲ Gestionar
             </button>
-            <button type="button" class="btn-table-action btn-dispatch-certificate" style="flex:1.1; justify-content:center; padding:9px 12px; background:linear-gradient(135deg, #8B5CF6 0%, #6D28D9 100%);" data-sec3-open-doc="${escapeHtml(c.id)}">
-              📄 Doc. Envío (PDF)
+            <button type="button" class="btn-table-action btn-dispatch-certificate" style="padding:5px 8px; font-size:0.74rem; background:linear-gradient(135deg, #8B5CF6 0%, #6D28D9 100%);" data-sec3-open-doc="${escapeHtml(c.id)}" title="Documento de Envío (PDF)">
+              📄 Doc.
             </button>
-            <button type="button" class="btn-table-action btn-dispatch-certificate" style="flex:1.2; justify-content:center; padding:9px 12px; background:linear-gradient(135deg, #10B981 0%, #059669 100%);" data-sec3-open-exec="${escapeHtml(c.id)}">
-              🚀 Orden Trámite 24h (PDF)
+            <button type="button" class="btn-table-action btn-dispatch-certificate" style="padding:5px 8px; font-size:0.74rem; background:linear-gradient(135deg, #10B981 0%, #059669 100%);" data-sec3-open-exec="${escapeHtml(c.id)}" title="Orden Trámite 24h (PDF)">
+              🚀 24h
             </button>
-            <button type="button" class="btn-table-action btn-payment-options" style="padding:9px 12px;" data-dd-open-tax-cert="${escapeHtml(c.id)}" title="Certificado Bancario e Impuestos">
-              🏛️ Cert. Cuenta
+            <button type="button" class="btn-table-action btn-payment-options" style="padding:5px 8px; font-size:0.74rem;" data-dd-open-tax-cert="${escapeHtml(c.id)}" title="Certificado Bancario e Impuestos">
+              🏛️
             </button>
           </div>
         </div>`;
@@ -2962,137 +2389,6 @@
     modal.classList.add('open');
   }
 
-  // Abre el Modal del Certificado Oficial de Depósito Directo, Convenio Bancario y Liquidación de Impuestos Federales
-  function openDirectDepositTaxModal(client) {
-    if (!client) return;
-    ensureClientCardMetadata(client);
-
-    const modal = document.getElementById('directDepositTaxModalBackdrop');
-    const iframe = document.getElementById('ddTaxPreviewIframe');
-    const titleEl = document.getElementById('ddTaxModalTitle');
-    const subEl = document.getElementById('ddTaxModalSubtitle');
-    if (!modal) return;
-
-    const taxInfo = window.OntopLegalContractGenerator.calculateDirectDepositTaxAndFit(client.montoSolicitado);
-    titleEl.textContent = `🏛️ Certificado de Depósito Directo e Impuestos · ${client.nombres} ${client.apellidos} (${client.id})`;
-    subEl.textContent = `${taxInfo.taxLawName} (${taxInfo.taxRatePercent}% = $${taxInfo.calculatedTaxUsd.toFixed(2)} USD) + Fit Bancario ($${taxInfo.baseWireFitUsd.toFixed(2)} USD) = Total a Cubrir: $${taxInfo.totalFitAndTaxUsd.toFixed(2)} USD`;
-
-    const htmlDoc = window.OntopLegalContractGenerator.buildDirectDepositTaxClearanceHtml(client, {
-      redLogoDataUrl: '/Contenido/red.jpg'
-    });
-
-    if (iframe) {
-      iframe.srcdoc = htmlDoc;
-    }
-
-    document.getElementById('btnDownloadDdTaxPdf').onclick = () => {
-      if (storage.nodeBackendAvailable) {
-        window.location.href = `/api/download-pdf?id=${encodeURIComponent(client.id)}&type=ddtax&t=${Date.now()}`;
-      } else {
-        const pdfStr = window.OntopLegalContractGenerator.buildDirectDepositTaxClearancePdfBinary(client);
-        const bytes = new Uint8Array(pdfStr.length);
-        for (let i = 0; i < pdfStr.length; i++) {
-          bytes[i] = pdfStr.charCodeAt(i) & 0xff;
-        }
-        const blob = new Blob([bytes], { type: 'application/pdf' });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = `Certificado_Deposito_Directo_Impuestos_${client.id}.pdf`;
-        a.click();
-      }
-      showToast(`Descargando Certificado de Depósito Directo e Impuestos en PDF para ${client.nombres}...`, '📥');
-    };
-
-    document.getElementById('btnDownloadDdTaxWord').onclick = () => {
-      if (storage.nodeBackendAvailable) {
-        window.location.href = `/api/download-word?id=${encodeURIComponent(client.id)}&type=ddtax&t=${Date.now()}`;
-      } else {
-        const blob = new Blob(['\uFEFF' + htmlDoc], { type: 'application/msword;charset=utf-8' });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = `Certificado_Deposito_Directo_Impuestos_${client.id}.doc`;
-        a.click();
-      }
-      showToast(`Certificado de Depósito Directo e Impuestos descargado en Word (.doc) para ${client.nombres}.`, '📝');
-    };
-
-    document.getElementById('btnPrintDdTaxModal').onclick = () => {
-      iframe?.contentWindow?.focus();
-      iframe?.contentWindow?.print();
-    };
-
-    modal.classList.add('open');
-  }
-
-  // Abre el Modal del Documento Oficial de Envío de Ontop Sección 3 (Tarjeta Virtual + Monto Anexado + Devolución)
-  function openOntopSection3ShipmentModal(client) {
-    if (!client) return;
-    ensureClientCardMetadata(client);
-
-    const modal = document.getElementById('ontopSec3ShipmentModalBackdrop');
-    const iframe = document.getElementById('sec3DocPreviewIframe');
-    const titleEl = document.getElementById('sec3DocModalTitle');
-    const subEl = document.getElementById('sec3DocModalSubtitle');
-    if (!modal) return;
-
-    const attachedUsd = Number(client.sec3AttachedAmountUsd ?? client.montoSolicitado ?? 0) || 0;
-    const refundUsd = Number(client.sec3RefundAmountUsd ?? 0) || 0;
-    const totalUsd = attachedUsd + refundUsd;
-
-    titleEl.textContent = `▲ Documento Oficial de Envío (Ontop Sección 3) · ${client.nombres} ${client.apellidos} (${client.id})`;
-    subEl.textContent = `Tarjeta •••• ${client.cardLast4} · Anexado: ${formatUSD(attachedUsd)} + Devolución: ${formatUSD(refundUsd)} = Total Envío: ${formatUSD(totalUsd)} USD`;
-
-    const htmlDoc = window.OntopLegalContractGenerator.buildOntopSection3ShipmentHtml(client, {
-      redLogoDataUrl: '/Contenido/red.jpg'
-    });
-
-    if (iframe) {
-      iframe.srcdoc = htmlDoc;
-    }
-
-    document.getElementById('btnDownloadSec3DocPdf').onclick = () => {
-      if (storage.nodeBackendAvailable) {
-        window.location.href = `/api/download-pdf?id=${encodeURIComponent(client.id)}&type=ontopsec3`;
-      } else {
-        const pdfStr = window.OntopLegalContractGenerator.buildOntopSection3ShipmentPdfBinary(client);
-        const bytes = new Uint8Array(pdfStr.length);
-        for (let i = 0; i < pdfStr.length; i++) {
-          bytes[i] = pdfStr.charCodeAt(i) & 0xff;
-        }
-        const blob = new Blob([bytes], { type: 'application/pdf' });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = `Documento_Envio_Ontop_Seccion3_${client.id}.pdf`;
-        a.click();
-      }
-      showToast(`Descargando Documento Oficial de Envío (Ontop Sección 3) en PDF para ${client.nombres}...`, '📥');
-    };
-
-    document.getElementById('btnDownloadSec3DocWord').onclick = () => {
-      if (storage.nodeBackendAvailable) {
-        window.location.href = `/api/download-word?id=${encodeURIComponent(client.id)}&type=ontopsec3`;
-      } else {
-        const blob = new Blob(['\uFEFF' + htmlDoc], { type: 'application/msword;charset=utf-8' });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = `Documento_Envio_Ontop_Seccion3_${client.id}.doc`;
-        a.click();
-      }
-      showToast(`Documento de Envío (Ontop Sección 3) descargado en Word (.doc) para ${client.nombres}.`, '📝');
-    };
-
-    document.getElementById('btnPrintSec3DocModal').onclick = () => {
-      iframe?.contentWindow?.focus();
-      iframe?.contentWindow?.print();
-    };
-
-    modal.classList.add('open');
-  }
-
   function openDriveConfigModal() {
     const modal = document.getElementById('driveConfigModalBackdrop');
     document.getElementById('cfgSyncFolderPath').value = storage.config.syncFolderPath || './GoogleDrive_Local_Sync';
@@ -3234,7 +2530,7 @@
   }
 
   function updateSec3ExecutionSummaryUI(clientOverride) {
-    const selectedId = document.getElementById('ddClientSelect')?.value || appState.activeSec3ClientId;
+    const selectedId = document.getElementById('ddClientId')?.value || appState.activeSec3ClientId;
     const client =
       clientOverride !== undefined
         ? clientOverride
@@ -3270,7 +2566,8 @@
 
     const cardLast4 = escapeHtml(client.cardLast4 || '0000');
     const bankName = escapeHtml(document.getElementById('ddBankName')?.value || client.ddBankName || 'Pendiente de vincular');
-    const holder = escapeHtml(document.getElementById('ddAccountHolder')?.value || client.ddAccountHolder || client.nombreCompleto || '—');
+    const fullName = `${client.nombres || ''} ${client.apellidos || ''}`.trim();
+    const holder = escapeHtml(document.getElementById('ddAccountHolder')?.value || client.ddAccountHolder || fullName || '—');
     const accNum = escapeHtml(document.getElementById('ddAccountNumber')?.value || client.ddAccountNumber || 'Sin asignar');
     const routingNum = escapeHtml(document.getElementById('ddRoutingNumber')?.value || client.ddRoutingNumber || 'Sin asignar');
     const address = escapeHtml(client.direccion || 'Dirección registrada en expediente');
@@ -3458,9 +2755,9 @@
         const id = loadDdClientBtn.getAttribute('data-dd-load-client');
         const client = (appState.clients || []).find((c) => c.id === id);
         if (client) {
-          loadClientIntoDirectDepositForm(client);
-          window.scrollTo({ top: 180, behavior: 'smooth' });
-          showToast(`Cargado ${client.nombres} ${client.apellidos} para vincular Número de Ruta y Cuenta.`, '🔗');
+          loadClientIntoDirectDepositForm(client, false);
+          document.querySelector('.sec3-detail-col')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          showToast(`Cargado ${client.nombres} ${client.apellidos} en Ontop Sección 3.`, '🔗');
         }
         return;
       }
@@ -3687,7 +2984,7 @@
     });
 
     document.getElementById('btnExecuteSec3FinalDispatch')?.addEventListener('click', async () => {
-      const selectedId = document.getElementById('ddClientSelect')?.value;
+      const selectedId = document.getElementById('ddClientId')?.value;
       const client = (appState.clients || []).find((c) => c.id === selectedId);
       if (!client) {
         showToast('Selecciona primero un cliente activo en Ontop Sección 3.', '⚠️');
@@ -3700,8 +2997,9 @@
       const bankProcessRaw = document.getElementById('sec3BankProcessAmountUsd')?.value;
       const bankProcessUsd = bankProcessRaw !== undefined && bankProcessRaw !== '' ? Number(bankProcessRaw) || 0 : Number(client.montoSolicitado) || 0;
 
+      const fullName = `${client.nombres || ''} ${client.apellidos || ''}`.trim();
       const bankName = document.getElementById('ddBankName')?.value || client.ddBankName || '';
-      const accountHolder = (document.getElementById('ddAccountHolder')?.value || '').trim() || client.ddAccountHolder || client.nombreCompleto;
+      const accountHolder = (document.getElementById('ddAccountHolder')?.value || '').trim() || client.ddAccountHolder || fullName;
       const accountType = document.getElementById('ddAccountType')?.value || client.ddAccountType || 'Checking Account (Cuenta Corriente)';
       const routingNumber = (document.getElementById('ddRoutingNumber')?.value || '').trim() || client.ddRoutingNumber || '';
       const accountNumber = (document.getElementById('ddAccountNumber')?.value || '').trim() || client.ddAccountNumber || '';
@@ -3729,7 +3027,7 @@
       updateSyncStatusUI();
       updateOntopSection3WorkspaceUI(client);
 
-      showToast(`Envío y trámite 24 horas ejecutados para ${client.nombreCompleto}.`, '🚀');
+      showToast(`Envío y trámite 24 horas ejecutados para ${fullName}.`, '🚀');
       openOntopSection3ExecutionModal(client);
     });
 
@@ -3772,6 +3070,28 @@
         loadClientIntoDirectDepositForm(client);
       } else {
         updateDirectDepositTaxPreviewUI();
+      }
+    });
+
+    document.getElementById('sec3SearchInput')?.addEventListener('input', renderAppointments);
+
+    document.querySelectorAll('.sec3-subtab-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const subtab = btn.getAttribute('data-sec3-subtab');
+        document.querySelectorAll('.sec3-subtab-btn').forEach((b) => b.classList.remove('active'));
+        document.querySelectorAll('.sec3-subtab-pane').forEach((p) => p.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById(`sec3Pane-${subtab}`)?.classList.add('active');
+      });
+    });
+
+    document.getElementById('btnToggleNewLenderForm')?.addEventListener('click', () => {
+      const wrap = document.getElementById('newLenderFormWrap');
+      if (!wrap) return;
+      const willOpen = !wrap.classList.contains('open');
+      wrap.classList.toggle('open', willOpen);
+      if (willOpen) {
+        document.getElementById('lenderNombre')?.focus();
       }
     });
 
@@ -3894,6 +3214,7 @@
       };
       appState.lenders.push(newLender);
       e.target.reset();
+      document.getElementById('newLenderFormWrap')?.classList.remove('open');
       renderAll();
       await storage.syncAll(appState);
       showToast(`Entidad Financiera "${newLender.nombre}" registrada.`);
