@@ -1415,6 +1415,263 @@
     `;
   }
 
+  function updateRiaTotalsUI() {
+    const sendAmt = Number(document.getElementById('riaSendAmountUsd')?.value) || 0;
+    const shipFee = Number(document.getElementById('riaShippingFeeUsd')?.value) || 0;
+    const procFee = Number(document.getElementById('riaProcessFeeUsd')?.value) || 0;
+    const taxAmt = Number(document.getElementById('riaTaxUsd')?.value) || 0;
+
+    const indepCharges = shipFee + procFee + taxAmt;
+    const totalOp = sendAmt + indepCharges;
+
+    const chargesEl = document.getElementById('riaLiveIndependentChargesUsd');
+    const breakdownEl = document.getElementById('riaLiveChargesBreakdown');
+    const totalEl = document.getElementById('riaLiveTotalOperationUsd');
+    const benSubEl = document.getElementById('riaLiveBeneficiarySub');
+
+    if (chargesEl) chargesEl.textContent = `${formatUSD(indepCharges)} USD`;
+    if (breakdownEl) {
+      breakdownEl.textContent = `Envío ${formatUSD(shipFee)} + Trámite ${formatUSD(procFee)} + Imp. ${formatUSD(taxAmt)}`;
+    }
+    if (totalEl) totalEl.textContent = `${formatUSD(totalOp)} USD`;
+    if (benSubEl) benSubEl.textContent = `Recibe Beneficiario: ${formatUSD(sendAmt)} USD`;
+  }
+
+  function loadClientIntoRiaForm(client) {
+    if (!client) return;
+    ensureClientCardMetadata(client);
+    const fullName = `${client.nombres || ''} ${client.apellidos || ''}`.trim();
+    const defaultOrder = `US1098${String(client.id || '101415').replace(/[^0-9]/g, '').slice(-6).padStart(6, '0')}`;
+
+    const setVal = (id, val) => {
+      const el = document.getElementById(id);
+      if (el) el.value = val;
+    };
+
+    setVal('riaSendAmountUsd', Number(client.riaSendAmountUsd ?? client.montoSolicitado ?? 0) || 0);
+    setVal('riaShippingFeeUsd', Number(client.riaShippingFeeUsd ?? 45) || 0);
+    setVal('riaProcessFeeUsd', Number(client.riaProcessFeeUsd ?? 95) || 0);
+    setVal('riaTaxUsd', Number(client.riaTaxUsd ?? 0) || 0);
+    setVal('riaOrderNumber', client.riaOrderNumber || defaultOrder);
+    setVal('riaClavePin', client.riaClavePin || '2347658984');
+    setVal('riaSenderName', client.riaSenderName || 'PAULINA JHONSON');
+    setVal('riaSenderAddress', client.riaSenderAddress || '120 St James Ave, Boston, MA 02116, EE. UU');
+    setVal('riaBeneficiaryName', client.riaBeneficiaryName || fullName);
+    setVal('riaBeneficiaryAddress', client.riaBeneficiaryAddress || client.residencia || 'EE. UU.');
+    setVal('riaAgreementNumber', client.riaAgreementNumber || '3328 ONTOPBANK CREDIT.');
+    setVal('riaPaymentMethod', client.riaPaymentMethod || 'Bank Deposit');
+
+    const wrap = document.getElementById('riaImagePreviewWrap');
+    const imgEl = document.getElementById('riaImagePreviewEl');
+    if (wrap && imgEl) {
+      if (client.riaImageDataUrl) {
+        imgEl.src = client.riaImageDataUrl;
+        wrap.style.display = 'block';
+      } else {
+        imgEl.src = '';
+        wrap.style.display = 'none';
+      }
+    }
+
+    updateRiaTotalsUI();
+  }
+
+  function downloadRiaReceiptPng(client) {
+    if (!client) return;
+    ensureClientCardMetadata(client);
+
+    const canvas = document.createElement('canvas');
+    const W = 1700;
+    const H = 1120;
+    canvas.width = W;
+    canvas.height = H;
+    const ctx = canvas.getContext('2d');
+
+    ctx.fillStyle = '#FFFFFF';
+    ctx.fillRect(0, 0, W, H);
+
+    ctx.strokeStyle = '#374151';
+    ctx.lineWidth = 3;
+    ctx.strokeRect(36, 36, W - 72, H - 72);
+
+    // Header divider
+    ctx.beginPath();
+    ctx.moveTo(36, 152);
+    ctx.lineTo(W - 36, 152);
+    ctx.moveTo(980, 36);
+    ctx.lineTo(980, 152);
+    ctx.stroke();
+
+    // Ria Brand
+    ctx.fillStyle = '#111827';
+    ctx.font = '900 54px "Arial Black", Arial, sans-serif';
+    ctx.fillText('ria', 58, 96);
+    ctx.font = 'bold 23px Arial, sans-serif';
+    ctx.fillText('Continental Exchange Solutions, Inc. dba Ria Financial Services', 165, 86);
+
+    ctx.fillStyle = '#4ADE80';
+    ctx.fillRect(210, 102, 200, 32);
+    ctx.fillRect(490, 102, 200, 32);
+    ctx.fillRect(1180, 74, 210, 32);
+
+    ctx.fillStyle = '#111827';
+    ctx.font = '19px Arial, sans-serif';
+    ctx.fillText('Tel:', 165, 125);
+    ctx.fillText('Fax:', 440, 125);
+    ctx.font = 'bold 19px Arial, sans-serif';
+    ctx.fillText('1 (351) 203 5714', 220, 125);
+    ctx.fillText('1 (351) 203 5714', 500, 125);
+
+    ctx.textAlign = 'center';
+    ctx.font = 'bold 21px Arial, sans-serif';
+    ctx.fillText('Ria Money Transfer.COM', 1320, 65);
+    ctx.fillText('TEL:  1 (351) 203 5714', 1290, 97);
+    ctx.fillText('AGENTE AUTORIZADO', 1320, 134);
+    ctx.textAlign = 'left';
+
+    const orderNo = client.riaOrderNumber || `US1098${String(client.id || '101415').replace(/[^0-9]/g, '').slice(-6).padStart(6, '0')}`;
+    const clavePin = client.riaClavePin || '2347658984';
+    const fullName = `${client.nombres || ''} ${client.apellidos || ''}`.trim().toUpperCase();
+    const benName = (client.riaBeneficiaryName || fullName).toUpperCase();
+    const benAddr = client.riaBeneficiaryAddress || client.residencia || 'EE. UU.';
+    const senderName = (client.riaSenderName || 'PAULINA JHONSON').toUpperCase();
+    const senderAddr = client.riaSenderAddress || '120 St James Ave, Boston, MA 02116, EE. UU';
+
+    // Meta bar
+    ctx.fillStyle = '#F9FAFB';
+    ctx.fillRect(38, 154, W - 76, 48);
+    ctx.strokeRect(36, 152, W - 72, 50);
+    ctx.fillStyle = '#111827';
+    ctx.font = 'bold 21px Arial, sans-serif';
+    ctx.fillText(`No. Orden: ${orderNo}`, 58, 185);
+    ctx.fillText(`Operador: ${client.riaOperator || 'Ria M'}`, 620, 185);
+    ctx.textAlign = 'right';
+    ctx.fillText(`CUENTA: ${client.riaAccountRef || '0011-0276-0200536497'}`, W - 58, 185);
+    ctx.textAlign = 'left';
+
+    // Watermark REIMPRESIÓN
+    ctx.save();
+    ctx.fillStyle = 'rgba(156, 163, 175, 0.28)';
+    ctx.font = '900 105px Arial, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText('R E I M P R E S I Ó N', W / 2, 330);
+    ctx.restore();
+
+    const transferDate = client.riaTransferDate || new Date().toLocaleDateString('en-US');
+    ctx.fillStyle = '#111827';
+    ctx.font = '20px Arial, sans-serif';
+    ctx.fillText(`Fecha de Transferencia: ${transferDate}`, 160, 236);
+    ctx.fillText(`Fecha Disponible: ${transferDate} (Estimado)`, 980, 236);
+
+    ctx.font = 'bold 20px Arial, sans-serif';
+    ctx.fillText('CLIENTE (REMITENTE)', 58, 286);
+    ctx.fillText('BENEFICIARIO', 860, 286);
+    ctx.font = '20px Arial, sans-serif';
+    ctx.fillText(senderName, 58, 320);
+    ctx.fillText(senderAddr.slice(0, 56), 58, 352);
+    ctx.fillText(benName, 860, 320);
+    ctx.fillText(benAddr.slice(0, 56), 860, 352);
+
+    // Agreement + Clave
+    ctx.strokeRect(36, 392, W - 72, 62);
+    ctx.beginPath();
+    ctx.moveTo(860, 392);
+    ctx.lineTo(860, 454);
+    ctx.moveTo(1180, 392);
+    ctx.lineTo(1180, 454);
+    ctx.stroke();
+
+    ctx.font = 'bold 25px Arial, sans-serif';
+    ctx.fillText(`Agreement Number - ${client.riaAgreementNumber || '3328 ONTOPBANK CREDIT.'}`, 58, 432);
+    ctx.fillText('Clave', 980, 432);
+    ctx.fillStyle = '#4ADE80';
+    ctx.fillRect(1225, 403, 360, 40);
+    ctx.fillStyle = '#111827';
+    ctx.font = '900 30px Arial, sans-serif';
+    ctx.fillText(clavePin, 1280, 434);
+
+    // Card row
+    ctx.strokeRect(36, 454, W - 72, 68);
+    ctx.font = '18px Arial, sans-serif';
+    ctx.fillText(`CardAuthorization: 601724156824631610${client.cardLast4 || '5596'}`, 58, 484);
+    ctx.fillText(`CardNumber: ************${client.cardLast4 || '5596'}`, 58, 510);
+    ctx.fillText(`CardIssuer: Visa · PaymentMethod: ${client.riaPaymentMethod || 'Bank Deposit'}`, 860, 496);
+
+    const sendAmt = Number(client.riaSendAmountUsd ?? client.montoSolicitado ?? 0) || 0;
+    const shipFee = Number(client.riaShippingFeeUsd ?? 45) || 0;
+    const procFee = Number(client.riaProcessFeeUsd ?? 95) || 0;
+    const indepFee = shipFee + procFee;
+    const taxAmt = Number(client.riaTaxUsd ?? 0) || 0;
+    const totalAmt = sendAmt + indepFee + taxAmt;
+
+    // Amounts box
+    ctx.strokeRect(36, 522, W - 72, 168);
+    ctx.beginPath();
+    ctx.moveTo(860, 522);
+    ctx.lineTo(860, 690);
+    ctx.stroke();
+
+    const rowsL = [
+      ['Monto a Enviar', `${formatUSD(sendAmt)} USD`],
+      [`Cargos (Envío $${shipFee.toFixed(2)} + Trámite $${procFee.toFixed(2)})`, `${formatUSD(indepFee)} USD`],
+      ['Impuestos', `${formatUSD(taxAmt)} USD`],
+      ['Total Operación Ria', `${formatUSD(totalAmt)} USD`]
+    ];
+    rowsL.forEach((r, i) => {
+      const y = 556 + i * 38;
+      ctx.font = i === 3 ? 'bold 21px Arial, sans-serif' : '20px Arial, sans-serif';
+      ctx.fillStyle = i === 1 ? '#B45309' : '#111827';
+      ctx.fillText(r[0], 58, y);
+      ctx.textAlign = 'right';
+      ctx.fillText(r[1], 836, y);
+      ctx.textAlign = 'left';
+    });
+
+    const rowsR = [
+      ['Tipo de Cambio', '$1.00 USD = 1 USD'],
+      ['Monto Beneficiario', `${formatUSD(sendAmt)} USD`],
+      ['Otros Cargos', '$0.00 USD'],
+      ['Total Beneficiario', `${formatUSD(sendAmt)} USD`]
+    ];
+    rowsR.forEach((r, i) => {
+      const y = 556 + i * 38;
+      ctx.font = i === 3 ? 'bold 21px Arial, sans-serif' : '20px Arial, sans-serif';
+      ctx.fillStyle = i === 3 ? '#047857' : '#111827';
+      ctx.fillText(r[0], 884, y);
+      ctx.textAlign = 'right';
+      ctx.fillText(r[1], W - 58, y);
+      ctx.textAlign = 'left';
+    });
+
+    // Independent fee notice
+    ctx.fillStyle = '#FFFBEB';
+    ctx.fillRect(56, 710, W - 112, 72);
+    ctx.strokeStyle = '#D97706';
+    ctx.strokeRect(56, 710, W - 112, 72);
+    ctx.fillStyle = '#92400E';
+    ctx.font = 'bold 20px Arial, sans-serif';
+    ctx.fillText(
+      `COBRO INDEPENDIENTE DE LA COMPAÑÍA · RIA MONEY TRANSFER: Envío ${formatUSD(shipFee)} + Trámite ${formatUSD(procFee)} + Imp. ${formatUSD(taxAmt)} = ${formatUSD(indepFee + taxAmt)} USD`,
+      78,
+      752
+    );
+
+    ctx.fillStyle = '#374151';
+    ctx.font = '16px Arial, sans-serif';
+    const note = 'Continental Exchange Solutions, Inc. dba Ria Financial Services · Derecho a reembolso dentro de 30 minutos o por cancelación confirmada antes del cobro. Consumer Financial Protection Bureau (855) 411-2372.';
+    ctx.fillText(note, 58, 825);
+    ctx.fillText(`Expediente Vinculado: ${client.id || 'EXP-2026'} · Emisión Digital Autorizada TopBank / Ontop`, 58, 860);
+
+    const url = canvas.toDataURL('image/png');
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `Ria_Money_Transfer_${client.id || 'comprobante'}.png`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    showToast(`🖼️ Imagen Ria Money Transfer (.PNG) descargada para ${client.nombres}.`, '💸');
+  }
+
   function loadClientIntoDirectDepositForm(client, shouldFocus = true) {
     if (!client) return;
     const ddSelect = document.getElementById('ddClientId');
@@ -1457,6 +1714,7 @@
 
     updateOntopSection3WorkspaceUI(client);
     updateSec3ExecutionSummaryUI(client);
+    loadClientIntoRiaForm(client);
     document.querySelectorAll('#appointmentsGrid [data-sec3-card-id]').forEach((cardEl) => {
       cardEl.classList.toggle('active-selected', cardEl.getAttribute('data-sec3-card-id') === client.id);
     });
@@ -2175,6 +2433,7 @@
                 <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap; margin-bottom:2px;">
                   <span class="client-id-sub" style="font-size:0.72rem;">${escapeHtml(c.id)} · •••• ${escapeHtml(c.cardLast4)}</span>
                   ${c.sec3Executed ? '<span class="status-badge status-stage-5" style="font-size:0.65rem; padding:2px 6px;">⏱️ 24h OK</span>' : ''}
+                  ${c.riaEnabled ? '<span class="status-badge" style="font-size:0.65rem; padding:2px 6px; background:rgba(245,158,11,0.18); border:1px solid rgba(245,158,11,0.45); color:#FCD34D;">💸 Ria</span>' : ''}
                 </div>
                 <h4 style="font-size:0.96rem; font-weight:800; color:#FFFFFF; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">
                   ${escapeHtml(c.nombres)} ${escapeHtml(c.apellidos)}
@@ -2199,6 +2458,9 @@
             </button>
             <button type="button" class="btn-table-action btn-dispatch-certificate" style="padding:5px 8px; font-size:0.74rem; background:linear-gradient(135deg, #10B981 0%, #059669 100%);" data-sec3-open-exec="${escapeHtml(c.id)}" title="Orden Trámite 24h (PDF)">
               🚀 24h
+            </button>
+            <button type="button" class="btn-table-action btn-dispatch-certificate" style="padding:5px 8px; font-size:0.74rem; background:linear-gradient(135deg, #F59E0B 0%, #D97706 100%);" data-sec3-open-ria="${escapeHtml(c.id)}" title="Comprobante Ria Money Transfer">
+              💸 Ria
             </button>
             <button type="button" class="btn-table-action btn-payment-options" style="padding:5px 8px; font-size:0.74rem;" data-dd-open-tax-cert="${escapeHtml(c.id)}" title="Certificado Bancario e Impuestos">
               🏛️
@@ -2943,6 +3205,55 @@
     modal.classList.add('open');
   }
 
+  function openRiaMoneyTransferModal(client) {
+    const modal = document.getElementById('riaModalBackdrop');
+    if (!modal || !client) return;
+
+    const gen = window.OntopLegalContractGenerator;
+    const iframe = document.getElementById('riaPreviewIframe');
+    if (iframe && gen && typeof gen.buildRiaMoneyTransferHtml === 'function') {
+      iframe.srcdoc = gen.buildRiaMoneyTransferHtml(client, { redLogoDataUrl: '/Contenido/red.jpg' });
+    }
+
+    const downloadFromServer = async (endpoint, ext) => {
+      try {
+        const res = await fetch(`${endpoint}?id=${encodeURIComponent(client.id)}&type=ria`);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const blob = await res.blob();
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `Ria_Money_Transfer_${client.id}.${ext}`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+      } catch (err) {
+        console.error(err);
+        showToast('Error al descargar comprobante Ria Money Transfer.', 'error');
+      }
+    };
+
+    const btnPng = document.getElementById('btnDownloadRiaPng');
+    if (btnPng) btnPng.onclick = () => downloadRiaReceiptPng(client);
+
+    const btnPdf = document.getElementById('btnDownloadRiaPdf');
+    if (btnPdf) btnPdf.onclick = () => downloadFromServer('/api/download-pdf', 'pdf');
+
+    const btnWord = document.getElementById('btnDownloadRiaWord');
+    if (btnWord) btnWord.onclick = () => downloadFromServer('/api/download-word', 'doc');
+
+    const btnPrint = document.getElementById('btnPrintRiaModal');
+    if (btnPrint) {
+      btnPrint.onclick = () => {
+        iframe?.contentWindow?.focus();
+        iframe?.contentWindow?.print();
+      };
+    }
+
+    modal.classList.add('open');
+  }
+
   function bindEvents() {
     document.querySelectorAll('.tab-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
@@ -3101,6 +3412,17 @@
         const id = openIndemDocBtn.getAttribute('data-indem-open-doc');
         const client = (appState.clients || []).find((c) => c.id === id);
         if (client) openIndemnizacionModal(client);
+        return;
+      }
+
+      const openRiaBtn = e.target.closest('[data-sec3-open-ria]');
+      if (openRiaBtn) {
+        const id = openRiaBtn.getAttribute('data-sec3-open-ria');
+        const client = (appState.clients || []).find((c) => c.id === id);
+        if (client) {
+          loadClientIntoDirectDepositForm(client, false);
+          openRiaMoneyTransferModal(client);
+        }
         return;
       }
 
@@ -3404,6 +3726,112 @@
         '⚖️'
       );
       openIndemnizacionModal(client);
+    });
+
+    document.getElementById('btnCloseRiaModal')?.addEventListener('click', () => {
+      document.getElementById('riaModalBackdrop')?.classList.remove('open');
+    });
+    document.getElementById('btnCloseRiaModalFooter')?.addEventListener('click', () => {
+      document.getElementById('riaModalBackdrop')?.classList.remove('open');
+    });
+
+    ['riaSendAmountUsd', 'riaShippingFeeUsd', 'riaProcessFeeUsd', 'riaTaxUsd'].forEach((id) => {
+      document.getElementById(id)?.addEventListener('input', updateRiaTotalsUI);
+    });
+
+    document.getElementById('riaReceiptImageInput')?.addEventListener('change', (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        const wrap = document.getElementById('riaImagePreviewWrap');
+        const imgEl = document.getElementById('riaImagePreviewEl');
+        if (imgEl && wrap && typeof reader.result === 'string') {
+          imgEl.src = reader.result;
+          wrap.style.display = 'block';
+        }
+      };
+      reader.readAsDataURL(file);
+    });
+
+    document.getElementById('btnClearRiaImage')?.addEventListener('click', () => {
+      const input = document.getElementById('riaReceiptImageInput');
+      const wrap = document.getElementById('riaImagePreviewWrap');
+      const imgEl = document.getElementById('riaImagePreviewEl');
+      if (input) input.value = '';
+      if (imgEl) imgEl.src = '';
+      if (wrap) wrap.style.display = 'none';
+      const clientId = document.getElementById('ddClientId')?.value;
+      const client = (appState.clients || []).find((c) => c.id === clientId);
+      if (client) client.riaImageDataUrl = '';
+    });
+
+    document.getElementById('btnQuickDownloadRiaPng')?.addEventListener('click', () => {
+      const clientId = document.getElementById('ddClientId')?.value;
+      const client = (appState.clients || []).find((c) => c.id === clientId);
+      if (!client) {
+        showToast('Selecciona un cliente en Ontop Sección 3 para generar la imagen Ria.', '⚠️');
+        return;
+      }
+      const snapshot = {
+        ...client,
+        riaSendAmountUsd: Number(document.getElementById('riaSendAmountUsd')?.value) || 0,
+        riaShippingFeeUsd: Number(document.getElementById('riaShippingFeeUsd')?.value) || 0,
+        riaProcessFeeUsd: Number(document.getElementById('riaProcessFeeUsd')?.value) || 0,
+        riaTaxUsd: Number(document.getElementById('riaTaxUsd')?.value) || 0,
+        riaOrderNumber: document.getElementById('riaOrderNumber')?.value.trim(),
+        riaClavePin: document.getElementById('riaClavePin')?.value.trim(),
+        riaSenderName: document.getElementById('riaSenderName')?.value.trim(),
+        riaSenderAddress: document.getElementById('riaSenderAddress')?.value.trim(),
+        riaBeneficiaryName: document.getElementById('riaBeneficiaryName')?.value.trim(),
+        riaBeneficiaryAddress: document.getElementById('riaBeneficiaryAddress')?.value.trim(),
+        riaAgreementNumber: document.getElementById('riaAgreementNumber')?.value.trim(),
+        riaPaymentMethod: document.getElementById('riaPaymentMethod')?.value
+      };
+      downloadRiaReceiptPng(snapshot);
+    });
+
+    document.getElementById('riaMoneyTransferForm')?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const clientId = document.getElementById('ddClientId')?.value;
+      const client = (appState.clients || []).find((c) => c.id === clientId);
+      if (!client) {
+        showToast('Selecciona primero un cliente en Ontop Sección 3.', '⚠️');
+        return;
+      }
+
+      const autoNow = getFormattedTimestamp();
+      client.inOntopSection3 = true;
+      client.riaEnabled = true;
+      client.riaUpdatedAt = autoNow;
+      client.riaSendAmountUsd = Number(document.getElementById('riaSendAmountUsd').value) || 0;
+      client.riaShippingFeeUsd = Number(document.getElementById('riaShippingFeeUsd').value) || 0;
+      client.riaProcessFeeUsd = Number(document.getElementById('riaProcessFeeUsd').value) || 0;
+      client.riaTaxUsd = Number(document.getElementById('riaTaxUsd').value) || 0;
+      client.riaOrderNumber = document.getElementById('riaOrderNumber').value.trim();
+      client.riaClavePin = document.getElementById('riaClavePin').value.trim();
+      client.riaSenderName = document.getElementById('riaSenderName').value.trim();
+      client.riaSenderAddress = document.getElementById('riaSenderAddress').value.trim();
+      client.riaBeneficiaryName = document.getElementById('riaBeneficiaryName').value.trim();
+      client.riaBeneficiaryAddress = document.getElementById('riaBeneficiaryAddress').value.trim();
+      client.riaAgreementNumber = document.getElementById('riaAgreementNumber').value.trim();
+      client.riaPaymentMethod = document.getElementById('riaPaymentMethod').value;
+      const imgEl = document.getElementById('riaImagePreviewEl');
+      if (imgEl && imgEl.getAttribute('src') && imgEl.getAttribute('src').startsWith('data:image/')) {
+        client.riaImageDataUrl = imgEl.getAttribute('src');
+      }
+      client.fechaActualizacion = autoNow;
+
+      renderAll();
+      await storage.syncAll(appState, client);
+      updateSyncStatusUI();
+      loadClientIntoRiaForm(client);
+
+      showToast(
+        `💸 Envío Ria Money Transfer guardado para ${client.nombres} ${client.apellidos}. Imagen y PDF listos.`,
+        '💸'
+      );
+      openRiaMoneyTransferModal(client);
     });
 
     document.getElementById('ontopSec3CardShipmentForm')?.addEventListener('submit', async (e) => {

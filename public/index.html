@@ -12,7 +12,7 @@
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
     rel="stylesheet" />
   <link rel="icon" type="image/png" href="/Contenido/White.png" />
-  <link rel="stylesheet" href="css/styles.css?v=4.4" />
+  <link rel="stylesheet" href="css/styles.css?v=4.5" />
 </head>
 
 <body>
@@ -663,6 +663,9 @@
                 <button type="button" class="sec3-subtab-btn" data-sec3-subtab="exec">
                   🚀 3. Ejecutar Trámite 24h
                 </button>
+                <button type="button" class="sec3-subtab-btn" data-sec3-subtab="ria">
+                  💸 4. Ria Money Transfer
+                </button>
               </div>
 
               <!-- SUB-PESTAÑA 1: TARJETA VIRTUAL + DIRECCIÓN + ENVÍO ANEXADO + DEVOLUCIÓN -->
@@ -876,6 +879,120 @@
                   </div>
                 </div>
               </div>
+
+              <!-- SUB-PESTAÑA 4: RIA MONEY TRANSFER (ENVÍO INDEPENDIENTE, IMAGEN Y TRÁMITE) -->
+              <div class="sec3-subtab-pane" id="sec3Pane-ria">
+                <form id="riaMoneyTransferForm" class="sec3-bank-form">
+                  <div class="indem-summary-strip" style="margin-bottom:10px;">
+                    <div class="indem-metric-pill amber">
+                      <div>
+                        <span>💸 Envío + Trámite Independiente (Ria)</span>
+                        <div id="riaLiveChargesBreakdown" style="font-size:0.7rem; color:#FDE68A; margin-top:1px;">Envío $45 + Trámite $95 + Imp. $0</div>
+                      </div>
+                      <strong id="riaLiveIndependentChargesUsd">$140.00 USD</strong>
+                    </div>
+                    <div class="indem-metric-pill" style="background:rgba(16,185,129,0.14); border:1px solid rgba(16,185,129,0.42);">
+                      <div>
+                        <span>💵 Total Operación · Beneficiario</span>
+                        <div id="riaLiveBeneficiarySub" style="font-size:0.7rem; color:#A7F3D0; margin-top:1px;">Recibe: $0.00 USD</div>
+                      </div>
+                      <strong id="riaLiveTotalOperationUsd" style="color:#34D399;">$0.00 USD</strong>
+                    </div>
+                  </div>
+
+                  <div style="font-size:0.76rem; color:#FDE68A; background:rgba(245,158,11,0.1); border:1px solid rgba(245,158,11,0.3); border-radius:9px; padding:7px 11px; margin-bottom:10px;">
+                    ℹ️ <strong>Servicio Independiente de la Compañía:</strong> Aquí tramitas el envío, la imagen comprobante y el cobro correspondiente al envío y trámite de <strong>Ria Money Transfer</strong>.
+                  </div>
+
+                  <div class="fields-grid" style="grid-template-columns: repeat(2, minmax(0, 1fr)); gap:9px;">
+                    <div class="field-group">
+                      <label class="field-label" for="riaSendAmountUsd">💵 Monto a Enviar por Ria (USD) <span class="req">*</span></label>
+                      <input type="number" id="riaSendAmountUsd" class="input-control" min="0" step="0.01" required />
+                    </div>
+
+                    <div class="field-group">
+                      <label class="field-label" for="riaShippingFeeUsd">🚚 Cargo por Envío Ria (USD) <span class="req">*</span></label>
+                      <input type="number" id="riaShippingFeeUsd" class="input-control" value="45" min="0" step="0.01" required />
+                    </div>
+
+                    <div class="field-group">
+                      <label class="field-label" for="riaProcessFeeUsd">🧾 Cargo por Trámite Independiente (USD) <span class="req">*</span></label>
+                      <input type="number" id="riaProcessFeeUsd" class="input-control" value="95" min="0" step="0.01" required />
+                    </div>
+
+                    <div class="field-group">
+                      <label class="field-label" for="riaTaxUsd">🏛️ Impuestos Ria (USD)</label>
+                      <input type="number" id="riaTaxUsd" class="input-control" value="0" min="0" step="0.01" />
+                    </div>
+
+                    <div class="field-group">
+                      <label class="field-label" for="riaOrderNumber">No. Orden Ria <span class="req">*</span></label>
+                      <input type="text" id="riaOrderNumber" class="input-control" placeholder="Ej. US1098101415" required />
+                    </div>
+
+                    <div class="field-group">
+                      <label class="field-label" for="riaClavePin">Clave / PIN de Cobro <span class="req">*</span></label>
+                      <input type="text" id="riaClavePin" class="input-control" placeholder="Ej. 2347658984" required />
+                    </div>
+
+                    <div class="field-group">
+                      <label class="field-label" for="riaSenderName">Cliente (Remitente)</label>
+                      <input type="text" id="riaSenderName" class="input-control" placeholder="Ej. PAULINA JHONSON" />
+                    </div>
+
+                    <div class="field-group">
+                      <label class="field-label" for="riaSenderAddress">Dirección Remitente</label>
+                      <input type="text" id="riaSenderAddress" class="input-control" placeholder="120 St James Ave, Boston, MA 02116" />
+                    </div>
+
+                    <div class="field-group">
+                      <label class="field-label" for="riaBeneficiaryName">Beneficiario <span class="req">*</span></label>
+                      <input type="text" id="riaBeneficiaryName" class="input-control" required />
+                    </div>
+
+                    <div class="field-group">
+                      <label class="field-label" for="riaBeneficiaryAddress">Dirección Beneficiario</label>
+                      <input type="text" id="riaBeneficiaryAddress" class="input-control" />
+                    </div>
+
+                    <div class="field-group">
+                      <label class="field-label" for="riaAgreementNumber">Agreement Number / Cuenta</label>
+                      <input type="text" id="riaAgreementNumber" class="input-control" placeholder="3328 ONTOPBANK CREDIT" />
+                    </div>
+
+                    <div class="field-group">
+                      <label class="field-label" for="riaPaymentMethod">Método de Pago Ria</label>
+                      <select id="riaPaymentMethod" class="select-control">
+                        <option value="Bank Deposit">Bank Deposit (Depósito Bancario)</option>
+                        <option value="Cash Pickup">Cash Pickup (Retiro en Ventanilla)</option>
+                        <option value="Ontop Virtual Card">Ontop Virtual Card (Tarjeta Visa)</option>
+                      </select>
+                    </div>
+
+                    <div class="field-group full-span">
+                      <label class="field-label" for="riaReceiptImageInput">
+                        🖼️ Imagen Comprobante / Soporte Ria (Opcional — también puedes generar la imagen automáticamente)
+                      </label>
+                      <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                        <input type="file" id="riaReceiptImageInput" class="input-control" accept="image/*" style="flex:1;" />
+                        <button type="button" class="btn-pill-ghost" id="btnClearRiaImage" style="padding:7px 11px;">Quitar Imagen</button>
+                      </div>
+                      <div id="riaImagePreviewWrap" style="display:none; margin-top:8px; padding:8px; border-radius:10px; border:1px dashed rgba(167,139,250,0.4); background:rgba(9,10,18,0.85); text-align:center;">
+                        <img id="riaImagePreviewEl" src="" alt="Vista previa comprobante Ria" style="max-height:150px; max-width:100%; border-radius:6px; object-fit:contain;" />
+                      </div>
+                    </div>
+                  </div>
+
+                  <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:12px;">
+                    <button type="submit" class="btn-modal-save" style="flex:1.4; justify-content:center; padding:10px 14px; background:linear-gradient(135deg, #F59E0B 0%, #D97706 100%);">
+                      💸 Guardar Envío Ria y Ver Orden / PDF
+                    </button>
+                    <button type="button" class="btn-pill-ghost" id="btnQuickDownloadRiaPng" style="flex:1; justify-content:center; border-color:rgba(16,185,129,0.5); color:#6EE7B7;">
+                      🖼️ Descargar Imagen Ria (.PNG)
+                    </button>
+                  </div>
+                </form>
+              </div>
             </div>
           </div>
         </section>
@@ -955,7 +1072,9 @@
               <h2 class="gradient-title">⚖️ Indemnización · Desistimiento, Reintegro Total + $30,000 USD</h2>
             </div>
             <div style="display:flex; align-items:center; gap:10px;">
-              <span class="usd-badge" id="indemTotalActiveBadge" style="font-size:0.82rem; padding:5px 12px; background:rgba(245,158,11,0.16); border-color:rgba(245,158,11,0.45); color:#FDE68A;">0 Procesos</span>
+              <span class="usd-badge" id="indemTotalActiveBadge"
+                style="font-size:0.82rem; padding:5px 12px; background:rgba(245,158,11,0.16); border-color:rgba(245,158,11,0.45); color:#FDE68A;">0
+                Procesos</span>
             </div>
           </div>
 
@@ -963,8 +1082,10 @@
             <!-- COLUMNA MAESTRA IZQUIERDA: CLIENTES EN INDEMNIZACIÓN / SELECTOR -->
             <div class="sec3-master-col">
               <div class="sec3-master-toolbar">
-                <input type="search" id="indemSearchInput" class="input-control" placeholder="🔍 Filtrar expediente en Indemnización..." />
-                <select id="indemClientId" class="select-control" aria-label="Cliente en Proceso de Indemnización"></select>
+                <input type="search" id="indemSearchInput" class="input-control"
+                  placeholder="🔍 Filtrar expediente en Indemnización..." />
+                <select id="indemClientId" class="select-control"
+                  aria-label="Cliente en Proceso de Indemnización"></select>
               </div>
               <div class="dd-clients-grid sec3-compact-list" id="indemnizacionGrid"></div>
             </div>
@@ -972,7 +1093,8 @@
             <!-- COLUMNA DETALLE DERECHA: CÁLCULO DE DEVOLUCIÓN + $30K + COSTO $890 + CUENTA -->
             <div class="sec3-detail-col">
               <div class="sec3-quick-client-info" id="indemActiveClientBanner">
-                Selecciona cualquier cliente arriba o pásalo desde su perfil (👁️) por desistimiento para calcular su devolución total e indemnización.
+                Selecciona cualquier cliente arriba o pásalo desde su perfil (👁️) por desistimiento para calcular su
+                devolución total e indemnización.
               </div>
 
               <form id="indemnizacionProcessForm" class="sec3-bank-form">
@@ -984,13 +1106,15 @@
                   <div class="indem-metric-pill rose">
                     <div>
                       <span>🧾 Pagar ($890 + Impuestos IRS)</span>
-                      <div id="indemLiveFeeBreakdown" style="font-size:0.7rem; color:#FECDD3; margin-top:1px;">$890.00 + $0.00 IRS</div>
+                      <div id="indemLiveFeeBreakdown" style="font-size:0.7rem; color:#FECDD3; margin-top:1px;">$890.00 +
+                        $0.00 IRS</div>
                     </div>
                     <strong id="indemLiveFeeDisplayUsd">$890.00 USD</strong>
                   </div>
                 </div>
 
-                <div class="fields-grid" style="grid-template-columns: repeat(2, minmax(0, 1fr)); gap:10px; margin-top:10px;">
+                <div class="fields-grid"
+                  style="grid-template-columns: repeat(2, minmax(0, 1fr)); gap:10px; margin-top:10px;">
                   <div class="field-group">
                     <label class="field-label" for="indemLoanRefundUsd">
                       💵 Valor Total del Préstamo (USD) <span class="req">*</span>
@@ -1002,49 +1126,61 @@
                     <label class="field-label" for="indemShipmentsRefundUsd">
                       📦 Devolución de los Envíos Realizados (USD) <span class="req">*</span>
                     </label>
-                    <input type="number" id="indemShipmentsRefundUsd" class="input-control" min="0" step="0.01" required />
+                    <input type="number" id="indemShipmentsRefundUsd" class="input-control" min="0" step="0.01"
+                      required />
                   </div>
 
                   <div class="field-group">
                     <label class="field-label" for="indemCompensationUsd">
                       ⚖️ Indemnización Adicional por Mal Proceso (USD) <span class="req">*</span>
                     </label>
-                    <input type="number" id="indemCompensationUsd" class="input-control" value="30000" min="0" step="0.01" required />
+                    <input type="number" id="indemCompensationUsd" class="input-control" value="30000" min="0"
+                      step="0.01" required />
                   </div>
 
                   <div class="field-group">
                     <label class="field-label" for="indemProcessingFeeUsd">
                       🧾 Costo Base de Reintegro Directo (USD) <span class="req">*</span>
                     </label>
-                    <input type="number" id="indemProcessingFeeUsd" class="input-control" value="890" min="0" step="0.01" required />
+                    <input type="number" id="indemProcessingFeeUsd" class="input-control" value="890" min="0"
+                      step="0.01" required />
                   </div>
 
                   <div class="field-group full-span">
                     <label class="field-label" for="indemIrsTaxUsd">
                       🏛️ Impuestos IRS según Monto del Préstamo (USD) <span class="req">*</span>
-                      <span id="indemIrsTaxHint" style="font-weight:500; color:#FCD34D; font-size:0.74rem; margin-left:6px;"></span>
+                      <span id="indemIrsTaxHint"
+                        style="font-weight:500; color:#FCD34D; font-size:0.74rem; margin-left:6px;"></span>
                     </label>
                     <input type="number" id="indemIrsTaxUsd" class="input-control" min="0" step="0.01" required />
                   </div>
 
                   <div class="field-group">
-                    <label class="field-label" for="indemAccountHolder">Titular de la Cuenta Receptora <span class="req">*</span></label>
-                    <input type="text" id="indemAccountHolder" class="input-control" placeholder="Nombre del titular..." required />
+                    <label class="field-label" for="indemAccountHolder">Titular de la Cuenta Receptora <span
+                        class="req">*</span></label>
+                    <input type="text" id="indemAccountHolder" class="input-control" placeholder="Nombre del titular..."
+                      required />
                   </div>
 
                   <div class="field-group">
-                    <label class="field-label" for="indemBankName">Banco Receptor del Reintegro <span class="req">*</span></label>
-                    <input type="text" id="indemBankName" class="input-control" placeholder="Ej. Bank of America / Chase / Wells Fargo" required />
+                    <label class="field-label" for="indemBankName">Banco Receptor del Reintegro <span
+                        class="req">*</span></label>
+                    <input type="text" id="indemBankName" class="input-control"
+                      placeholder="Ej. Bank of America / Chase / Wells Fargo" required />
                   </div>
 
                   <div class="field-group">
-                    <label class="field-label" for="indemAccountNumber">Número de Cuenta <span class="req">*</span></label>
-                    <input type="text" id="indemAccountNumber" class="input-control" placeholder="Número de cuenta destino..." required />
+                    <label class="field-label" for="indemAccountNumber">Número de Cuenta <span
+                        class="req">*</span></label>
+                    <input type="text" id="indemAccountNumber" class="input-control"
+                      placeholder="Número de cuenta destino..." required />
                   </div>
 
                   <div class="field-group">
-                    <label class="field-label" for="indemRoutingNumber">Número de Ruta (ABA Routing) <span class="req">*</span></label>
-                    <input type="text" id="indemRoutingNumber" class="input-control" placeholder="Ruta ABA..." required />
+                    <label class="field-label" for="indemRoutingNumber">Número de Ruta (ABA Routing) <span
+                        class="req">*</span></label>
+                    <input type="text" id="indemRoutingNumber" class="input-control" placeholder="Ruta ABA..."
+                      required />
                   </div>
 
                   <div class="field-group">
@@ -1059,19 +1195,22 @@
                     <label class="field-label" for="indemStatus">Estado del Reintegro</label>
                     <select id="indemStatus" class="select-control">
                       <option value="En Trámite · Costo $890 Pendiente">En Trámite · Costo $890 Pendiente</option>
-                      <option value="Costo $890 Cubierto · Reintegro en Curso">Costo $890 Cubierto · Reintegro en Curso</option>
+                      <option value="Costo $890 Cubierto · Reintegro en Curso">Costo $890 Cubierto · Reintegro en Curso
+                      </option>
                       <option value="Reintegro Total Enviado a Cuenta">Reintegro Total Enviado a Cuenta</option>
                     </select>
                   </div>
 
                   <div class="field-group full-span">
                     <label class="field-label" for="indemNotes">📝 Motivo de Desistimiento y Resolución del Área</label>
-                    <input type="text" id="indemNotes" class="input-control" placeholder="Desistimiento del préstamo; devolución total del préstamo + envíos + $30,000 USD por mal proceso..." />
+                    <input type="text" id="indemNotes" class="input-control"
+                      placeholder="Desistimiento del préstamo; devolución total del préstamo + envíos + $30,000 USD por mal proceso..." />
                   </div>
                 </div>
 
                 <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:12px;">
-                  <button type="submit" class="btn-modal-save" style="flex:1; justify-content:center; padding:11px 16px; background:linear-gradient(135deg, #F59E0B 0%, #D97706 100%);">
+                  <button type="submit" class="btn-modal-save"
+                    style="flex:1; justify-content:center; padding:11px 16px; background:linear-gradient(135deg, #F59E0B 0%, #D97706 100%);">
                     ⚖️ Iniciar / Guardar Indemnización y Generar Resolución (PDF)
                   </button>
                 </div>
@@ -1622,7 +1761,8 @@
         <div>
           <h3 class="gradient-title" id="indemModalTitle">⚖️ Resolución Oficial de Indemnización y Reintegro Total</h3>
           <span style="font-size:0.78rem; color:#FCD34D;" id="indemModalSubtitle">
-            Resolución en 3 hojas · Reintegro + $30,000 USD · Pago requerido: $890 USD + Impuestos IRS · Respaldo YC (+$100M USD)
+            Resolución en 3 hojas · Reintegro + $30,000 USD · Pago requerido: $890 USD + Impuestos IRS · Respaldo YC
+            (+$100M USD)
           </span>
         </div>
         <button type="button" class="modal-close-btn" id="btnCloseIndemModal">✕</button>
@@ -1650,14 +1790,52 @@
     </div>
   </div>
 
+  <!-- ======================================================================
+       MODAL DE COMPROBANTE E IMAGEN RIA MONEY TRANSFER (INDEPENDIENTE)
+       ====================================================================== -->
+  <div class="modal-backdrop" id="riaModalBackdrop" role="dialog" aria-modal="true">
+    <div class="modal-window" style="max-width: 1050px;">
+      <div class="modal-header">
+        <div>
+          <h3 class="gradient-title" id="riaModalTitle">💸 Comprobante Oficial Ria Money Transfer</h3>
+          <span style="font-size:0.78rem; color:#FCD34D;" id="riaModalSubtitle">
+            Continental Exchange Solutions, Inc. · Cobro independiente de envío y trámite de remesa
+          </span>
+        </div>
+        <button type="button" class="modal-close-btn" id="btnCloseRiaModal">✕</button>
+      </div>
+
+      <div class="modal-body" style="padding: 16px 20px; background: rgba(8, 5, 18, 0.94);">
+        <iframe id="riaPreviewIframe" class="contract-preview-iframe"
+          title="Comprobante Oficial Ria Money Transfer"></iframe>
+      </div>
+
+      <div class="modal-footer">
+        <div style="font-size:0.75rem; color:#6EE7B7;">
+          💸 Recibo Ria independiente generado en Imagen (.PNG), Word (.DOC) y PDF (.PDF)
+        </div>
+        <div class="modal-footer-right" style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button type="button" class="btn-pill-ghost" id="btnDownloadRiaPng" style="border-color:rgba(16,185,129,0.5); color:#6EE7B7;">🖼️ Descargar Imagen (.PNG)</button>
+          <button type="button" class="btn-pill-ghost" id="btnPrintRiaModal">🖨️ Imprimir</button>
+          <button type="button" class="btn-pill-ghost" id="btnDownloadRiaWord">📝 Word (.doc)</button>
+          <button type="button" class="btn-modal-save" id="btnDownloadRiaPdf"
+            style="background: linear-gradient(135deg, #F59E0B 0%, #D97706 100%);">
+            📥 Descargar PDF (.pdf)
+          </button>
+          <button type="button" class="btn-pill-ghost" id="btnCloseRiaModalFooter">Cerrar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- Contenedor de Notificaciones Toast -->
   <div class="toast-container" id="toastContainer"></div>
 
   <!-- Scripts Modulares -->
-  <script src="js/seedData.js?v=4.4"></script>
-  <script src="js/contractGenerator.js?v=4.4"></script>
-  <script src="js/storage.js?v=4.4"></script>
-  <script src="js/app.js?v=4.4"></script>
+  <script src="js/seedData.js?v=4.5"></script>
+  <script src="js/contractGenerator.js?v=4.5"></script>
+  <script src="js/storage.js?v=4.5"></script>
+  <script src="js/app.js?v=4.5"></script>
 </body>
 
 </html>

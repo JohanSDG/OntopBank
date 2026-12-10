@@ -2769,6 +2769,249 @@
     return pdf;
   }
 
+  function buildRiaMoneyTransferHtml(client, options = {}) {
+    const c = client || {};
+    const fullName = `${c.nombres || 'BENEFICIARIO'} ${c.apellidos || ''}`.trim().toUpperCase();
+    const beneficiaryAddress = c.riaBeneficiaryAddress || c.residencia || 'Estados Unidos';
+    const beneficiaryName = (c.riaBeneficiaryName || fullName).toUpperCase();
+    const senderName = (c.riaSenderName || 'PAULINA JHONSON').toUpperCase();
+    const senderAddress = c.riaSenderAddress || '120 St James Ave, Boston, MA 02116, EE. UU';
+
+    const orderNo = c.riaOrderNumber || `US1098${String(c.id || '101415').replace(/[^0-9]/g, '').slice(-6).padStart(6, '0')}`;
+    const operatorName = c.riaOperator || 'Ria M';
+    const accountRef = c.riaAccountRef || '0011-0276-0200536497';
+    const transferDate = c.riaTransferDate || new Date().toLocaleString('en-US', { month: '2-digit', day: '2-digit', year: 'numeric', hour: 'numeric', minute: '2-digit' });
+    const availableDate = c.riaAvailableDate || transferDate;
+    const agreementNo = c.riaAgreementNumber || '3328 ONTOPBANK CREDIT.';
+    const clavePin = c.riaClavePin || '2347658984';
+
+    const cardLast4 = c.cardLast4 || '5596';
+    const cardAuth = c.riaCardAuth || `601724156824631610${cardLast4}`;
+    const cardNumber = `************${cardLast4}`;
+    const cardIssuer = c.riaCardIssuer || 'Visa';
+    const paymentMethod = c.riaPaymentMethod || 'Bank Deposit';
+    const paymentTypeLabel = c.riaPaymentTypeLabel || 'Signature Debit Card';
+
+    const sendAmountUsd = Number(c.riaSendAmountUsd ?? c.montoSolicitado ?? 0) || 0;
+    const shippingFeeUsd = Number(c.riaShippingFeeUsd ?? 45) || 0;
+    const processFeeUsd = Number(c.riaProcessFeeUsd ?? 95) || 0;
+    const independentChargesUsd = shippingFeeUsd + processFeeUsd;
+    const taxUsd = Number(c.riaTaxUsd ?? 0) || 0;
+    const totalPaidUsd = sendAmountUsd + independentChargesUsd + taxUsd;
+    const beneficiaryTotalUsd = sendAmountUsd;
+    const attachmentImg = options.riaImageDataUrl || c.riaImageDataUrl || '';
+
+    return `<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Ria Money Transfer · Orden ${esc(orderNo)} - ${esc(beneficiaryName)}</title>
+  <style>
+    @page { size: letter portrait; margin: 0; }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+    body { font-family: Arial, 'Segoe UI', sans-serif; background: #E2E8F0; color: #111827; font-size: 10px; line-height: 1.32; }
+    .ria-sheet {
+      position: relative; width: 8.5in; min-height: 11in; margin: 10px auto; background: #FFFFFF;
+      padding: 0.36in 0.44in; box-shadow: 0 10px 30px rgba(0,0,0,0.22); overflow: hidden;
+    }
+    .ria-frame { border: 1.4px solid #374151; position: relative; background: #FFFFFF; }
+    .ria-top-grid { display: grid; grid-template-columns: 1.35fr 1fr; border-bottom: 1.2px solid #374151; }
+    .ria-brand-cell { padding: 7px 10px; border-right: 1.2px solid #374151; }
+    .ria-right-cell { padding: 6px 10px; text-align: center; }
+    .ria-logo { font-family: 'Arial Black', Arial, sans-serif; font-size: 26px; font-weight: 900; letter-spacing: -1.5px; color: #111827; display: inline-block; margin-right: 10px; vertical-align: middle; }
+    .ria-highlight { background: #4ADE80; padding: 1px 6px; font-weight: 700; display: inline-block; border-radius: 2px; }
+    .ria-meta-strip { display: grid; grid-template-columns: 1fr 1fr 1.2fr; border-bottom: 1.2px solid #374151; font-size: 10.5px; font-weight: 700; background: #F9FAFB; }
+    .ria-meta-strip > div { padding: 4px 8px; border-right: 1px solid #9CA3AF; }
+    .ria-meta-strip > div:last-child { border-right: none; text-align: right; }
+    .ria-watermark-zone { position: relative; border-bottom: 1.2px solid #374151; }
+    .ria-watermark-text {
+      position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+      font-size: 54px; font-weight: 900; letter-spacing: 14px; color: rgba(156, 163, 175, 0.25);
+      pointer-events: none; user-select: none;
+    }
+    .ria-dates-row { display: grid; grid-template-columns: 1fr 1fr; padding: 5px 8px 2px; font-size: 10px; position: relative; z-index: 1; }
+    .ria-parties-row { display: grid; grid-template-columns: 1fr 1fr; padding: 6px 8px 10px; position: relative; z-index: 1; gap: 12px; }
+    .ria-agree-row { display: grid; grid-template-columns: 1.45fr 0.6fr 0.95fr; border-bottom: 1.2px solid #374151; align-items: stretch; }
+    .ria-agree-row > div { padding: 6px 8px; border-right: 1.2px solid #374151; display: flex; align-items: center; }
+    .ria-agree-row > div:last-child { border-right: none; justify-content: center; background: #F0FDF4; }
+    .ria-card-row { display: grid; grid-template-columns: 1fr 1fr 0.8fr 1.2fr; border-bottom: 1.2px solid #374151; font-size: 9.5px; }
+    .ria-card-row > div { padding: 4px 7px; border-right: 1px solid #9CA3AF; }
+    .ria-card-row > div:last-child { border-right: none; }
+    .ria-amounts-wrap { display: grid; grid-template-columns: 1fr 1fr; border-bottom: 1.2px solid #374151; }
+    .ria-amt-table { width: 100%; border-collapse: collapse; font-size: 10px; }
+    .ria-amt-table td { padding: 4px 8px; border-bottom: 1px solid #9CA3AF; border-right: 1px solid #9CA3AF; }
+    .ria-amt-table tr:last-child td { border-bottom: none; font-weight: 800; background: #F8FAFC; }
+    .ria-indep-box {
+      margin: 8px 0; padding: 7px 10px; border: 1.4px solid #D97706; background: #FFFBEB; border-radius: 6px;
+      display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: 9.4px;
+    }
+    .ria-legal-copy { padding: 8px 10px; font-size: 8.6px; color: #1F2937; text-align: justify; line-height: 1.35; }
+    .ria-attached-box { margin-top: 8px; border: 1.2px dashed #6B7280; border-radius: 6px; padding: 6px; text-align: center; background: #F9FAFB; }
+    .ria-attached-box img { max-width: 100%; max-height: 220px; object-fit: contain; border-radius: 4px; }
+    @media print { body { background: #FFFFFF; } .ria-sheet { margin: 0; box-shadow: none; } }
+  </style>
+</head>
+<body>
+  <section class="ria-sheet">
+    <div class="ria-frame">
+      <div class="ria-top-grid">
+        <div class="ria-brand-cell">
+          <div>
+            <span class="ria-logo">ria</span>
+            <strong style="font-size:11.5px;">Continental Exchange Solutions, Inc. dba Ria Financial Services</strong>
+          </div>
+          <div style="margin-top:4px; font-size:9.8px;">
+            Tel: <span class="ria-highlight">1 (351) 203 5714</span> &nbsp; Fax: <span class="ria-highlight">1 (351) 203 5714</span>
+          </div>
+        </div>
+        <div class="ria-right-cell">
+          <div style="font-size:11px; font-weight:700;">Ria Money Transfer.COM</div>
+          <div style="margin:3px 0; font-size:10px;">
+            TEL: <span class="ria-highlight">1 (351) 203 5714</span>
+          </div>
+          <div style="font-size:10.5px; font-weight:700; letter-spacing:0.04em;">AGENTE AUTORIZADO</div>
+        </div>
+      </div>
+
+      <div class="ria-meta-strip">
+        <div>No. Orden: ${esc(orderNo)}</div>
+        <div style="text-align:center;">Operador: ${esc(operatorName)}</div>
+        <div>CUENTA: ${esc(accountRef)}</div>
+      </div>
+
+      <div class="ria-watermark-zone">
+        <div class="ria-watermark-text">REIMPRESIÓN</div>
+        <div class="ria-dates-row">
+          <div>
+            <strong>Fecha de Transferencia:</strong> ${esc(transferDate)}
+            <div style="padding-left:38px; color:#374151;">dfi &nbsp; TrackYourOrderRiaMT</div>
+          </div>
+          <div style="text-align:right;">
+            <strong>Fecha Disponible:</strong> ${esc(availableDate)}
+            <div style="font-size:9.3px;">(Puede estar disponible antes del tiempo estimado)</div>
+          </div>
+        </div>
+
+        <div class="ria-parties-row">
+          <div>
+            <div style="font-weight:800; font-size:10px; margin-bottom:3px;">CLIENTE (REMITENTE)</div>
+            <div style="font-weight:700;">${esc(senderName)}</div>
+            <div>${esc(senderAddress)}</div>
+          </div>
+          <div>
+            <div style="font-weight:800; font-size:10px; margin-bottom:3px;">BENEFICIARIO</div>
+            <div style="font-weight:700;">${esc(beneficiaryName)}</div>
+            <div>${esc(beneficiaryAddress)} · Exp: ${esc(c.id || 'EXP-2026')}</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ria-agree-row">
+        <div style="font-size:12px; font-weight:800;">Agreement Number – ${esc(agreementNo)}</div>
+        <div style="justify-content:center; font-size:11.5px; font-weight:700;">Clave</div>
+        <div><span class="ria-highlight" style="font-size:15px; letter-spacing:1px; padding:3px 10px;">${esc(clavePin)}</span></div>
+      </div>
+
+      <div class="ria-card-row">
+        <div><div>CardAutorization</div><strong>${esc(cardAuth)}</strong></div>
+        <div><div>CardNumber</div><strong>${esc(cardNumber)}</strong></div>
+        <div><div>CardIssuer</div><strong>${esc(cardIssuer)}</strong></div>
+        <div><div>PaymentMethod: ${esc(paymentTypeLabel)}</div><div><strong>Método de pago:</strong> ${esc(paymentMethod)}</div></div>
+      </div>
+
+      <div class="ria-amounts-wrap">
+        <table class="ria-amt-table">
+          <tr><td>Monto</td><td style="text-align:right; font-weight:700;">${formatMoney(sendAmountUsd)}</td><td style="width:42px; font-weight:700;">USD</td></tr>
+          <tr><td>Cargos (Envío $${formatMoney(shippingFeeUsd)} + Trámite $${formatMoney(processFeeUsd)})</td><td style="text-align:right; font-weight:700; color:#B45309;">${formatMoney(independentChargesUsd)}</td><td style="font-weight:700;">USD</td></tr>
+          <tr><td>Impuestos</td><td style="text-align:right;">${formatMoney(taxUsd)}</td><td style="font-weight:700;">USD</td></tr>
+          <tr><td>Total Operación Ria</td><td style="text-align:right;">${formatMoney(totalPaidUsd)}</td><td>USD</td></tr>
+        </table>
+        <table class="ria-amt-table">
+          <tr><td colspan="3" style="font-weight:700;">Tipo de Cambio &nbsp; $1.00 USD = 1 USD</td></tr>
+          <tr><td>Monto a Entregar</td><td style="text-align:right; font-weight:700;">${formatMoney(beneficiaryTotalUsd)}</td><td style="width:42px; font-weight:700; border-right:none;">USD</td></tr>
+          <tr><td>Otros Cargos</td><td style="text-align:right;">0.00</td><td style="font-weight:700; border-right:none;">USD</td></tr>
+          <tr><td>Total Beneficiario</td><td style="text-align:right;">${formatMoney(beneficiaryTotalUsd)}</td><td style="border-right:none;">USD</td></tr>
+        </table>
+      </div>
+
+      <div class="ria-legal-copy">
+        <div class="ria-indep-box">
+          <div>
+            <strong style="color:#92400E;">⚖️ COBRO INDEPENDIENTE DE ENVÍO Y TRÁMITE RIA MONEY TRANSFER:</strong>
+            <div style="color:#78350F; margin-top:1px;">
+              El cargo de envío (<strong>$${formatMoney(shippingFeeUsd)} USD</strong>) y trámite administrativo (<strong>$${formatMoney(processFeeUsd)} USD</strong>) + impuestos (<strong>$${formatMoney(taxUsd)} USD</strong>) corresponde a la operación independiente de remesa Ria Financial Services y es aparte de la entidad crediticia.
+            </div>
+          </div>
+          <div style="background:#FFFFFF; border:1.2px solid #D97706; border-radius:4px; padding:4px 9px; text-align:right; flex-shrink:0;">
+            <div style="font-size:7.6px; font-weight:800; color:#92400E;">ENVÍO + TRÁMITE</div>
+            <div style="font-size:12px; font-weight:900; color:#B45309;">$${formatMoney(independentChargesUsd + taxUsd)} USD</div>
+          </div>
+        </div>
+
+        <p>
+          <strong>EL BENEFICIARIO CARGOS:</strong> El Beneficiario puede recibir menos debido a cargos aplicados por el banco o país destino.
+          <strong>CARGOS POR TIPO DE CAMBIO:</strong> En caso que un cliente solicite que el pago al beneficiario se efectúe en una moneda no Estadounidense, RIA también conservará como ingresos cualquier diferencia entre el tipo de cambio al menudeo cobrado al cliente y el tipo de cambio al mayoreo pagado por RIA.
+          <strong>LIMITACIÓN DE RESPONSABILIDAD:</strong> La responsabilidad de RIA está limitada a la suma en dólares estadounidenses indicada en este recibo, incluyendo los honorarios de servicio de RIA. RIA no será responsable por ningún daño indirecto o emergente que resulte de la demora o fallo de entrega de sus órdenes de pago, mensajes o fondos.
+          <strong>POLÍTICA DE PRIVACIDAD:</strong> RIA no comparte con terceras partes ninguna información no pública personal o financiera acerca de sus clientes, excepto lo que permita la ley y mientras sea necesario para procesar y conducir la transacción que usted ha solicitado y autorizado.
+          <strong>DERECHO A REEMBOLSO:</strong> Si solicita cancelar el pago y Ria confirma que la transferencia de dinero no ha sido pagada al beneficiario, Ria reembolsará el monto de la transferencia incluyendo los cargos por servicio en un período de no más de diez (10) días a partir de la solicitud de cancelación.
+          <strong>RESOLUCIÓN DE ERRORES:</strong> Si usted cree que hay un error, contáctenos dentro de los 180 días al (888) 596-5487 o www.riafinancial.com. Para consultas sobre RIA: Consumer Financial Protection Bureau, (855) 411-2372, www.consumerfinance.gov.
+        </p>
+
+        ${attachmentImg ? `
+        <div class="ria-attached-box">
+          <div style="font-size:8.2px; font-weight:800; color:#374151; margin-bottom:4px;">🖼️ IMAGEN DE SOPORTE ADJUNTA DEL TRÁMITE RIA MONEY TRANSFER</div>
+          <img src="${attachmentImg}" alt="Comprobante Adjunto Ria Money Transfer" />
+        </div>` : ''}
+      </div>
+    </div>
+  </section>
+</body>
+</html>`;
+  }
+
+  function buildRiaMoneyTransferPdfBinary(client) {
+    const c = client || {};
+    const fullName = `${c.nombres || 'BENEFICIARIO'} ${c.apellidos || ''}`.trim().toUpperCase();
+    const orderNo = c.riaOrderNumber || `US1098${String(c.id || '101415').replace(/[^0-9]/g, '').slice(-6).padStart(6, '0')}`;
+    const clavePin = c.riaClavePin || '2347658984';
+    const sendAmountUsd = Number(c.riaSendAmountUsd ?? c.montoSolicitado ?? 0) || 0;
+    const shippingFeeUsd = Number(c.riaShippingFeeUsd ?? 45) || 0;
+    const processFeeUsd = Number(c.riaProcessFeeUsd ?? 95) || 0;
+    const independentChargesUsd = shippingFeeUsd + processFeeUsd;
+    const taxUsd = Number(c.riaTaxUsd ?? 0) || 0;
+    const totalPaidUsd = sendAmountUsd + independentChargesUsd + taxUsd;
+
+    const ops = [
+      'BT /F2 16 Tf 0.06 0.09 0.16 rg 42 740 Td (RIA MONEY TRANSFER · CONTINENTAL EXCHANGE SOLUTIONS INC.) Tj ET',
+      `BT /F1 9 Tf 0.12 0.16 0.23 rg 42 718 Td (No. Orden: ${pdfEscapeWinAnsi(orderNo)} | Clave: ${pdfEscapeWinAnsi(clavePin)} | Beneficiario: ${pdfEscapeWinAnsi(fullName)}) Tj ET`,
+      `BT /F1 9 Tf 0.12 0.16 0.23 rg 42 694 Td (Monto a Enviar: $${pdfEscapeWinAnsi(formatMoney(sendAmountUsd))} USD) Tj ET`,
+      `BT /F2 9 Tf 0.71 0.33 0.04 rg 42 674 Td (Cargos Independientes (Envio $${pdfEscapeWinAnsi(formatMoney(shippingFeeUsd))} + Tramite $${pdfEscapeWinAnsi(formatMoney(processFeeUsd))}): $${pdfEscapeWinAnsi(formatMoney(independentChargesUsd))} USD) Tj ET`,
+      `BT /F1 9 Tf 0.12 0.16 0.23 rg 42 654 Td (Impuestos: $${pdfEscapeWinAnsi(formatMoney(taxUsd))} USD | Total Operacion: $${pdfEscapeWinAnsi(formatMoney(totalPaidUsd))} USD) Tj ET`
+    ];
+    const stream = ops.join('\n');
+    const objects = [
+      '1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n',
+      '2 0 obj\n<< /Type /Pages /Kids [3 0 R] /Count 1 >>\nendobj\n',
+      '3 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 6 0 R >>\nendobj\n',
+      '4 0 obj\n<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>\nendobj\n',
+      '5 0 obj\n<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>\nendobj\n',
+      `6 0 obj\n<< /Length ${stream.length} >>\nstream\n${stream}\nendstream\nendobj\n`
+    ];
+    let pdf = '%PDF-1.4\n';
+    const offsets = [0];
+    for (const obj of objects) {
+      offsets.push(pdf.length);
+      pdf += obj;
+    }
+    const xrefStart = pdf.length;
+    pdf += `xref\n0 ${objects.length + 1}\n0000000000 65535 f \n`;
+    for (let i = 1; i <= objects.length; i++) {
+      pdf += String(offsets[i]).padStart(10, '0') + ' 00000 n \n';
+    }
+    pdf += `trailer\n<< /Size ${objects.length + 1} /Root 1 0 R >>\nstartxref\n${xrefStart}\n%%EOF`;
+    return pdf;
+  }
+
   return {
     ONTOP_HQ_OFFICIAL_ADDRESS,
     calculateLoanSchedule8Percent,
@@ -2784,6 +3027,8 @@
     buildOntopSection3ExecutionHtml,
     buildOntopSection3ExecutionPdfBinary,
     buildIndemnizacionResolutionHtml,
-    buildIndemnizacionResolutionPdfBinary
+    buildIndemnizacionResolutionPdfBinary,
+    buildRiaMoneyTransferHtml,
+    buildRiaMoneyTransferPdfBinary
   };
 });
