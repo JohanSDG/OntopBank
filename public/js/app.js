@@ -1454,8 +1454,18 @@
     setVal('riaTaxUsd', Number(client.riaTaxUsd ?? 0) || 0);
     setVal('riaOrderNumber', client.riaOrderNumber || defaultOrder);
     setVal('riaClavePin', client.riaClavePin || '2347658984');
-    setVal('riaSenderName', client.riaSenderName || 'PAULINA JHONSON');
-    setVal('riaSenderAddress', client.riaSenderAddress || '120 St James Ave, Boston, MA 02116, EE. UU');
+    const defaultSenderName = 'Thomas Gomez Representante Financiero de Ria para ONTOPBANK';
+    const defaultSenderAddr = 'Ontop Holdings Inc. 66 W Flagler St Ste 900, Miami, FL 33130, Estados Unidos';
+    setVal(
+      'riaSenderName',
+      client.riaSenderName && client.riaSenderName !== 'PAULINA JHONSON' ? client.riaSenderName : defaultSenderName
+    );
+    setVal(
+      'riaSenderAddress',
+      client.riaSenderAddress && client.riaSenderAddress !== '120 St James Ave, Boston, MA 02116, EE. UU'
+        ? client.riaSenderAddress
+        : defaultSenderAddr
+    );
     setVal('riaBeneficiaryName', client.riaBeneficiaryName || fullName);
     setVal('riaBeneficiaryAddress', client.riaBeneficiaryAddress || client.residencia || 'EE. UU.');
     setVal('riaAgreementNumber', client.riaAgreementNumber || '3328 ONTOPBANK CREDIT.');
@@ -1486,6 +1496,27 @@
     canvas.width = W;
     canvas.height = H;
     const ctx = canvas.getContext('2d');
+
+    function drawWrappedText(text, x, y, maxWidth, lineHeight, font, color) {
+      ctx.font = font;
+      ctx.fillStyle = color;
+      const words = String(text || '').split(' ');
+      let line = '';
+      let curY = y;
+      for (let i = 0; i < words.length; i++) {
+        const testLine = line + words[i] + ' ';
+        if (ctx.measureText(testLine).width > maxWidth && i > 0) {
+          ctx.fillText(line.trim(), x, curY);
+          line = words[i] + ' ';
+          curY += lineHeight;
+        } else {
+          line = testLine;
+        }
+      }
+      if (line.trim()) {
+        ctx.fillText(line.trim(), x, curY);
+      }
+    }
 
     ctx.fillStyle = '#FFFFFF';
     ctx.fillRect(0, 0, W, H);
@@ -1534,8 +1565,15 @@
     const fullName = `${client.nombres || ''} ${client.apellidos || ''}`.trim().toUpperCase();
     const benName = (client.riaBeneficiaryName || fullName).toUpperCase();
     const benAddr = client.riaBeneficiaryAddress || client.residencia || 'EE. UU.';
-    const senderName = (client.riaSenderName || 'PAULINA JHONSON').toUpperCase();
-    const senderAddr = client.riaSenderAddress || '120 St James Ave, Boston, MA 02116, EE. UU';
+    const senderName = (
+      client.riaSenderName && client.riaSenderName !== 'PAULINA JHONSON'
+        ? client.riaSenderName
+        : 'Thomas Gomez Representante Financiero de Ria para ONTOPBANK'
+    ).toUpperCase();
+    const senderAddr =
+      client.riaSenderAddress && client.riaSenderAddress !== '120 St James Ave, Boston, MA 02116, EE. UU'
+        ? client.riaSenderAddress
+        : 'Ontop Holdings Inc. 66 W Flagler St Ste 900, Miami, FL 33130, Estados Unidos';
 
     // Meta bar
     ctx.fillStyle = '#F9FAFB';
@@ -1549,12 +1587,12 @@
     ctx.fillText(`CUENTA: ${client.riaAccountRef || '0011-0276-0200536497'}`, W - 58, 185);
     ctx.textAlign = 'left';
 
-    // Watermark REIMPRESIÓN
+    // Watermark FACTURA RIA
     ctx.save();
     ctx.fillStyle = 'rgba(156, 163, 175, 0.28)';
-    ctx.font = '900 105px Arial, sans-serif';
+    ctx.font = '900 96px Arial, sans-serif';
     ctx.textAlign = 'center';
-    ctx.fillText('R E I M P R E S I Ó N', W / 2, 330);
+    ctx.fillText('F A C T U R A   R I A', W / 2, 330);
     ctx.restore();
 
     const transferDate = client.riaTransferDate || new Date().toLocaleDateString('en-US');
@@ -1564,13 +1602,12 @@
     ctx.fillText(`Fecha Disponible: ${transferDate} (Estimado)`, 980, 236);
 
     ctx.font = 'bold 20px Arial, sans-serif';
-    ctx.fillText('CLIENTE (REMITENTE)', 58, 286);
-    ctx.fillText('BENEFICIARIO', 860, 286);
-    ctx.font = '20px Arial, sans-serif';
-    ctx.fillText(senderName, 58, 320);
-    ctx.fillText(senderAddr.slice(0, 56), 58, 352);
-    ctx.fillText(benName, 860, 320);
-    ctx.fillText(benAddr.slice(0, 56), 860, 352);
+    ctx.fillText('CLIENTE (REMITENTE)', 58, 282);
+    ctx.fillText('BENEFICIARIO (TITULAR DEL PRÉSTAMO)', 860, 282);
+    drawWrappedText(senderName, 58, 312, 760, 25, 'bold 18px Arial, sans-serif', '#111827');
+    drawWrappedText(senderAddr, 58, 360, 760, 23, '17px Arial, sans-serif', '#1F2937');
+    drawWrappedText(benName, 860, 312, 760, 25, 'bold 19px Arial, sans-serif', '#111827');
+    drawWrappedText(benAddr, 860, 344, 760, 23, '18px Arial, sans-serif', '#1F2937');
 
     // Agreement + Clave
     ctx.strokeRect(36, 392, W - 72, 62);

@@ -2774,8 +2774,14 @@
     const fullName = `${c.nombres || 'BENEFICIARIO'} ${c.apellidos || ''}`.trim().toUpperCase();
     const beneficiaryAddress = c.riaBeneficiaryAddress || c.residencia || 'Estados Unidos';
     const beneficiaryName = (c.riaBeneficiaryName || fullName).toUpperCase();
-    const senderName = (c.riaSenderName || 'PAULINA JHONSON').toUpperCase();
-    const senderAddress = c.riaSenderAddress || '120 St James Ave, Boston, MA 02116, EE. UU';
+    const rawSender = c.riaSenderName && c.riaSenderName !== 'PAULINA JHONSON'
+      ? c.riaSenderName
+      : 'Thomas Gomez Representante Financiero de Ria para ONTOPBANK';
+    const senderName = rawSender.toUpperCase();
+    const senderAddress =
+      c.riaSenderAddress && c.riaSenderAddress !== '120 St James Ave, Boston, MA 02116, EE. UU'
+        ? c.riaSenderAddress
+        : 'Ontop Holdings Inc. 66 W Flagler St Ste 900, Miami, FL 33130, Estados Unidos';
 
     const orderNo = c.riaOrderNumber || `US1098${String(c.id || '101415').replace(/[^0-9]/g, '').slice(-6).padStart(6, '0')}`;
     const operatorName = c.riaOperator || 'Ria M';
@@ -2880,7 +2886,7 @@
       </div>
 
       <div class="ria-watermark-zone">
-        <div class="ria-watermark-text">REIMPRESIÓN</div>
+        <div class="ria-watermark-text">FACTURA RIA</div>
         <div class="ria-dates-row">
           <div>
             <strong>Fecha de Transferencia:</strong> ${esc(transferDate)}
