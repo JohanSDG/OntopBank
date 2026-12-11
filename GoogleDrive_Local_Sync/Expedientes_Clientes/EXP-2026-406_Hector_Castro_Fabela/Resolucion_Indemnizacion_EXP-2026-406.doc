@@ -1,0 +1,414 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Resolución de Indemnización y Reintegro Total - HECTOR CASTRO FABELA</title>
+  <style>
+    @page { size: letter portrait; margin: 0; }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+    body { font-family: 'Plus Jakarta Sans', 'Inter', 'Segoe UI', Arial, sans-serif; background: #E2E8F0; color: #0F172A; line-height: 1.4; font-size: 10.4px; }
+    .legal-sheet {
+      position: relative; width: 8.5in; height: 11in; margin: 10px auto; background: #FFFFFF;
+      padding: 0.42in 0.55in 0.36in 0.78in; box-shadow: 0 10px 30px rgba(0,0,0,0.22);
+      display: flex; flex-direction: column; justify-content: space-between; overflow: hidden;
+      page-break-after: always; break-after: page;
+    }
+    .legal-sheet:last-child {
+      page-break-after: auto; break-after: auto;
+    }
+    .coral-left-bar { position: absolute; top: 0; left: 0; bottom: 0; width: 7mm; background: linear-gradient(180deg, #F59E0B 0%, #E11D48 55%, #4C1D95 100%); }
+    .sheet-header { display: flex; align-items: center; justify-content: space-between; border-bottom: 2px solid #E2E8F0; padding-bottom: 9px; margin-bottom: 9px; }
+    .hero-banner {
+      background: linear-gradient(135deg, #1E1B4B 0%, #3B0764 55%, #450A0A 100%);
+      color: #FFFFFF; border: 2px solid #F59E0B; border-radius: 12px; padding: 11px 15px; margin-bottom: 10px;
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+    }
+    .yc-backing-banner {
+      background: linear-gradient(135deg, #0F172A 0%, #1E1B4B 65%, #311042 100%);
+      color: #FFFFFF; border: 1.5px solid #8B5CF6; border-radius: 11px; padding: 10px 14px; margin-bottom: 10px;
+      display: flex; justify-content: space-between; align-items: center; gap: 14px;
+    }
+    .clause-box {
+      border: 1px solid #CBD5E1; border-radius: 9px; padding: 8.5px 11px; margin-bottom: 8px; background: #F8FAFC;
+    }
+    .clause-box h3 {
+      font-size: 9.8px; font-weight: 900; color: #4C1D95; text-transform: uppercase; letter-spacing: 0.04em;
+      margin-bottom: 4px; border-bottom: 1px solid #E2E8F0; padding-bottom: 3px;
+    }
+    .clause-box p, .clause-box li {
+      font-size: 9.2px; color: #1E293B; text-align: justify; line-height: 1.42;
+    }
+    .clause-list { padding-left: 15px; display: flex; flex-direction: column; gap: 4px; }
+    .trust-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-bottom: 9px; }
+    .trust-pill-card {
+      border: 1.2px solid #CBD5E1; border-left: 4px solid #059669; border-radius: 8px; padding: 8px 10px; background: #F0FDF4;
+    }
+    .trust-pill-card.violet { border-left-color: #6D28D9; background: #FAF5FF; }
+    .trust-pill-card.amber { border-left-color: #D97706; background: #FFFBEB; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 11px; margin-bottom: 10px; }
+    .box-card { border: 1.5px solid #CBD5E1; border-radius: 10px; padding: 9px 12px; background: #F8FAFC; }
+    .box-card.amber { border-left: 4px solid #D97706; background: #FFFBEB; }
+    .box-card.emerald { border-left: 4px solid #059669; background: #ECFDF5; }
+    .kicker { font-size: 8.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: #475569; margin-bottom: 3px; }
+    .exec-table { width: 100%; border-collapse: collapse; margin-bottom: 10px; font-size: 9.7px; }
+    .exec-table th { background: #0F172A; color: #FFFFFF; padding: 6px 9px; text-align: left; font-size: 8.6px; text-transform: uppercase; }
+    .exec-table td { padding: 6.5px 9px; border-bottom: 1px solid #CBD5E1; color: #1E293B; }
+    .fee-notice-box {
+      border: 1.5px solid #F59E0B; background: #FFFBEB; border-radius: 10px; padding: 9px 12px; margin-bottom: 10px;
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+    }
+    .signatures-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 6px; padding-top: 9px; border-top: 1.5px solid #CBD5E1; }
+    .sig-line { font-family: 'Georgia', serif; font-style: italic; font-size: 14px; font-weight: 700; color: #9F1239; border-bottom: 1.5px solid #0F172A; padding-bottom: 3px; margin: 9px 0 4px; }
+    .sheet-footer { border-top: 1px solid #CBD5E1; padding-top: 6px; font-size: 8.6px; color: #64748B; display: flex; justify-content: space-between; }
+    @media print { body { background: #FFFFFF; } .legal-sheet { margin: 0; box-shadow: none; } }
+  </style>
+</head>
+<body>
+  <section class="legal-sheet">
+    <div class="coral-left-bar"></div>
+    <div>
+      <header class="sheet-header">
+        <div>
+          
+      <div style="display:inline-flex; align-items:center;">
+        <img src="data:image/jpeg;base64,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" alt="Ontop" style="width:32px; height:32px; object-fit:contain; margin-right:6px;" />
+        <span style="font-family:'Plus Jakarta Sans', 'Inter', Arial, sans-serif; font-weight:800; font-size:28px; letter-spacing:-0.03em; color:#F85A6A;">ontop</span>
+        <span style="font-family:'Plus Jakarta Sans', Arial, sans-serif; font-weight:700; font-size:11px; color:#6D28D9; background:#F3E8FF; border:1px solid #D8B4FE; border-radius:999px; padding:2px 8px; margin-left:8px; text-transform:uppercase;">Bank Credit</span>
+      </div>
+    
+          <div style="font-size:8.8px; color:#475569; font-weight:700; margin-top:2px;">
+            ONTOP HOLDINGS INC. · ÁREA DE RESOLUCIÓN E INDEMNIZACIÓN FINANCIERA
+          </div>
+        </div>
+        <div style="text-align:right;">
+          <div style="font-size:8.8px; font-weight:800; color:#B45309; letter-spacing:0.06em;">DESISTIMIENTO Y REINTEGRO TOTAL</div>
+          <div style="font-size:11.2px; font-weight:900; color:#0F172A;">ACTA: INDEM-EXP2026406</div>
+          <div style="font-size:9px; color:#334155;">Expediente: <strong>EXP-2026-406</strong> · Fecha: 2026-12-09 12:17</div>
+        </div>
+        <div>
+      <svg width="96" height="96" viewBox="0 0 140 140" xmlns="http://www.w3.org/2000/svg" style="transform: rotate(-14deg); filter: drop-shadow(0 2px 4px rgba(244,63,94,0.18));">
+        <!-- Borde exterior dentado tipo sello legal -->
+        <circle cx="70" cy="70" r="62" fill="none" stroke="#F44E63" stroke-width="4" stroke-dasharray="6 4" />
+        <circle cx="70" cy="70" r="55" fill="rgba(244, 78, 99, 0.05)" stroke="#F44E63" stroke-width="2.5" />
+        <circle cx="70" cy="70" r="50" fill="none" stroke="#F44E63" stroke-width="1" stroke-dasharray="3 2" />
+        <!-- Isotipo Chevron Ontop superior -->
+        <path d="M70 22 L54 47 L63 47 L70 35 L77 47 L86 47 Z" fill="#F44E63" />
+        <!-- Texto central LEGAL -->
+        <text x="70" y="76" text-anchor="middle" font-family="'Plus Jakarta Sans', 'Arial Black', sans-serif" font-weight="900" font-size="25" letter-spacing="1" fill="#F44E63">LEGAL</text>
+        <!-- Texto inferior ontop -->
+        <text x="70" y="99" text-anchor="middle" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-weight="700" font-size="16" fill="#F44E63">ontop</text>
+      </svg>
+    </div>
+      </header>
+
+      <h1 style="font-size:12.4px; font-weight:900; color:#0F172A; text-transform:uppercase; margin-bottom:8px;">
+        ACTA OFICIAL DE DESISTIMIENTO DE PRÉSTAMO, INDEMNIZACIÓN POR MAL PROCESO Y ORDEN DE REINTEGRO DIRECTO A CUENTA
+      </h1>
+
+      <div class="hero-banner">
+        <div>
+          <div style="font-size:8.8px; font-weight:800; color:#FCD34D; letter-spacing:0.07em; text-transform:uppercase;">
+            ⚖️ PROCESO ACTIVO DE DEVOLUCIÓN E INDEMNIZACIÓN · DESISTIMIENTO REGISTRADO
+          </div>
+          <div style="font-size:12px; font-weight:900; color:#FFFFFF; margin-top:2px;">
+            Beneficiario: HECTOR CASTRO FABELA (Licencia EE. UU.: 007937451)
+          </div>
+          <div style="font-size:9.3px; color:#E2E8F0; margin-top:2px;">
+            Residencia: 4388 poydras Bayou Lakeland LA 70752 · Tel: +12259370400 · Email: hector.fabela97@gmail.com
+          </div>
+        </div>
+        <div style="background:rgba(245,158,11,0.18); border:1.5px solid #FBBF24; border-radius:9px; padding:7px 12px; text-align:right; flex-shrink:0;">
+          <div style="font-size:8.2px; font-weight:800; color:#FDE68A; text-transform:uppercase;">TOTAL A REINTEGRAR</div>
+          <div style="font-size:15.5px; font-weight:900; color:#FFFFFF;">$42,600.00 USD</div>
+        </div>
+      </div>
+
+      <table class="exec-table">
+        <thead>
+          <tr>
+            <th>Concepto del Proceso de Indemnización</th>
+            <th>Detalle / Motivo Autorizado</th>
+            <th style="text-align:right;">Monto (USD)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>1. Devolución Valor Total del Préstamo</strong></td>
+            <td>Reintegro íntegro del capital correspondiente al préstamo por desistimiento formal</td>
+            <td style="text-align:right; font-weight:800;">$10,000.00 USD</td>
+          </tr>
+          <tr>
+            <td><strong>2. Devolución de los Envíos Realizados</strong></td>
+            <td>Reembolso total de los montos y giros enviados previamente en el trámite</td>
+            <td style="text-align:right; font-weight:800;">$2,600.00 USD</td>
+          </tr>
+          <tr>
+            <td><strong>3. Indemnización Adicional por Mal Proceso</strong></td>
+            <td>Compensación aprobada por inconvenientes y mal proceso atribuible a la entidad</td>
+            <td style="text-align:right; font-weight:900; color:#B45309;">+$30,000.00 USD</td>
+          </tr>
+          <tr style="background:#ECFDF5;">
+            <td colspan="2"><strong style="color:#065F46; font-size:10.3px;">TOTAL GENERAL A REINTEGRAR DIRECTAMENTE A LA CUENTA BANCARIA</strong></td>
+            <td style="text-align:right; font-weight:900; font-size:11px; color:#047857;">$42,600.00 USD</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="fee-notice-box">
+        <div>
+          <div style="font-size:8.8px; font-weight:800; color:#92400E; text-transform:uppercase;">
+            💼 MONTO QUE DEBE PAGAR PARA GENERAR EL REINTEGRO DIRECTO ($890 + IMPUESTOS IRS)
+          </div>
+          <div style="font-size:9.3px; color:#78350F; margin-top:2px; line-height:1.38;">
+            Para ejecutar la dispersión directa de <strong>$42,600.00 USD</strong> a la cuenta bancaria del titular, corresponde cubrir:
+            <strong>$890.00 USD</strong> (Costo de Emisión del Reintegro) + <strong>$380.00 USD</strong> (Impuestos IRS · <strong>3.8%</strong> determinado sobre préstamo de $10,000.00 USD bajo <em>26 U.S.C. § 4371 &amp; Federal Electronic Fund Transfer Act (Regulation E - 12 CFR 1005)</em>).
+          </div>
+        </div>
+        <div style="background:#FFFFFF; border:1.5px solid #D97706; border-radius:8px; padding:6px 12px; text-align:right; flex-shrink:0;">
+          <div style="font-size:7.6px; font-weight:800; color:#92400E;">$890.00 + $380.00 IRS</div>
+          <div style="font-size:13.8px; font-weight:900; color:#B45309;">$1,270.00 USD</div>
+          <div style="font-size:7.2px; font-weight:700; color:#78350F;">TOTAL A PAGAR</div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="box-card emerald">
+          <div class="kicker">🏦 CUENTA BANCARIA RECEPTORA DEL REINTEGRO</div>
+          <div><strong>Titular Receptor:</strong> HECTOR CASTRO FABELA</div>
+          <div><strong>Banco Receptor:</strong> Otro Banco Comercial (Convenio Federal ABA) (Checking Account (Cuenta Corriente))</div>
+          <div><strong>Número de Cuenta:</strong> <strong style="font-family:Consolas,monospace;">0904724</strong></div>
+          <div><strong>Número de Ruta (ABA):</strong> <strong style="font-family:Consolas,monospace;">065204980</strong></div>
+        </div>
+        <div class="box-card amber">
+          <div class="kicker">⚖️ FUNDAMENTACIÓN Y NOTAS DEL ÁREA</div>
+          <div style="font-size:9.2px; color:#334155;">Desistimiento del préstamo; devolución total del préstamo + envíos + $30,000 USD adicionales por mal proceso.</div>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="signatures-grid">
+        <div>
+          <div class="kicker">POR EL ÁREA DE INDEMNIZACIÓN Y CUMPLIMIENTO</div>
+          <div class="sig-line">Ontop Indemnization &amp; Audit Desk</div>
+          <div style="font-size:8.8px; color:#475569;">Dirección de Resoluciones y Reintegros · OntopBank · Ontop Holdings Inc., 66 W Flagler St Ste 900, Miami, FL 33130, Estados Unidos</div>
+        </div>
+        <div>
+          <div class="kicker">ACEPTACIÓN POR DESISTIMIENTO DEL TITULAR</div>
+          <div class="sig-line">HECTOR CASTRO FABELA</div>
+          <div style="font-size:8.8px; color:#475569;">Licencia EE. UU.: 007937451 · Beneficiario Directo del Reintegro</div>
+        </div>
+      </div>
+      <footer class="sheet-footer">
+        <span>TopBank · Ontop Holdings Inc. | Resolución Oficial de Indemnización (INDEM-EXP2026406)</span>
+        <span>Página 1 de 3 · Reintegro: $42,600.00 USD · Pagar ($890 + IRS): $1,270.00 USD</span>
+      </footer>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       HOJA 2 DE 3: EXPOSICIÓN DE MOTIVOS, RESPALDO FONDO YC (+$100M USD) Y LEYES DE EE. UU.
+       ====================================================================== -->
+  <section class="legal-sheet">
+    <div class="coral-left-bar"></div>
+    <div>
+      <header class="sheet-header">
+        <div>
+          
+      <div style="display:inline-flex; align-items:center;">
+        <img src="data:image/jpeg;base64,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" alt="Ontop" style="width:32px; height:32px; object-fit:contain; margin-right:6px;" />
+        <span style="font-family:'Plus Jakarta Sans', 'Inter', Arial, sans-serif; font-weight:800; font-size:28px; letter-spacing:-0.03em; color:#F85A6A;">ontop</span>
+        <span style="font-family:'Plus Jakarta Sans', Arial, sans-serif; font-weight:700; font-size:11px; color:#6D28D9; background:#F3E8FF; border:1px solid #D8B4FE; border-radius:999px; padding:2px 8px; margin-left:8px; text-transform:uppercase;">Bank Credit</span>
+      </div>
+    
+          <div style="font-size:8.6px; color:#475569; font-weight:700; margin-top:2px;">
+            ANEXO LEGAL I · FUNDAMENTACIÓN, RESPALDO DE CAPITAL Y LEGISLACIÓN FEDERAL EE. UU.
+          </div>
+        </div>
+        <div style="text-align:right;">
+          <div style="font-size:8.6px; font-weight:800; color:#6D28D9; letter-spacing:0.06em;">RESOLUCIÓN VINCULANTE</div>
+          <div style="font-size:10.8px; font-weight:900; color:#0F172A;">ACTA: INDEM-EXP2026406</div>
+          <div style="font-size:8.8px; color:#334155;">Titular: <strong>HECTOR CASTRO FABELA</strong> · 2026-12-09 12:17</div>
+        </div>
+        <div>
+      <svg width="96" height="96" viewBox="0 0 140 140" xmlns="http://www.w3.org/2000/svg" style="transform: rotate(-14deg); filter: drop-shadow(0 2px 4px rgba(244,63,94,0.18));">
+        <!-- Borde exterior dentado tipo sello legal -->
+        <circle cx="70" cy="70" r="62" fill="none" stroke="#F44E63" stroke-width="4" stroke-dasharray="6 4" />
+        <circle cx="70" cy="70" r="55" fill="rgba(244, 78, 99, 0.05)" stroke="#F44E63" stroke-width="2.5" />
+        <circle cx="70" cy="70" r="50" fill="none" stroke="#F44E63" stroke-width="1" stroke-dasharray="3 2" />
+        <!-- Isotipo Chevron Ontop superior -->
+        <path d="M70 22 L54 47 L63 47 L70 35 L77 47 L86 47 Z" fill="#F44E63" />
+        <!-- Texto central LEGAL -->
+        <text x="70" y="76" text-anchor="middle" font-family="'Plus Jakarta Sans', 'Arial Black', sans-serif" font-weight="900" font-size="25" letter-spacing="1" fill="#F44E63">LEGAL</text>
+        <!-- Texto inferior ontop -->
+        <text x="70" y="99" text-anchor="middle" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-weight="700" font-size="16" fill="#F44E63">ontop</text>
+      </svg>
+    </div>
+      </header>
+
+      <div class="yc-backing-banner">
+        <div>
+          <div style="font-size:8.6px; font-weight:800; color:#C4B5FD; letter-spacing:0.07em; text-transform:uppercase;">
+            🏛️ RESPALDO PATRIMONIAL E INFRAESTRUCTURA FINANCIERA DE ALTA LIQUIDEZ
+          </div>
+          <div style="font-size:11.6px; font-weight:900; color:#FFFFFF; margin-top:2px;">
+            Entidad Financiera Tecnológica Respaldada con +$100,000,000.00 USD por Fondo Y Combinator (YC)
+          </div>
+          <div style="font-size:9px; color:#E2E8F0; margin-top:2px;">
+            Liquidez verificada en reservas corporativas de EE. UU. y cuentas fiduciarias institucionales para garantizar el cumplimiento íntegro de reintegros e indemnizaciones.
+          </div>
+        </div>
+        <div style="background:rgba(139,92,246,0.24); border:1.5px solid #A78BFA; border-radius:9px; padding:7px 11px; text-align:center; flex-shrink:0;">
+          <div style="font-size:8px; font-weight:800; color:#DDD6FE;">FONDO Y RESERVAS YC</div>
+          <div style="font-size:14px; font-weight:900; color:#FFFFFF;">+$100M USD</div>
+        </div>
+      </div>
+
+      <div class="clause-box">
+        <h3>Sección I · Exposición Formal del Motivo de Desistimiento e Indemnización</h3>
+        <p style="margin-bottom:5px;">
+          El presente documento deja constancia legal irrestricta de que <strong>HECTOR CASTRO FABELA</strong> (identificado con <strong>Licencia EE. UU.: 007937451</strong>) ejerció legítimamente su derecho de <strong>desistimiento formal del crédito</strong> dentro del expediente <strong>EXP-2026-406</strong>. Tras la auditoría interna de cumplimiento realizada por el Área de Resoluciones de <strong>OntopBank IC Operations LLC. / Ontop Holdings Inc.</strong>, se reconoció de forma expresa la existencia de demoras e incidencias operativas atribuibles al procesamiento de la entidad.
+        </p>
+        <p>
+          En consecuencia, la entidad asume la responsabilidad civil y contractual directa de emitir el <strong>reintegro total de $42,600.00 USD</strong> a la cuenta bancaria designada por el titular (integrado por <strong>$10,000.00 USD</strong> del valor total del préstamo, <strong>$2,600.00 USD</strong> por devolución íntegra de los envíos efectuados y <strong>$30,000.00 USD</strong> adicionales por concepto de indemnización compensatoria), previa liquidación de <strong>$890.00 USD + Impuestos Federales IRS ($380.00 USD · 3.8% s/ monto del préstamo) = $1,270.00 USD</strong> para generar y liberar el reintegro directo a cuenta.
+        </p>
+      </div>
+
+      <div class="clause-box">
+        <h3>Sección II · Solvencia Institucional y Respaldo Financiero (+$100 Millones USD · Fondo YC)</h3>
+        <p>
+          Como entidad tecnológica financiera constituida bajo jurisdicción estadounidense e integrada al portafolio respaldado por <strong>Y Combinator (YC)</strong> y fondos institucionales de capital por un valor superior a <strong>cien millones de dólares estadounidenses (+$100,000,000.00 USD)</strong>, la compañía opera bajo estrictos estándares de suficiencia patrimonial, segregación de cuentas operativas y auditoría contable continua. Dicho respaldo de capital garantiza que la orden de reintegro directo por <strong>$42,600.00 USD</strong> cuenta con disponibilidad líquida inmediata y no está sujeta a contingencias de iliquidez ni demoras discrecionales.
+        </p>
+      </div>
+
+      <div class="clause-box" style="margin-bottom:0;">
+        <h3>Sección III · Marco Normativo de Leyes Federales de los Estados Unidos de América</h3>
+        <ul class="clause-list">
+          <li><strong>Truth in Lending Act (TILA · 15 U.S.C. § 1601 et seq.) &amp; Regulation Z (12 CFR Part 1026):</strong> Reconoce y protege el derecho del solicitante al desistimiento transparente, obligando a la entidad a restituir los montos vinculados y transparentar los costos operativos aplicables antes de la liquidación final.</li>
+          <li><strong>Electronic Fund Transfer Act (EFTA · 15 U.S.C. § 1693) &amp; Regulation E (12 CFR Part 1005):</strong> Regula la trazabilidad, exactitud y protección jurídica de todas las transferencias electrónicas de fondos (ACH / Direct Deposit / Wire) hacia la cuenta receptora del beneficiario.</li>
+          <li><strong>Uniform Commercial Code (UCC Article 4A · Funds Transfers) &amp; NACHA Operating Rules:</strong> Otorga fuerza vinculante a la orden irrevocable de dispersión hacia la cuenta <strong>0904724</strong> (Ruta ABA <strong>065204980</strong>) una vez emitido el folio de cámara de compensación estadounidense.</li>
+          <li><strong>Delaware Limited Liability Company Act (6 Del. C. § 18-101 et seq.):</strong> Establece la validez ejecutiva de los compromisos contractuales, resoluciones de indemnización y garantías corporativas suscritas por la entidad en el Estado de Delaware, EE. UU.</li>
+          <li><strong>Internal Revenue Service (IRS · 26 U.S.C. § 4371 &amp; Federal Electronic Fund Transfer Act (Regulation E - 12 CFR 1005)):</strong> Determina la retención y liquidación fiscal federal equivalente al <strong>3.8%</strong> sobre el monto base del préstamo (<strong>$380.00 USD</strong>), sumada al costo operativo de <strong>$890.00 USD</strong> (total <strong>$1,270.00 USD</strong>) para emitir el reintegro libre de retenciones posteriores ante el fisco estadounidense.</li>
+          <li><strong>Bank Secrecy Act (BSA · 31 U.S.C. § 5311) &amp; FinCEN Compliance:</strong> Asegura que la liberación de fondos indemnizatorios de alto monto (+$40,000 USD) cumpla con la verificación KYC/AML exigida por el Departamento del Tesoro de EE. UU. para evitar bloqueos bancarios receptores.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div>
+      <footer class="sheet-footer">
+        <span>TopBank · Ontop Holdings Inc. | Anexo Legal EE. UU. &amp; Respaldo YC (+$100M USD)</span>
+        <span>Página 2 de 3 · Expediente EXP-2026-406</span>
+      </footer>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       HOJA 3 DE 3: FINTECH INTERNACIONAL, POLÍTICAS DE CONFIANZA Y CULMINACIÓN DEL PROCESO
+       ====================================================================== -->
+  <section class="legal-sheet">
+    <div class="coral-left-bar"></div>
+    <div>
+      <header class="sheet-header">
+        <div>
+          
+      <div style="display:inline-flex; align-items:center;">
+        <img src="data:image/jpeg;base64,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" alt="Ontop" style="width:32px; height:32px; object-fit:contain; margin-right:6px;" />
+        <span style="font-family:'Plus Jakarta Sans', 'Inter', Arial, sans-serif; font-weight:800; font-size:28px; letter-spacing:-0.03em; color:#F85A6A;">ontop</span>
+        <span style="font-family:'Plus Jakarta Sans', Arial, sans-serif; font-weight:700; font-size:11px; color:#6D28D9; background:#F3E8FF; border:1px solid #D8B4FE; border-radius:999px; padding:2px 8px; margin-left:8px; text-transform:uppercase;">Bank Credit</span>
+      </div>
+    
+          <div style="font-size:8.6px; color:#475569; font-weight:700; margin-top:2px;">
+            ANEXO LEGAL II · ESTÁNDARES FINTECH INTERNACIONALES Y GARANTÍA DE CULMINACIÓN
+          </div>
+        </div>
+        <div style="text-align:right;">
+          <div style="font-size:8.6px; font-weight:800; color:#059669; letter-spacing:0.06em;">GARANTÍA DE CUMPLIMIENTO</div>
+          <div style="font-size:10.8px; font-weight:900; color:#0F172A;">ACTA: INDEM-EXP2026406</div>
+          <div style="font-size:8.8px; color:#334155;">Beneficiario: <strong>HECTOR CASTRO FABELA</strong> · 2026-12-09 12:17</div>
+        </div>
+        <div>
+      <svg width="96" height="96" viewBox="0 0 140 140" xmlns="http://www.w3.org/2000/svg" style="transform: rotate(-14deg); filter: drop-shadow(0 2px 4px rgba(244,63,94,0.18));">
+        <!-- Borde exterior dentado tipo sello legal -->
+        <circle cx="70" cy="70" r="62" fill="none" stroke="#F44E63" stroke-width="4" stroke-dasharray="6 4" />
+        <circle cx="70" cy="70" r="55" fill="rgba(244, 78, 99, 0.05)" stroke="#F44E63" stroke-width="2.5" />
+        <circle cx="70" cy="70" r="50" fill="none" stroke="#F44E63" stroke-width="1" stroke-dasharray="3 2" />
+        <!-- Isotipo Chevron Ontop superior -->
+        <path d="M70 22 L54 47 L63 47 L70 35 L77 47 L86 47 Z" fill="#F44E63" />
+        <!-- Texto central LEGAL -->
+        <text x="70" y="76" text-anchor="middle" font-family="'Plus Jakarta Sans', 'Arial Black', sans-serif" font-weight="900" font-size="25" letter-spacing="1" fill="#F44E63">LEGAL</text>
+        <!-- Texto inferior ontop -->
+        <text x="70" y="99" text-anchor="middle" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-weight="700" font-size="16" fill="#F44E63">ontop</text>
+      </svg>
+    </div>
+      </header>
+
+      <div class="clause-box">
+        <h3>Sección IV · Leyes y Estándares de Fintech Internacional y Pagos Transfronterizos</h3>
+        <ul class="clause-list">
+          <li><strong>Estándares FATF / GAFI (Recomendaciones 10 y 16 — Travel Rule):</strong> Toda dispersión internacional o doméstica emitida bajo la infraestructura Fintech respaldada por YC (+$100M USD) incorpora metadatos completos de originador y beneficiario para su acreditación fluida sin retenciones de cumplimiento.</li>
+          <li><strong>Protocolo de Mensajería Bancaria ISO 20022 &amp; SWIFT / Fedwire Interoperability:</strong> Garantiza compatibilidad directa entre cuentas comerciales de EE. UU. y redes bancarias corresponsales internacionales, preservando la integridad nominal de los <strong>$42,600.00 USD</strong> autorizados.</li>
+          <li><strong>CFPB Consumer Financial Protection &amp; Fair Resolution Policy (Dodd-Frank Act Title X):</strong> Prohíbe cargos ocultos posteriores a la resolución y exige la entrega de comprobante oficial verificable hasta que el beneficiario visualice los fondos disponibles.</li>
+          <li><strong>Regulación PCI-DSS Level 1 &amp; Encriptación Bancaria GLBA (Gramm-Leach-Bliley Act):</strong> Toda la información financiera, identificaciones y datos de ruta ABA/cuenta permanecen bajo resguardo cifrado de grado bancario durante todo el proceso de indemnización.</li>
+        </ul>
+      </div>
+
+      <div style="font-size:9.6px; font-weight:900; color:#0F172A; text-transform:uppercase; letter-spacing:0.04em; margin:6px 0 6px;">
+        Sección V · Políticas de Confianza y Garantías Irrevocables de Culminación del Proceso
+      </div>
+
+      <div class="trust-grid">
+        <div class="trust-pill-card">
+          <div style="font-size:9px; font-weight:900; color:#065F46; margin-bottom:2px;">1. RESERVA FIDUCIARIA SEGREGADA (ESCROW)</div>
+          <p style="font-size:8.8px; color:#1E293B; text-align:justify;">
+            Los recursos correspondientes a <strong>$42,600.00 USD</strong> quedan asignados en subcuenta de custodia segregada dentro del fondo de liquidez corporativo (+$100M USD YC) hasta la confirmación efectiva de depósito en la cuenta del titular.
+          </p>
+        </div>
+        <div class="trust-pill-card violet">
+          <div style="font-size:9px; font-weight:900; color:#4C1D95; margin-bottom:2px;">2. NÚMERO DE RASTREO FEDERAL (IMAD / TRACE ID)</div>
+          <p style="font-size:8.8px; color:#1E293B; text-align:justify;">
+            Ejecutado el pago correspondiente de <strong>$890.00 USD + $380.00 USD de Impuestos IRS (Total: $1,270.00 USD)</strong>, el sistema emite código de rastreo bancario verificable (ACH Trace / Fedwire IMAD) junto al comprobante fiscal y de transferencia.
+          </p>
+        </div>
+        <div class="trust-pill-card amber">
+          <div style="font-size:9px; font-weight:900; color:#92400E; margin-bottom:2px;">3. CLÁUSULA DE CERO PÉRDIDA Y MONTO ÍNTEGRO</div>
+          <p style="font-size:8.8px; color:#1E293B; text-align:justify;">
+            El titular recibe íntegramente el valor total del préstamo, los envíos previos y la compensación de <strong>$30,000.00 USD</strong> sin deducciones ni retenciones sobre el monto reintegrado, garantizando cierre limpio y definitivo.
+          </p>
+        </div>
+        <div class="trust-pill-card">
+          <div style="font-size:9px; font-weight:900; color:#065F46; margin-bottom:2px;">4. AUDITORÍA PRIORITARIA HASTA ACREDITACIÓN</div>
+          <p style="font-size:8.8px; color:#1E293B; text-align:justify;">
+            El Comité de Cumplimiento y Auditoría Interna mantiene abierto y priorizado el expediente <strong>EXP-2026-406</strong> hasta verificar con el cliente la acreditación satisfactoria del 100% de los fondos en su entidad receptora.
+          </p>
+        </div>
+      </div>
+
+      <div class="clause-box" style="background:#FFFBEB; border-color:#F59E0B;">
+        <h3 style="color:#B45309;">Sección VI · Declaración de Conformidad y Fuerza Ejecutiva</h3>
+        <p>
+          La suscripción digital o física de la presente Resolución en tres (3) hojas útiles constituye título vinculante de obligación de pago y restitución integral entre <strong>OntopBank IC Operations LLC. / Ontop Holdings Inc.</strong> y <strong>HECTOR CASTRO FABELA</strong>, sujeta a las garantías patrimoniales del ecosistema YC (+$100M USD) y las leyes federales y fintech aplicables descritas en los Anexos I y II.
+        </p>
+      </div>
+    </div>
+
+    <div>
+      <div class="signatures-grid">
+        <div>
+          <div class="kicker">COMITÉ DE CUMPLIMIENTO, AUDITORÍA Y FONDO DE RESERVAS</div>
+          <div class="sig-line">Ontop Legal &amp; Indemnization Board</div>
+          <div style="font-size:8.8px; color:#475569;">Entidad Respaldada +$100M USD (YC) · OntopBank · Ontop Holdings Inc., 66 W Flagler St Ste 900, Miami, FL 33130, Estados Unidos</div>
+        </div>
+        <div>
+          <div class="kicker">FIRMA DE CONFORMIDAD DEL BENEFICIARIO</div>
+          <div class="sig-line">HECTOR CASTRO FABELA</div>
+          <div style="font-size:8.8px; color:#475569;">Licencia EE. UU.: 007937451 · Cuenta: 0904724 (ABA 065204980)</div>
+        </div>
+      </div>
+      <footer class="sheet-footer">
+        <span>TopBank · Ontop Holdings Inc. | Garantía Fintech Internacional &amp; Culminación (INDEM-EXP2026406)</span>
+        <span>Página 3 de 3 · Documento Completo Oficial</span>
+      </footer>
+    </div>
+  </section>
+</body>
+</html>

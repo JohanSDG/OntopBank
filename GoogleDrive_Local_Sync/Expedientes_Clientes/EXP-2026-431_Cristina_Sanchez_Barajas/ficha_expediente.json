@@ -1,0 +1,37 @@
+{
+  "id": "EXP-2026-431",
+  "nombres": "Cristina Sanchez",
+  "apellidos": "Barajas",
+  "email": "cristina22121277@gmail.com",
+  "telefono": "+1 (714) 206-1475",
+  "fechaNacimiento": "1977-01-23",
+  "perfilMigratorio": "Residente EE. UU. / Ciudadano",
+  "tipoId": "SSN",
+  "numeroId": "D7627085",
+  "residencia": "1109 W OCCIDENTALST SANTA ANA, CA 92707",
+  "lugarTrabajo": "Compañia cambru - 2600 /semana pago.",
+  "funcionesTrabajo": "Inspección",
+  "ingresosMensuales": 2600,
+  "fuenteIngresos": "Cuenta bancaria EEUU",
+  "scoreCredito": 610,
+  "montoSolicitado": 5000,
+  "propositoPrestamo": "Vehículo / Auto",
+  "entidadFinanciera": "Ontop Global Credit Bridge",
+  "estadoProceso": "4. Pre-Aprobado",
+  "timerStartedAt": null,
+  "timerEndsAt": null,
+  "adjuntos": [
+    {
+      "name": "Cristina Sanchez.jpeg",
+      "size": 187454,
+      "type": "image/jpeg",
+      "category": "Soporte KYC / Financiero"
+    }
+  ],
+  "notasConsultor": "",
+  "fechaCreacion": "2026-12-10 12:34",
+  "fechaActualizacion": "2026-12-10 12:47",
+  "contratoAprobado": true,
+  "cardLast4": "5827",
+  "cardExpiry": "08/29"
+}
