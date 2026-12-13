@@ -1,0 +1,36 @@
+{
+  "id": "EXP-2026-362",
+  "nombres": "Mayra Torralba",
+  "apellidos": "De los santos",
+  "email": "mairatdls91@gmail.com",
+  "telefono": "+1 (984) 212-0094",
+  "fechaNacimiento": "1991-06-05",
+  "perfilMigratorio": "Migrante en EE. UU. (Con ITIN)",
+  "tipoId": "Pasaporte",
+  "numeroId": "N11966980",
+  "residencia": "3131 s 24th street Milwaukee, Wisconsin  53215",
+  "lugarTrabajo": "Empaquetadora - 1.200/ Cocina  1.500",
+  "funcionesTrabajo": "empaquetadora ensaladas",
+  "ingresosMensuales": 4500,
+  "fuenteIngresos": "Cuenta bancaria EEUU",
+  "scoreCredito": 651,
+  "montoSolicitado": 5000,
+  "propositoPrestamo": "Compra de Vivienda / Hipotecario",
+  "entidadFinanciera": "Ontop Global Credit Bridge",
+  "estadoProceso": "4. Pre-Aprobado",
+  "timerStartedAt": 1797122062081,
+  "timerEndsAt": 1797122422081,
+  "adjuntos": [
+    {
+      "name": "WhatsApp Image 2026-12-12 at 7.20.08 PM.jpeg",
+      "size": 2445186,
+      "type": "image/jpeg",
+      "category": "Soporte KYC / Financiero"
+    }
+  ],
+  "notasConsultor": "Usted actualmente responsable bajo su cargo: 2 Hijos\nEsposo :No\nTiempo 6 meses",
+  "fechaCreacion": "2026-12-12 19:13",
+  "fechaActualizacion": "2026-12-12 19:34",
+  "cardLast4": "5501",
+  "cardExpiry": "08/29"
+}
